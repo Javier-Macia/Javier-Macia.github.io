@@ -1,30 +1,69 @@
 ---
 import '../styles/tokens.css';
 import '../styles/global.css';
+import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ScrollTop from '../components/ScrollTop.astro';
+import CopyCode from '../components/CopyCode.astro';
+import { SITE, FEEDS } from '../config/site';
 
 interface Props {
   title: string;
   description?: string;
   /** Controla la identidad visual: 'dev' | 'blog' | undefined */
   section?: 'dev' | 'blog';
+  /** SEO */
+  image?: string;
+  ogType?: 'website' | 'article';
+  publishedDate?: Date;
+  autor?: string;
+  tags?: string[];
 }
-const { title, description = '', section } = Astro.props;
+
+const {
+  title,
+  description = SITE.description,
+  section,
+  image,
+  ogType = 'website',
+  publishedDate,
+  autor,
+  tags,
+} = Astro.props;
 ---
+
 <!doctype html>
-<html lang="es">
+<html lang={SITE.lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title}</title>
-  {description && <meta name="description" content={description} />}
+
+  <Seo
+    title={title}
+    description={description}
+    image={image}
+    type={ogType}
+    publishedDate={publishedDate}
+    author={autor}
+    tags={tags}
+  />
+
+  <link rel="shortcut icon" href="/assets/img/favicon.png" type="image/x-icon" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata&family=Roboto:wght@400;500;700&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inconsolata&family=Roboto:wght@400;500;700&display=swap" />
   <link rel="stylesheet" href="/assets/vendor/boxicons/css/boxicons.min.css" />
+
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  {FEEDS.map((f) => (
+    <link rel="alternate" type="application/rss+xml" title={f.title} href={f.href} />
+  ))}
+
   <script is:inline>
-    // Anti-FOUC, igual que tu default.html
+    // Anti-FOUC: aplica el tema antes de pintar
     (function () {
       var t = localStorage.getItem('theme');
       var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -32,9 +71,12 @@ const { title, description = '', section } = Astro.props;
     })();
   </script>
 </head>
+
 <body data-section={section}>
   <Header />
   <main><slot /></main>
   <Footer />
+  <ScrollTop />
+  <CopyCode />
 </body>
 </html>

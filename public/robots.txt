@@ -1,9 +1,8 @@
 User-agent: *
 Allow: /
 
-# Evitar indexación de páginas de error y archivos Markdown sin procesar
+# Evitar indexación de páginas de error
 Disallow: /404.html
-Disallow: /*.md$
 
-# Sitemap
-Sitemap: https://javierms.dev/sitemap.xml
+# Sitemap (lo genera @astrojs/sitemap)
+Sitemap: https://javierms.dev/sitemap-index.xml

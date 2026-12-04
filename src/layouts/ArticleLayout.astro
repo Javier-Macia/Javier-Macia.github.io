@@ -11,8 +11,17 @@ const { title, description, date, autor = 'javier', banner, tags = [],
         section, badge, backTo, backLabel } = Astro.props;
 const fecha = date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<BaseLayout title={`${title} · Javier Maciá`} description={description} section={section}>
-  <a class="back" href={backTo}><i class="bx bx-arrow-back"></i> {backLabel}</a>
+<BaseLayout
+  title={`${title} · Javier Maciá`}
+  description={description}
+  section={section}
+  image={banner ?? undefined}
+  ogType="article"
+  publishedDate={date}
+  autor={autor}
+  tags={tags}
+>
+  <a class="back" href={backTo}>← {backLabel}</a>
 
   <article>
     <header>

@@ -23,7 +23,15 @@ const fecha = post.data.date.toLocaleDateString('es-ES', {
 });
 ---
 
-<RetroLayout title={`${post.data.title} · La web de Javi`} description={post.data.description}>
+<RetroLayout
+  title={`${post.data.title} · La web de Javi`}
+  description={post.data.description}
+  image={post.data.banner ?? undefined}
+  ogType="article"
+  publishedDate={post.data.date}
+  autor={post.data.autor}
+  tags={post.data.tags}
+>
   <p style="font-size:.8rem;margin:0 0 10px">
     <a href="/blog/">Inicio</a> &gt;
     <a href={`${baseOf(type)}/`}>{type.label}</a> &gt;

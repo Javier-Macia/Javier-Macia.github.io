@@ -3,11 +3,31 @@
    No importa tokens.css ni global.css: /blog/ no comparte diseño con el resto.
    Lo único compartido con /dev/ es la capa de datos (las content collections). */
 import '../styles/retro.css';
+import Seo from '../components/Seo.astro';
 import RetroGif from '../components/retro/RetroGif.astro';
+import CopyCode from '../components/CopyCode.astro';
 import { typesOf, baseOf } from '../config/content';
+import { SITE, FEEDS } from '../config/site';
 
-interface Props { title: string; description?: string }
-const { title, description = '' } = Astro.props;
+interface Props {
+  title: string;
+  description?: string;
+  /** SEO */
+  image?: string;
+  ogType?: 'website' | 'article';
+  publishedDate?: Date;
+  autor?: string;
+  tags?: string[];
+}
+const {
+  title,
+  description = SITE.description,
+  image,
+  ogType = 'website',
+  publishedDate,
+  autor,
+  tags,
+} = Astro.props;
 
 const path = Astro.url.pathname;
 const types = typesOf('blog');
@@ -30,9 +50,23 @@ const badges = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title}</title>
-  {description && <meta name="description" content={description} />}
+  <Seo
+    title={title}
+    description={description}
+    image={image}
+    type={ogType}
+    publishedDate={publishedDate}
+    author={autor}
+    tags={tags}
+  />
+
+  <link rel="shortcut icon" href="/assets/img/favicon.png" type="image/x-icon" />
   <link rel="stylesheet" href="/assets/vendor/boxicons/css/boxicons.min.css" />
+
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  {FEEDS.map((f) => (
+    <link rel="alternate" type="application/rss+xml" title={f.title} href={f.href} />
+  ))}
 </head>
 
 <body class="retro">
@@ -146,5 +180,7 @@ const badges = [
     </div>
 
   </div>
+
+  <CopyCode />
 </body>
 </html>

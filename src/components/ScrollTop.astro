@@ -1,0 +1,63 @@
+---
+/* Reescritura de public/assets/js/scrolltop.js como componente.
+   El original dependía de un #scrolltop-btn que vivía en el default.html de
+   Jekyll; ahora el botón y su lógica viajan juntos. */
+---
+
+<button id="scrolltop-btn" type="button" aria-label="Volver arriba" hidden>
+  <i class="bx bxs-chevron-up" aria-hidden="true"></i>
+</button>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('scrolltop-btn');
+    if (!btn) return;
+
+    var shown = false;
+    function sync() {
+      var should = window.scrollY > 100;
+      if (should === shown) return;
+      shown = should;
+      btn.classList.toggle('active', should);
+      btn.hidden = !should;
+    }
+
+    // passive: no bloquea el scroll
+    window.addEventListener('scroll', sync, { passive: true });
+    sync();
+
+    btn.addEventListener('click', function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  })();
+</script>
+
+<style>
+  #scrolltop-btn {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 20;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--light-grey-border);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--accent);
+    font-size: 1.4rem;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .18s, transform .18s, border-color .18s;
+  }
+  #scrolltop-btn.active { opacity: 1; transform: none; }
+  #scrolltop-btn:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
+  #scrolltop-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #scrolltop-btn { transition: none; transform: none; }
+  }
+</style>

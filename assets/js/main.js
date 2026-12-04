@@ -3,6 +3,12 @@
  */
 var aside_toggle = document.getElementById('aside-toggle');
 
+// Actualiza el icono del botón y su estado accesible (aria-expanded)
+function setToggle(iconClass, expanded) {
+    aside_toggle.innerHTML = '<i class="bx ' + iconClass + '" aria-hidden="true"></i>';
+    aside_toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+}
+
 // ─── Helpers ───────────────────────────────────────────────────────────────
 
 function isDesktop() {
@@ -33,7 +39,8 @@ function openMobile(aside) {
         { transform: 'translateX(-100%)' },
         { transform: 'translateX(0)' }
     ], { duration: 400, fill: 'forwards' });
-    aside_toggle.innerHTML = '<i class="bx bx-x"></i>';
+    aside_toggle.innerHTML = '<i class="bx bx-x" aria-hidden="true"></i>';
+    aside_toggle.setAttribute('aria-expanded', 'true');
     saveState('expanded');
 }
 
@@ -47,7 +54,8 @@ function closeMobile(aside) {
         // Clear the web-animation so CSS can take over cleanly next time
         anim.cancel();
     };
-    aside_toggle.innerHTML = '<i class="bx bx-menu"></i>';
+    aside_toggle.innerHTML = '<i class="bx bx-menu" aria-hidden="true"></i>';
+    aside_toggle.setAttribute('aria-expanded', 'false');
     saveState('collapsed');
 }
 
@@ -55,11 +63,13 @@ function closeMobile(aside) {
 
 function openDesktop(aside) {
     aside.classList.remove('collapsed');
+    setToggle('bx-menu', true);
     saveState('expanded');
 }
 
 function closeDesktop(aside) {
     aside.classList.add('collapsed');
+    setToggle('bx-menu', false);
     saveState('collapsed');
 }
 
@@ -95,8 +105,10 @@ window.addEventListener('DOMContentLoaded', function () {
         aside.style.transition = 'none';
         if (state === 'collapsed') {
             aside.classList.add('collapsed');
+            setToggle('bx-menu', false);
         } else {
             aside.classList.remove('collapsed');
+            setToggle('bx-menu', true);
         }
         // Re-enable transition after a tick
         requestAnimationFrame(function () {
@@ -107,13 +119,15 @@ window.addEventListener('DOMContentLoaded', function () {
         // unless it was left open (unlikely across page loads, but handle it)
         if (state === 'expanded') {
             openMobile(aside);
+        } else {
+            setToggle('bx-menu', false);
         }
     }
 });
 
 // ─── Resize: re-apply the saved state for the new breakpoint ──────────────
 
-window.addEventListener('resize', function () {
+function onResize() {
     var aside = document.getElementById('aside-nav');
     var state = loadState();
 
@@ -124,31 +138,42 @@ window.addEventListener('resize', function () {
 
         if (state === 'collapsed') {
             aside.classList.add('collapsed');
+            setToggle('bx-menu', false);
         } else {
             aside.classList.remove('collapsed');
+            setToggle('bx-menu', true);
         }
-        aside_toggle.innerHTML = '<i class="bx bx-menu"></i>';
     } else {
         // Clear desktop collapsed class; mobile visibility is via display
         aside.classList.remove('collapsed');
         if (state === 'expanded') {
             aside.style.display = 'block';
-            aside_toggle.innerHTML = '<i class="bx bx-x"></i>';
+            setToggle('bx-x', true);
         } else {
             aside.style.display = 'none';
-            aside_toggle.innerHTML = '<i class="bx bx-menu"></i>';
+            setToggle('bx-menu', false);
         }
     }
+}
+
+var resizeTimer;
+window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
 });
 
 // ─── Background images ────────────────────────────────────────────────────
 
-window.addEventListener('load', function () {
+// Se ejecuta en cuanto el script está disponible (al final del <body>) para
+// que las imágenes de fondo empiecen a descargarse cuanto antes (mejora el LCP).
+function applyBackgrounds() {
     var bg = document.getElementsByClassName('bg');
     for (var i = 0; i < bg.length; i++) {
-        bg[i].style.backgroundImage = 'url(' + bg[i].getAttribute('data-bg') + ')';
+        var url = bg[i].getAttribute('data-bg');
+        if (url) bg[i].style.backgroundImage = 'url(' + url + ')';
     }
-});
+}
+applyBackgrounds();
 
 // ─── Click handler ────────────────────────────────────────────────────────
 

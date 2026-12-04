@@ -1,6 +1,6 @@
 ---
 layout: post
-titulo: Sobrecarga de operadores
+title: Sobrecarga de operadores
 autor: javier
 banner: 
 description: Los operadores se pueden sobrecargar para conseguir reducir, optimizar y simplificar tareas que se realizan con las estructuras de datos, pues permiten redefinir el comportamiento de operadores como +, -, * o == para que funcionen con objetos de clases personalizadas. En este post, se explicará paso a paso cómo hacerlo y qué beneficios tiene, con ejemplos prácticos.

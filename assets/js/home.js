@@ -1,26 +1,25 @@
-// Animación para la timeline de experiencia
-document.addEventListener('DOMContentLoaded', function() {
-    // Función para animar elementos cuando entran en el viewport
-    function animateOnScroll() {
-        const elements = document.querySelectorAll('[data-aos]');
-        
-        elements.forEach(element => {
-            if (isElementInViewport(element)) {
-                element.classList.add('aos-animate');
+// Animación de aparición (timeline de experiencia) mediante IntersectionObserver.
+// Evita el listener de scroll continuo y es más ligero y preciso.
+document.addEventListener('DOMContentLoaded', function () {
+    var elements = document.querySelectorAll('[data-aos]');
+
+    // Navegadores sin soporte: mostrar todo directamente
+    if (!('IntersectionObserver' in window)) {
+        elements.forEach(function (el) { el.classList.add('aos-animate'); });
+        return;
+    }
+
+    var observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('aos-animate');
+                obs.unobserve(entry.target);
             }
         });
-    }
-    
-    // Verificar si un elemento está en el viewport
-    function isElementInViewport(el) {
-        const rect = el.getBoundingClientRect();
-        return (
-            rect.top <= (window.innerHeight || document.documentElement.clientHeight) &&
-            rect.bottom >= 0
-        );
-    }
-    
-    // Ejecutar al cargar y al hacer scroll
-    animateOnScroll();
-    window.addEventListener('scroll', animateOnScroll);
+    }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    elements.forEach(function (el) { observer.observe(el); });
 });

@@ -12,13 +12,13 @@ permalink: /blog/
   <ul class="post-list">
     {% for post in site.posts %}
       <li class="pl-item">
-        <article class="pl-item-content" onclick="location.href='{{ post.url }}'">
-          <a class="post-thumbnail bg" href="{{ post.url }}" alt="{{ post.titulo }}"
+        <article class="pl-item-content">
+          <a class="post-thumbnail bg" href="{{ post.url }}"
             {% if post.banner %}
               data-bg= "{{ post.banner }}" 
             {% endif %}
           >
-            <h2 class="post-title">{{ post.titulo }}</h2>
+            <h2 class="post-title">{{ post.title }}</h2>
           </a>
 
           <div class="pl-item-desc">

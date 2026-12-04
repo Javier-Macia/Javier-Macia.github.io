@@ -5,11 +5,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
   <meta name="author" content="Javier Maciá Sempere">
-  {% if page.description %}
-  <meta name="description" content="{{ page.description }}">
-  {% else %}
-  <meta name="description" content="{{ site.description }}">
-  {% endif %}
 
   {% if page.keywords %}
   <meta name="keywords" content="{{ page.keywords | join: ', ' | escape }}">
@@ -19,53 +14,17 @@
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:site_name" content="Javier Maciá Sempere">
-  {% if page.title %}
-  <meta property="og:title" content="{{ page.title }} - Javier Maciá Sempere">
-  {% else %}
-  <meta property="og:title" content="Javier Maciá Sempere | Desarrollador Full Stack">
-  {% endif %}
-  {% if page.description %}
-  <meta property="og:description" content="{{ page.description }}">
-  {% else %}
-  <meta property="og:description" content="{{ site.description }}">
-  {% endif %}
-  <meta property="og:image" content="{{ '/assets/img/jms.png' | absolute_url }}">
-  <meta property="og:locale" content="es_ES">
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inconsolata&family=Roboto:wght@400;500;700&display=swap">
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:site" content="@javierms_dev">
-  {% if page.title %}
-  <meta name="twitter:title" content="{{ page.title }} - Javier Maciá Sempere">
-  {% else %}
-  <meta name="twitter:title" content="Javier Maciá Sempere | Desarrollador Full Stack">
-  {% endif %}
-  {% if page.description %}
-  <meta name="twitter:description" content="{{ page.description }}">
-  {% else %}
-  <meta name="twitter:description" content="{{ site.description }}">
-  {% endif %}
-  <meta name="twitter:image" content="{{ '/assets/img/jms.png' | absolute_url }}">
-
-  <!-- Canonical URL -->
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
-
-  <title>
-    {% if page.title %}
-    {{ page.title }} - Javier Maciá Sempere
-    {% else %}
-    Javier Maciá Sempere | Desarrollador Full Stack
-    {% endif %}
-  </title>
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/styles.css?v={{ site.time | date: '%s' }}">
   <link rel="shortcut icon" href="{{ site.baseurl }}/assets/img/favicon.png" type="image/x-icon">
 
-  <!-- Iconos -->
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <!-- Iconos (auto-alojados para evitar depender de un CDN de terceros) -->
+  <link href="{{ site.baseurl }}/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
 
   {% feed_meta %}
   {% seo %}
@@ -78,7 +37,7 @@
     "name": "Javier Maciá Sempere",
     "alternateName": "Javier MS",
     "url": "https://javierms.dev/",
-    "image": "https://javierms.dev/assets/img/jms.png",
+    "image": "https://javierms.dev/assets/img/jms.jpg",
     "email": "javierms.dev@gmail.com",
     "jobTitle": "Desarrollador Full Stack",
     "description": "Ingeniero informático y desarrollador Full Stack especializado en Drupal, PHP y JavaScript.",
@@ -96,16 +55,18 @@
   </script>
 
   <script>
-    const theme = localStorage.getItem('theme');
-    const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (theme === 'dark' || (!theme && systemPrefersDark)) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
+    // Evita el parpadeo (FOUC) aplicando el tema antes de pintar
+    (function () {
+      var theme = localStorage.getItem('theme');
+      var systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (theme === 'dark' || (!theme && systemPrefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
   </script>
 </head>
 
 <body>
-  {{ page.custom_css }}
   {% include header.html %}
   <main>
     {% include aside.html %}
@@ -113,15 +74,15 @@
       {{ content }}
     </div>
   </main>
-  <div id="scrolltop-btn" tabindex="0">
-    <i class='bx bxs-chevron-up'></i>
-  </div>
+  <button id="scrolltop-btn" type="button" aria-label="Volver arriba">
+    <i class='bx bxs-chevron-up' aria-hidden="true"></i>
+  </button>
   {% include footer.html %}
+
+  <script src="{{ site.baseurl }}/assets/js/scrolltop.js?v={{ site.time | date: '%s' }}"></script>
+  <script src="{{ site.baseurl }}/assets/js/copy2clipboard.js?v={{ site.time | date: '%s' }}"></script>
+  <script src="{{ site.baseurl }}/assets/js/main.js?v={{ site.time | date: '%s' }}"></script>
+  <script src="{{ site.baseurl }}/assets/js/dark-mode.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 
 </html>
-
-<script src="{{ site.baseurl }}/assets/js/scrolltop.js?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ site.baseurl }}/assets/js/copy2clipboard.js?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ site.baseurl }}/assets/js/main.js?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ site.baseurl }}/assets/js/dark-mode.js?v={{ site.time | date: '%s' }}"></script>

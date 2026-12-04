@@ -1,12 +1,12 @@
 <header>
-    <a href="/" class="logo-wrapper">
-        <h1>jms.</h1>
+    <a href="{{ site.baseurl }}/" class="logo-wrapper" aria-label="Ir al inicio">
+        <span class="logo-text">jms.</span>
     </a>
     {% include navigation.html %}
-    <div class="theme-toggle" id="theme-toggle-header">
-        <i class='bx bx-moon'></i>
-    </div>
-    <div id="aside-toggle">
-        <i class='bx bx-menu'></i>
-    </div>
+    <button class="theme-toggle" id="theme-toggle-header" type="button" aria-label="Cambiar entre modo claro y oscuro">
+        <i class='bx bx-moon' aria-hidden="true"></i>
+    </button>
+    <button id="aside-toggle" type="button" aria-label="Mostrar u ocultar el menú lateral" aria-expanded="false" aria-controls="aside-nav">
+        <i class='bx bx-menu' aria-hidden="true"></i>
+    </button>
 </header>

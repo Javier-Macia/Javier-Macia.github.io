@@ -1,8 +1,8 @@
 ---
 layout: post
-titulo: Sintaxis de Markdown
+title: Sintaxis de Markdown
 autor: javier
-banner: /assets/img/posts/2024-04-07/banner.png
+banner: /assets/img/posts/2024-04-07/banner.jpg
 description: En este post, se profundiza sobre qué es Markdown y qué sintaxis tiene.
 keywords:
   - Markdown

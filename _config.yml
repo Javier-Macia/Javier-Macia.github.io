@@ -24,14 +24,27 @@ author:
   name: Javier Maciá Sempere
   email: javierms.dev@gmail.com
   url: "https://javierms.dev/"
+  twitter: javierms_dev
 description: >-
   Portfolio personal de Javier Maciá Sempere, ingeniero informático y desarrollador Full Stack.
   Especializado en Drupal, PHP, JavaScript, Next.js y TypeScript.
   Explora mi experiencia, proyectos y conocimientos en desarrollo web.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://javierms.dev/" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://javierms.dev" # the base hostname & protocol for your site, e.g. http://example.com
 github_username:  javier-macia
 date_locale: es
+
+# SEO (used by jekyll-seo-tag)
+logo: /assets/img/jms.jpg
+twitter:
+  username: javierms_dev
+  card: summary
+social:
+  name: Javier Maciá Sempere
+  links:
+    - https://www.linkedin.com/in/javiermaciasempere/
+    - https://github.com/Javier-Macia
+    - https://gitlab.com/Javier-Macia
 
 # Build settings
 plugins:
@@ -47,8 +60,6 @@ collections:
     permalink: /:path/
   authors:
     output: true
-  subjects:
-    output: true
 
 defaults:
   - scope:
@@ -63,14 +74,10 @@ defaults:
       layout: "post"
   - scope:
       path: ""
-      type: "explanations"
-    values:
-      layout: "explanation"
-  - scope:
-      path: ""
     values:
       lang: "es"
       layout: "default"
+      image: /assets/img/jms.jpg
 
 
 # Exclude from processing.

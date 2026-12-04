@@ -1,0 +1,105 @@
+---
+/* UN componente para los tres formatos de certificado que antes eran
+   tres ficheros HTML distintos (cisco.html, forcontu.html, saturday_ai.html).
+   Los campos que CISCO no tiene son simplemente opcionales. */
+import { mesLargo } from '../../lib/dates';
+
+export interface Enlace { url: string; label: string }
+export interface Certificate {
+  titulo: string;
+  subtitulo?: string;
+  fecha?: string;
+  emisor?: string;
+  imagen: string;
+  ancho?: number;
+  alto?: number;
+  descripcion?: string;
+  enlace: Enlace;
+}
+
+interface Props { cert: Certificate; icon: string }
+const { cert, icon } = Astro.props;
+const compacto = !cert.descripcion;
+---
+
+<article class:list={['cert', { compacto }]}>
+  <div class="img">
+    <img
+      src={cert.imagen}
+      alt={cert.titulo}
+      width={cert.ancho ?? 240}
+      height={cert.alto ?? 240}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+
+  <div class="info">
+    <header>
+      {!compacto && (
+        <span class="ic"><i class={`bx ${icon}`} aria-hidden="true"></i></span>
+      )}
+      <div>
+        <h4>{cert.titulo}</h4>
+        {cert.subtitulo && <p class="sub">{cert.subtitulo}</p>}
+      </div>
+    </header>
+
+    {(cert.fecha || cert.emisor) && (
+      <p class="meta">
+        {cert.fecha && (
+          <span><i class="bx bx-calendar" aria-hidden="true"></i> {mesLargo(cert.fecha)}</span>
+        )}
+        {cert.emisor && (
+          <span><i class="bx bxs-institution" aria-hidden="true"></i> {cert.emisor}</span>
+        )}
+      </p>
+    )}
+
+    {cert.descripcion && <p class="desc">{cert.descripcion}</p>}
+
+    <a href={cert.enlace.url} target="_blank" rel="noopener noreferrer">
+      <i class="bx bx-file-blank" aria-hidden="true"></i> {cert.enlace.label}
+    </a>
+  </div>
+</article>
+
+<style>
+  .cert {
+    display: grid; grid-template-columns: minmax(0, 170px) 1fr; gap: 1.25rem;
+    align-items: center; padding: 1.1rem 1.25rem;
+    background: var(--white); border: 1px solid var(--light-grey-border);
+    border-radius: 12px;
+  }
+  .cert.compacto { grid-template-columns: minmax(0, 110px) 1fr; gap: 1rem; }
+
+  .img { display: grid; place-items: center; }
+  .img img { max-width: 100%; height: auto; object-fit: contain; }
+
+  .info { display: grid; gap: .5rem; min-width: 0; }
+  header { display: flex; gap: .7rem; align-items: flex-start; }
+  .ic {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 9px;
+    display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); font-size: 1.2rem;
+  }
+  h4 { font-size: 1.05rem; line-height: 1.3; }
+  .sub { margin: .2rem 0 0; font-size: .85rem; color: var(--grey); line-height: 1.45; }
+
+  .meta { margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .82rem; color: var(--grey); }
+  .meta i { color: var(--accent); }
+
+  .desc { margin: 0; font-size: .9rem; line-height: 1.6; }
+
+  a {
+    justify-self: start; display: inline-flex; gap: .4rem; align-items: center;
+    font-size: .87rem; font-weight: 500; padding: .4rem .8rem;
+    border: 1px solid var(--accent); border-radius: 8px; color: var(--accent);
+  }
+  a:hover { background: var(--accent); color: #fff; text-decoration: none; }
+
+  @media (max-width: 620px) {
+    .cert, .cert.compacto { grid-template-columns: 1fr; }
+    .img img { max-height: 180px; }
+  }
+</style>

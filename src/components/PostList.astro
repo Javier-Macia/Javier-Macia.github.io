@@ -1,0 +1,21 @@
+---
+import PostCard from './PostCard.astro';
+
+interface Item {
+  title: string; description: string; date: Date; url: string;
+  tags?: string[]; banner?: string | null; badge?: string;
+}
+interface Props { items: Item[]; empty?: string }
+const { items, empty = 'Todavía no hay nada por aquí.' } = Astro.props;
+---
+{items.length === 0
+  ? <p class="empty">{empty}</p>
+  : <div class="grid">{items.map((i) => <PostCard {...i} />)}</div>}
+
+<style>
+  .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .empty {
+    padding: 2rem; text-align: center; color: var(--grey);
+    border: 1px dashed var(--light-grey-border); border-radius: 12px;
+  }
+</style>

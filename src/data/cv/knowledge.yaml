@@ -1,0 +1,30 @@
+# Conocimientos. Sustituye a los 3 ficheros HTML de
+# _includes/home_sections/knowledge/ (64 líneas -> 1 fichero de datos).
+
+- grupo: Lenguajes de programación
+  icon: bx-code-alt
+  items:
+    - { nombre: "C++",        icon: bxl-c-plus-plus }
+    - { nombre: HTML,         icon: bxl-html5 }
+    - { nombre: CSS,          icon: bxl-css3 }
+    - { nombre: JavaScript,   icon: bxl-javascript }
+    - { nombre: Java,         icon: bxl-java }
+    - { nombre: SQL,          icon: bx-data }
+    - { nombre: PHP,          icon: bxl-php }
+    - { nombre: Python,       icon: bxl-python }
+
+- grupo: Frameworks y librerías
+  icon: bx-layer
+  items:
+    - { nombre: React,        icon: bxl-react }
+    - { nombre: Node.js,      icon: bxl-nodejs }
+    - { nombre: Drupal,       icon: bxl-drupal }
+    - { nombre: Bootstrap,    icon: bxl-bootstrap }
+
+- grupo: Idiomas
+  icon: bx-globe
+  items:
+    - { nombre: Español,      icon: bxs-circle }
+    - { nombre: Inglés,       icon: bxs-circle }
+    - { nombre: Catalán,      icon: bxs-circle }
+    - { nombre: Alemán,       icon: bxs-circle }

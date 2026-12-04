@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExperienceItem from '../components/cv/ExperienceItem.astro';
+import CertificateCard from '../components/cv/CertificateCard.astro';
+import KnowledgeGroup from '../components/cv/KnowledgeGroup.astro';
+import ContactLinks from '../components/cv/ContactLinks.astro';
+import { loadData } from '../lib/data';
+
+import type { Job } from '../components/cv/ExperienceItem.astro';
+import type { Certificate } from '../components/cv/CertificateCard.astro';
+import type { Group } from '../components/cv/KnowledgeGroup.astro';
+import type { Contacto } from '../components/cv/ContactLinks.astro';
+
+interface Profile {
+  nombre: string;
+  titular: string;
+  intro: string[];
+  contacto: Contacto[];
+}
+interface CertGroup { grupo: string; emoji: string; icon: string; items: Certificate[] }
+
+// Cuatro ficheros YAML = toda la fuente de verdad del CV.
+const profile = loadData<Profile>('cv/profile.yaml');
+const jobs = loadData<Job[]>('cv/experience.yaml');
+const certGroups = loadData<CertGroup[]>('cv/certificates.yaml');
+const knowledge = loadData<Group[]>('cv/knowledge.yaml');
+
+const totalCerts = certGroups.reduce((n, g) => n + g.items.length, 0);
+---
+
+<BaseLayout
+  title="CV · Javier Maciá Sempere"
+  description="Currículum de Javier Maciá Sempere: experiencia, conocimientos y certificaciones."
+  section="dev"
+>
+  <header class="hero">
+    <picture>
+      <source srcset="/assets/img/jms.webp" type="image/webp" />
+      <img src="/assets/img/jms.jpg" alt={profile.nombre} width="413" height="531" />
+    </picture>
+    <div>
+      <h1>{profile.nombre}</h1>
+      <p class="titular">{profile.titular}</p>
+      <ContactLinks items={profile.contacto} />
+    </div>
+  </header>
+
+  <h2 class="section-title"><i class="bx bx-happy-beaming"></i> Sobre mí</h2>
+  <div class="intro">
+    {profile.intro.map((p) => <p>{p}</p>)}
+  </div>
+
+  <h2 class="section-title"><i class="bx bx-briefcase"></i> Experiencia</h2>
+  <div class="timeline">
+    {jobs.map((job) => <ExperienceItem job={job} />)}
+  </div>
+
+  <h2 class="section-title"><i class="bx bxs-graduation"></i> Conocimientos</h2>
+  <div class="knowledge">
+    {knowledge.map((group) => <KnowledgeGroup group={group} />)}
+  </div>
+
+  <h2 class="section-title">
+    <i class="bx bx-certification"></i> Certificados
+    <span class="count">{totalCerts}</span>
+  </h2>
+  {certGroups.map((g) => (
+    <section class="certgroup">
+      <h3>{g.emoji} {g.grupo}</h3>
+      <div class="certs">
+        {g.items.map((cert) => <CertificateCard cert={cert} icon={g.icon} />)}
+      </div>
+    </section>
+  ))}
+
+  <style>
+    .hero { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+    .hero picture { flex: 0 0 150px; }
+    .hero img { border-radius: 12px; border: 2px solid var(--accent); }
+    .hero > div { flex: 1; min-width: 270px; display: grid; gap: .75rem; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+    .titular { margin: 0; color: var(--accent); font-weight: 500; }
+
+    .intro { max-width: 70ch; }
+    .timeline { margin-top: 1.5rem; }
+
+    .knowledge { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+
+    .count {
+      margin-left: auto; font-size: .8rem; font-weight: 500;
+      padding: .1rem .55rem; border-radius: 99px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .certgroup { margin-block: 1.75rem; }
+    .certgroup h3 { font-size: 1.1rem; margin-bottom: .9rem; }
+    .certs { display: grid; gap: 1rem; }
+  </style>
+</BaseLayout>

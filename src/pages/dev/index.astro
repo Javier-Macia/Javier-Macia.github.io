@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { SPACES, getType, urlOf } from '../../config/content';
+
+const space = SPACES.dev;
+const type = getType('dev');
+
+const posts = (await getCollection('dev', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const items = posts.map((p) => ({
+  title: p.data.title,
+  description: p.data.description,
+  date: p.data.date,
+  url: urlOf(type, p.id),
+  tags: p.data.tags,
+  banner: p.data.banner,
+}));
+---
+
+<BaseLayout title="Dev · Javier Maciá" description={space.tagline} section="dev">
+  <header class="hd">
+    <h1><i class={`bx ${space.icon}`}></i> Dev</h1>
+    <p>{space.tagline}</p>
+    <p class="count">{posts.length} {posts.length === 1 ? 'artículo' : 'artículos'}</p>
+  </header>
+
+  <PostList items={items} empty="Aún no hay artículos publicados." />
+
+  <style>
+    .hd { margin-bottom: 2rem; }
+    h1 { font-size: 2.3rem; display: flex; align-items: center; gap: .6rem; }
+    h1 i { color: var(--accent); }
+    .hd > p { color: var(--grey); max-width: 60ch; margin-block: .5rem 0; }
+    .count { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--grey); }
+  </style>
+</BaseLayout>

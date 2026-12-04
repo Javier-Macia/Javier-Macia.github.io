@@ -1,0 +1,108 @@
+---
+// UN componente. N empleos. Props tipadas: si falta un campo, falla el build.
+import { rangoLargo, duracion } from '../../lib/dates';
+
+export interface Period      { start: string; end: string | null }
+export interface Achievement { icon: string; text: string }
+export interface Job {
+  company: string;
+  role: string;
+  logo?: string;
+  icon?: string;
+  periods: Period[];
+  skills: string[];
+  achievements: Achievement[];
+}
+
+interface Props { job: Job }
+const { job } = Astro.props;
+---
+
+<article class="item">
+  <div class="dot">
+    {job.logo
+      ? <img src={`/assets/img/logos/${job.logo}`} alt={`Logo ${job.company}`} loading="lazy" decoding="async" />
+      : <i class={`bx ${job.icon ?? 'bx-briefcase'}`} aria-hidden="true"></i>}
+  </div>
+
+  <div class="content">
+    <p class="date">
+      <span>{rangoLargo(job.periods)}</span>
+      <span class="dur">{duracion(job.periods)}</span>
+    </p>
+
+    <div class="card">
+      <header>
+        <h3>{job.company}</h3>
+        <span class="badge">{job.role}</span>
+      </header>
+
+      <ul class="skills">
+        {job.skills.map((s) => <li>{s}</li>)}
+      </ul>
+
+      <ul class="achievements">
+        {job.achievements.map((a) => (
+          <li>
+            <i class={`bx ${a.icon}`} aria-hidden="true"></i>
+            <span>{a.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</article>
+
+<style>
+  /* CSS scoped: solo afecta a este componente. Sin cascada global. */
+  .item { display: flex; gap: 1.25rem; position: relative; padding-bottom: 2.5rem; }
+  .item::before {
+    content: ''; position: absolute; left: 29px; top: 68px; bottom: 0;
+    width: 2px; background: var(--light-grey-border);
+  }
+  .item:last-child::before { display: none; }
+
+  .dot {
+    flex: 0 0 60px; height: 60px; border-radius: 50%;
+    background: var(--white); border: 2px solid var(--accent);
+    display: grid; place-items: center; overflow: hidden; z-index: 1;
+  }
+  .dot img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+  .dot i { font-size: 1.6rem; color: var(--accent); }
+
+  .content { flex: 1; min-width: 0; }
+  .date {
+    margin: 0 0 .5rem; display: flex; flex-wrap: wrap; gap: .5rem .75rem;
+    align-items: baseline; font-size: .9rem; color: var(--grey);
+  }
+  .dur {
+    font-size: .78rem; padding: .1rem .5rem; border-radius: 99px;
+    background: var(--accent-soft); color: var(--accent); font-weight: 500;
+  }
+
+  .card {
+    background: var(--white); border: 1px solid var(--light-grey-border);
+    border-radius: 10px; padding: 1.1rem 1.25rem;
+  }
+  .card header { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; }
+  .card h3 { font-size: 1.1rem; }
+  .badge {
+    font-size: .8rem; padding: .15rem .6rem; border-radius: 99px;
+    background: var(--accent); color: #fff;
+  }
+
+  .skills { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .85rem 0 0; }
+  .skills li {
+    font-size: .76rem; padding: .18rem .55rem; border-radius: 4px;
+    background: var(--accent-soft); color: var(--black);
+  }
+
+  .achievements { list-style: none; margin: 1rem 0 0; display: grid; gap: .5rem; }
+  .achievements li { display: flex; gap: .6rem; align-items: flex-start; font-size: .93rem; line-height: 1.5; }
+  .achievements i { color: var(--accent); font-size: 1.05rem; flex: 0 0 auto; margin-top: .15rem; }
+
+  @media (max-width: 560px) {
+    .item::before { display: none; }
+    .dot { flex-basis: 46px; height: 46px; }
+  }
+</style>

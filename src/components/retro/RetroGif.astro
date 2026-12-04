@@ -1,0 +1,81 @@
+---
+/* Los "GIFs" de 2003, pero en SVG animado inline.
+   Cero ficheros binarios, escalan bien y pesan nada.
+   Sustitúyelos por .gif de verdad cuando los tengas: misma API. */
+
+interface Props {
+  name: 'obras' | 'nuevo' | 'mail' | 'estrella' | 'disquete';
+  size?: number;
+}
+const { name, size = 48 } = Astro.props;
+---
+
+{name === 'obras' && (
+  <svg class="g obras" width={size * 1.6} height={size} viewBox="0 0 80 50" role="img" aria-label="En obras">
+    <rect x="0" y="34" width="80" height="4" fill="#808080" />
+    <g>
+      <rect x="8" y="14" width="64" height="12" fill="#ffcc00" stroke="#000" stroke-width="1.5" />
+      <path d="M8 26 L20 14 M20 26 L32 14 M32 26 L44 14 M44 26 L56 14 M56 26 L68 14"
+            stroke="#000" stroke-width="3" fill="none" />
+      <rect x="12" y="26" width="4" height="10" fill="#555" />
+      <rect x="64" y="26" width="4" height="10" fill="#555" />
+    </g>
+    <circle class="lamp" cx="40" cy="8" r="4" fill="#ff2200" />
+  </svg>
+)}
+
+{name === 'nuevo' && (
+  <svg class="g" width={size} height={size * 0.6} viewBox="0 0 80 48" role="img" aria-label="Nuevo">
+    <polygon class="burst"
+      points="40,2 47,16 62,10 56,24 72,26 56,32 64,46 46,40 40,46 34,40 16,46 24,32 8,26 24,24 18,10 33,16"
+      fill="#ff0000" stroke="#ffff00" stroke-width="1.5" />
+    <text x="40" y="31" text-anchor="middle" font-family="'Comic Sans MS',cursive"
+          font-size="14" font-weight="700" fill="#ffff00">NEW!</text>
+  </svg>
+)}
+
+{name === 'mail' && (
+  <svg class="g mail" width={size} height={size * 0.7} viewBox="0 0 60 42" role="img" aria-label="Correo">
+    <rect x="3" y="6" width="54" height="34" rx="2" fill="#ffffff" stroke="#000" stroke-width="2" />
+    <path d="M3 8 L30 28 L57 8" fill="none" stroke="#000" stroke-width="2" />
+    <path d="M3 38 L22 22 M57 38 L38 22" fill="none" stroke="#999" stroke-width="1.5" />
+  </svg>
+)}
+
+{name === 'estrella' && (
+  <svg class="g star" width={size} height={size} viewBox="0 0 40 40" role="img" aria-label="Estrella">
+    <polygon points="20,2 24,15 38,15 27,24 31,38 20,29 9,38 13,24 2,15 16,15"
+             fill="#ffff00" stroke="#ffaa00" stroke-width="1.5" />
+  </svg>
+)}
+
+{name === 'disquete' && (
+  <svg class="g" width={size} height={size} viewBox="0 0 40 40" role="img" aria-label="Disquete">
+    <rect x="3" y="3" width="34" height="34" rx="2" fill="#1a1a66" stroke="#000" stroke-width="2" />
+    <rect x="11" y="3" width="18" height="13" fill="#ccc" stroke="#000" />
+    <rect x="19" y="4" width="7" height="11" fill="#444" />
+    <rect x="9" y="22" width="22" height="15" fill="#e8e8e8" stroke="#000" />
+    <rect x="12" y="25" width="16" height="2" fill="#999" />
+    <rect x="12" y="29" width="16" height="2" fill="#999" />
+  </svg>
+)}
+
+<style>
+  .g { display: inline-block; vertical-align: middle; image-rendering: pixelated; }
+
+  .lamp { animation: flash 1s steps(2, start) infinite; }
+  @keyframes flash { to { opacity: .15; } }
+
+  .burst { animation: pulse 1.4s ease-in-out infinite; transform-origin: 40px 24px; }
+  @keyframes pulse { 50% { transform: scale(1.12) rotate(-4deg); } }
+
+  .mail { animation: nudge 2.2s ease-in-out infinite; }
+  @keyframes nudge { 25% { transform: translateY(-4px) rotate(-5deg); } 50% { transform: none; } }
+
+  .star { animation: twinkle 1.8s ease-in-out infinite; transform-origin: 20px 20px; }
+  @keyframes twinkle { 50% { transform: scale(.7) rotate(25deg); opacity: .6; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lamp, .burst, .mail, .star { animation: none; }
+  }
+</style>

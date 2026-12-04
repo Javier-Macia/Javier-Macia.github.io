@@ -1,0 +1,150 @@
+---
+/* Shell COMPLETAMENTE independiente para /blog/.
+   No importa tokens.css ni global.css: /blog/ no comparte diseño con el resto.
+   Lo único compartido con /dev/ es la capa de datos (las content collections). */
+import '../styles/retro.css';
+import RetroGif from '../components/retro/RetroGif.astro';
+import { typesOf, baseOf } from '../config/content';
+
+interface Props { title: string; description?: string }
+const { title, description = '' } = Astro.props;
+
+const path = Astro.url.pathname;
+const types = typesOf('blog');
+const activo = (href: string) => path === href || path.startsWith(href);
+
+// Contador de visitas: 6 dígitos, como manda la tradición.
+const visitas = String(104729).padStart(6, '0').split('');
+
+const badges = [
+  { t: 'BEST VIEWED IN NETSCAPE', bg: '#000080', fg: '#ffffff' },
+  { t: 'MADE WITH NOTEPAD',       bg: '#c0c0c0', fg: '#000080' },
+  { t: 'HTML 4.0 VALID',          bg: '#ff6600', fg: '#ffffff' },
+  { t: '800x600 OPTIMIZED',       bg: '#008080', fg: '#ffff00' },
+  { t: 'NO FRAMES!',              bg: '#990000', fg: '#ffff00' },
+];
+---
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="stylesheet" href="/assets/vendor/boxicons/css/boxicons.min.css" />
+</head>
+
+<body class="retro">
+  <div class="r-shell">
+
+    <!-- ── Cabecera ─────────────────────────────────────────────────────── -->
+    <div class="r-banner">
+      <h1 class="r-title">~ La web de Javi ~</h1>
+      <p class="r-tagline">Mi rinconcito personal en Internet</p>
+
+      <div class="r-marquee">
+        <span>
+          *** BIENVENID@ A MI PAGINA PERSONAL *** Esta web esta EN OBRAS
+          permanentes *** Firma mi libro de visitas *** Mejor vista a 800x600 ***
+          Actualizada por ultima vez: hoy mismo ***
+        </span>
+      </div>
+
+      <ul class="r-nav">
+        <li><a href="/blog/" class={path === '/blog/' ? 'on' : undefined}>Inicio</a></li>
+        {types.map((t) => (
+          <li>
+            <a href={`${baseOf(t)}/`} class={activo(`${baseOf(t)}/`) ? 'on' : undefined}>
+              {t.label}
+            </a>
+          </li>
+        ))}
+        <li><a href="/">⬅ Volver a la web seria</a></li>
+      </ul>
+    </div>
+
+    <!-- ── Cuerpo a dos columnas ────────────────────────────────────────── -->
+    <div class="r-cols">
+
+      <aside class="r-panel r-side">
+        <h3>Sobre mí</h3>
+        <div class="r-inset" style="text-align:center">
+          <img src="/assets/img/jms.jpg" alt="Javi" width="120" height="154"
+               style="max-width:100%;border:2px ridge #c0c0c0" />
+          <p style="font-size:.78rem;margin:6px 0 0">
+            Javi, 🖥️ informático<br />Alicante, España
+          </p>
+        </div>
+
+        <h3 style="margin-top:12px">Secciones</h3>
+        <ul>
+          {types.map((t) => (
+            <li>
+              <a href={`${baseOf(t)}/`}>📁 {t.label}</a>
+              {t.id === 'diario' && <RetroGif name="nuevo" size={34} />}
+            </li>
+          ))}
+        </ul>
+
+        <h3 style="margin-top:12px">Escríbeme</h3>
+        <div style="text-align:center">
+          <a href="mailto:javierms.dev@gmail.com" aria-label="Mándame un correo">
+            <RetroGif name="mail" size={44} />
+          </a>
+          <p style="font-size:.72rem;margin:4px 0 0">
+            <span class="r-blink">¡Firma mi libro de visitas!</span>
+          </p>
+        </div>
+
+        <h3 style="margin-top:12px">Visitas</h3>
+        <div style="text-align:center">
+          <span class="r-counter">
+            {visitas.map((d) => <span>{d}</span>)}
+          </span>
+        </div>
+
+        <h3 style="margin-top:12px">En obras</h3>
+        <div style="text-align:center">
+          <RetroGif name="obras" size={44} />
+          <p style="font-size:.72rem;margin:4px 0 0">Secciones nuevas pronto…</p>
+        </div>
+      </aside>
+
+      <main class="r-panel">
+        <slot />
+      </main>
+    </div>
+
+    <!-- ── Pie ──────────────────────────────────────────────────────────── -->
+    <hr class="r-hr" />
+
+    <div class="r-panel r-foot">
+      <div class="r-badges">
+        {badges.map((b) => (
+          <span class="r-badge" style={`background:${b.bg};color:${b.fg}`}>{b.t}</span>
+        ))}
+      </div>
+
+      <hr class="r-hr" />
+
+      <p>
+        <RetroGif name="estrella" size={22} />
+        Esta pagina es parte del <a href="/blog/">WebRing de Javi</a>
+        <RetroGif name="estrella" size={22} />
+      </p>
+      <p>
+        <RetroGif name="disquete" size={20} />
+        © {new Date().getFullYear()} Javier Maciá &middot; Hecho con mucho cariño y
+        poco CSS moderno
+      </p>
+      <p style="font-size:.72rem;color:#555">
+        <a href="/">Volver a javierms.dev</a> &middot;
+        <a href="/dev/">Blog técnico</a> &middot;
+        <a href="/cv/">Mi CV</a>
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>

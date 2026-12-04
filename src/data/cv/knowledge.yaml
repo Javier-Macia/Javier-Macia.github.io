@@ -14,7 +14,7 @@
     - { nombre: Python,       icon: bxl-python }
 
 - grupo: Frameworks y librerías
-  icon: bx-layer
+  icon: bx-layout
   items:
     - { nombre: React,        icon: bxl-react }
     - { nombre: Node.js,      icon: bxl-nodejs }
@@ -22,7 +22,7 @@
     - { nombre: Bootstrap,    icon: bxl-bootstrap }
 
 - grupo: Idiomas
-  icon: bx-globe
+  icon: bx-conversation
   items:
     - { nombre: Español,      icon: bxs-circle }
     - { nombre: Inglés,       icon: bxs-circle }

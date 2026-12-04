@@ -44,7 +44,7 @@ export const SPACES: Record<SpaceId, Space> = {
     section: 'blog',
     base: '/blog',
     tagline: 'Mi espacio personal. Lo que no cabe en un artículo técnico.',
-    icon: 'bx-coffee',
+    icon: 'bx-happy-beaming',
   },
 };
 
@@ -54,14 +54,14 @@ export const CONTENT_TYPES: ContentType[] = [
     space: 'dev',
     label: 'Artículos',
     tagline: 'Notas técnicas y cosas que me encuentro trabajando.',
-    icon: 'bx-file',
+    icon: 'bx-code-block',
   },
   {
     id: 'diario',
     space: 'blog',
     label: 'Diario',
     tagline: 'Entradas sueltas, sin pretensión de artículo.',
-    icon: 'bx-notepad',
+    icon: 'bx-file-blank',
   },
 ];
 

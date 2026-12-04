@@ -1,60 +1,259 @@
 ---
 const path = Astro.url.pathname;
+
 const nav = [
-  { href: '/',     label: 'Inicio', icon: 'bx-home-alt' },
-  { href: '/cv/',   label: 'CV',     icon: 'bx-id-card' },
-  { href: '/blog/', label: 'Blog',   icon: 'bx-coffee' },
-  { href: '/dev/',  label: 'Dev',    icon: 'bx-code-alt' },
+  { href: '/',     label: 'Inicio', icon: 'bx-layout' },
+  { href: '/cv/',  label: 'CV',     icon: 'bx-briefcase' },
+  { href: '/dev/', label: 'Dev',    icon: 'bx-code-alt' },
+  { href: '/blog/', label: 'Personal', icon: 'bx-happy-beaming' },
 ];
+
 const activo = (href: string) =>
   href === '/' ? path === '/' : path.startsWith(href);
 ---
+
 <header>
-  <a class="brand" href="/">Javier Maciá</a>
-  <nav>
+  <a class="brand" href="/">
+    <span class="mark">JM</span>
+    <span class="name">Javier Maciá</span>
+  </a>
+
+  <!-- Navegación: inline en escritorio, panel desplegable en móvil -->
+  <nav id="nav" aria-label="Navegación principal">
     {nav.map((n) => (
-      <a href={n.href} class:list={['link', { on: activo(n.href) }]}>
+      <a href={n.href} class:list={['link', { on: activo(n.href) }]}
+         aria-current={activo(n.href) ? 'page' : undefined}>
         <i class={`bx ${n.icon}`} aria-hidden="true"></i><span>{n.label}</span>
       </a>
     ))}
   </nav>
-  <button id="theme" type="button" aria-label="Cambiar tema">
-    <i class="bx bx-moon" aria-hidden="true"></i>
-  </button>
+
+  <div class="actions">
+    <button id="theme" type="button" aria-label="Cambiar tema">
+      <i class="bx bx-moon" aria-hidden="true"></i>
+    </button>
+
+    <button id="burger" type="button" aria-label="Abrir menú"
+            aria-expanded="false" aria-controls="nav">
+      <span class="bars" aria-hidden="true"><b></b><b></b><b></b></span>
+    </button>
+  </div>
 </header>
 
+<div id="scrim" hidden></div>
+
 <script is:inline>
-  document.getElementById('theme')?.addEventListener('click', () => {
-    const r = document.documentElement;
-    const dark = r.getAttribute('data-theme') === 'dark';
-    dark ? r.removeAttribute('data-theme') : r.setAttribute('data-theme', 'dark');
-    localStorage.setItem('theme', dark ? 'light' : 'dark');
-  });
+  (function () {
+    /* ── Tema: recupera el cambio de icono luna/sol de dark-mode.js ──────── */
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('theme');
+
+    function paintIcon() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      var i = themeBtn && themeBtn.querySelector('i');
+      if (!i) return;
+      i.classList.toggle('bx-sun', dark);
+      i.classList.toggle('bx-moon', !dark);
+      themeBtn.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    }
+    paintIcon();
+
+    themeBtn && themeBtn.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      if (dark) root.removeAttribute('data-theme');
+      else root.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', dark ? 'light' : 'dark');
+      paintIcon();
+    });
+
+    /* ── Menú móvil ──────────────────────────────────────────────────────── */
+    var burger = document.getElementById('burger');
+    var navEl = document.getElementById('nav');
+    var scrim = document.getElementById('scrim');
+    if (!burger || !navEl || !scrim) return;
+
+    function setOpen(open) {
+      document.body.classList.toggle('nav-open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      scrim.hidden = !open;
+    }
+
+    burger.addEventListener('click', function () {
+      setOpen(!document.body.classList.contains('nav-open'));
+    });
+
+    scrim.addEventListener('click', function () { setOpen(false); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
+        setOpen(false);
+        burger.focus();
+      }
+    });
+
+    // Al navegar o al pasar a escritorio, cierra
+    navEl.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    window.matchMedia('(min-width: 721px)').addEventListener('change', function (m) {
+      if (m.matches) setOpen(false);
+    });
+  })();
 </script>
 
 <style>
   header {
-    position: fixed; inset: 0 0 auto; height: var(--header-h); z-index: 10;
-    display: flex; align-items: center; gap: 1.5rem;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 30;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
     padding-inline: clamp(1rem, 4vw, 3rem);
-    background: color-mix(in srgb, var(--background) 88%, transparent);
-    backdrop-filter: blur(8px);
+    background: color-mix(in srgb, var(--background) 85%, transparent);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--light-grey-border);
   }
-  .brand { font-weight: 700; font-size: 1.1rem; color: var(--black); }
-  nav { display: flex; gap: .35rem; margin-left: auto; }
+
+  /* ── Marca ──────────────────────────────────────────────────────────── */
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    color: var(--black);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .brand:hover { text-decoration: none; }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #fff;
+    font-size: .82rem;
+    letter-spacing: .02em;
+  }
+  .name { font-size: 1rem; }
+
+  /* ── Navegación (escritorio) ────────────────────────────────────────── */
+  nav {
+    display: flex;
+    gap: .25rem;
+    margin-left: auto;
+  }
   .link {
-    display: flex; align-items: center; gap: .4rem;
-    padding: .45rem .8rem; border-radius: 8px;
-    color: var(--grey); font-size: .92rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .5rem .85rem;
+    border-radius: 9px;
+    color: var(--grey);
+    font-size: .92rem;
+    white-space: nowrap;
+    transition: background .15s, color .15s;
   }
-  .link:hover { background: var(--accent-soft); text-decoration: none; }
-  .link.on { color: var(--accent); background: var(--accent-soft); font-weight: 500; }
-  button {
-    background: none; border: 1px solid var(--light-grey-border);
-    color: var(--grey); border-radius: 8px; padding: .4rem .55rem;
-    cursor: pointer; font-size: 1.05rem; line-height: 1;
+  .link i { font-size: 1.1rem; }
+  .link:hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+  .link.on { background: var(--accent); color: #fff; font-weight: 500; }
+  .link.on:hover { color: #fff; }
+  .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ── Acciones ───────────────────────────────────────────────────────── */
+  .actions { display: flex; align-items: center; gap: .4rem; }
+
+  .actions button {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--light-grey-border);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--grey);
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: color .15s, border-color .15s;
   }
-  button:hover { color: var(--accent); border-color: var(--accent); }
-  @media (max-width: 620px) { .link span { display: none; } .brand { font-size: .95rem; } }
+  .actions button:hover { color: var(--accent); border-color: var(--accent); }
+  .actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Hamburguesa: solo en móvil */
+  #burger { display: none; }
+  .bars { display: grid; gap: 4px; width: 17px; }
+  .bars b {
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .2s, opacity .2s;
+  }
+
+  #scrim { display: none; }
+
+  /* ═══ Móvil ═════════════════════════════════════════════════════════ */
+  @media (max-width: 720px) {
+    #burger { display: grid; }
+
+    /* nav sale del flujo al hacerse panel, así que el margin-left:auto que
+       empujaba las acciones a la derecha deja de aplicar: lo traslada aquí. */
+    .actions { margin-left: auto; }
+
+    nav {
+      position: fixed;
+      inset: var(--header-h) 0 auto;
+      margin: 0;
+      flex-direction: column;
+      gap: .2rem;
+      padding: .75rem 1rem 1.1rem;
+      background: var(--background);
+      border-bottom: 1px solid var(--light-grey-border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .14);
+
+      /* Oculto por defecto, se despliega al abrir */
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity .18s, transform .18s, visibility .18s;
+    }
+
+    :global(body.nav-open) nav {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .link {
+      width: 100%;
+      padding: .8rem .9rem;
+      font-size: 1rem;
+      border-radius: 10px;
+    }
+    .link i { font-size: 1.3rem; }
+
+    #scrim {
+      display: block;
+      position: fixed;
+      inset: var(--header-h) 0 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, .35);
+    }
+
+    /* Hamburguesa -> X */
+    :global(body.nav-open) .bars b:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    :global(body.nav-open) .bars b:nth-child(2) { opacity: 0; }
+    :global(body.nav-open) .bars b:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  }
+
+  @media (max-width: 400px) {
+    .name { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    nav, .link, .bars b, .actions button { transition: none; }
+  }
 </style>

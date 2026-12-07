@@ -1,0 +1,105 @@
+---
+/* Related: @src/config/content.ts */
+import { getCollection } from 'astro:content';
+import SectionHeading from '../ui/SectionHeading.astro';
+import DevPostItem from '../posts/DevPostItem.astro';
+import PersonalPostItem from '../posts/PersonalPostItem.astro';
+import Icon from '../Icon.astro';
+import { CONTENT_TYPES, SPACES, urlOf } from '../../config/content';
+import { ui, t } from '../../lib/ui';
+
+interface Props { limit?: number }
+const { limit = 3 } = Astro.props;
+
+const todos = (
+  await Promise.all(
+    CONTENT_TYPES.map(async (type) => {
+      const entries = await getCollection(type.id as 'dev', ({ data }) => !data.draft);
+      return entries.map((p) => ({
+        space: type.space,
+        title: p.data.title,
+        description: p.data.description,
+        date: p.data.date,
+        url: urlOf(type, p.id),
+        tags: p.data.tags ?? [],
+        banner: p.data.banner,
+        badge: type.label,
+      }));
+    })
+  )
+).flat();
+
+const items = todos
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+  .slice(0, limit);
+
+const espacios = Object.values(SPACES).map((s) => ({
+  label: s.label,
+  href: `${s.base}/`,
+  icon: s.icon,
+}));
+---
+
+<section class="writing">
+  <SectionHeading icon="doc" title={ui.inicio.escrito_titulo} />
+
+  {items.length === 0 ? (
+    <p class="empty">{ui.inicio.escrito_vacio}</p>
+  ) : (
+    <div class="feed" data-reveal>
+      {items.map((item, idx) =>
+        item.space === 'blog' ? (
+          <PersonalPostItem
+            title={item.title}
+            description={item.description}
+            date={item.date}
+            url={item.url}
+            badge={item.badge}
+            staggerIndex={idx}
+          />
+        ) : (
+          <DevPostItem
+            title={item.title}
+            description={item.description}
+            date={item.date}
+            url={item.url}
+            tags={item.tags}
+            banner={item.banner}
+            staggerIndex={idx}
+          />
+        )
+      )}
+    </div>
+  )}
+
+  <p class="todos" data-reveal>
+    {espacios.map((e) => (
+      <a href={e.href}>
+        <Icon name={e.icon} />
+        <span>{t(ui.inicio.ver_todo, { label: e.label })}</span>
+        <Icon name="arrow" class="flecha" />
+      </a>
+    ))}
+  </p>
+</section>
+
+<style>
+  .feed { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .empty { padding: 2rem; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
+  .todos { display: flex; flex-wrap: wrap; gap: .6rem 1.75rem; margin-block: 1.5rem 0; }
+  .todos a {
+    display: inline-flex; align-items: center; gap: .45rem;
+    min-height: 44px; font-size: .95rem; font-weight: 600; color: var(--accent-ink);
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat; background-position: 0 100%; background-size: 0 1.5px;
+    transition: background-size var(--med) var(--ease);
+  }
+  .todos a:hover { text-decoration: none; background-size: 100% 1.5px; }
+  .todos :global(.flecha) { transition: transform var(--med) var(--ease); }
+  .todos a:hover :global(.flecha) { transform: translateX(4px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .todos a, .todos :global(.flecha) { transition: none; }
+    .todos a:hover :global(.flecha) { transform: none; }
+  }
+</style>

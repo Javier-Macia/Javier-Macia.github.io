@@ -1,0 +1,99 @@
+---
+import ActionButton from '../ui/ActionButton.astro';
+import HeroPortrait from './HeroPortrait.astro';
+import HeroHighlights from './HeroHighlights.astro';
+import PixelPrompt from './PixelPrompt.astro';
+import type { Dato } from './HeroHighlights.astro';
+import type { IconName } from '../../config/icons';
+
+export type { Dato };
+export interface Accion { label: string; url: string; icon: IconName; primary?: boolean }
+export interface Presentacion {
+  nombre: string;
+  rol: string;
+  lead: string;
+  datos: Dato[];
+  acciones: Accion[];
+}
+
+interface Props { data: Presentacion }
+const { data } = Astro.props;
+---
+
+<section class="hero" data-enter>
+  <div class="texto">
+    <h1 class="mask-line" style="--i:0"><span>{data.nombre}</span></h1>
+    <p class="rol r" style="--i:1">{data.rol}</p>
+    <p class="lead r" style="--i:2">{data.lead}</p>
+
+    <div class="r" style="--i:3">
+      <HeroHighlights items={data.datos} />
+    </div>
+
+    <div class="acciones r" style="--i:4">
+      {data.acciones.map((a) => (
+        <ActionButton href={a.url} label={a.label} icon={a.icon} primary={a.primary} />
+      ))}
+    </div>
+  </div>
+
+  <div class="retrato" style="--i:1">
+    <PixelPrompt />
+    <HeroPortrait nombre={data.nombre} size="lg" interactive />
+  </div>
+</section>
+
+<style>
+  .hero { display: grid; gap: 2.25rem; align-items: center; padding-block: 1rem 3rem; }
+  .texto { min-width: 0; }
+
+  h1 {
+    font-size: var(--step-5);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1;
+    margin-bottom: .55rem;
+  }
+
+  .rol {
+    display: inline-flex; align-items: center; gap: .65rem; margin: 0;
+    font-size: clamp(1.05rem, 3.6vw, var(--step-1));
+    font-weight: 650; color: var(--accent-ink);
+  }
+  .rol::before {
+    content: ''; width: 32px; height: 2.5px; border-radius: 2px;
+    background: var(--accent); transform-origin: left;
+    animation: rule-in .6s var(--ease) .18s both;
+  }
+
+  .lead {
+    max-width: 46ch;
+    font-size: clamp(1.04rem, 3.6vw, 1.2rem);
+    line-height: 1.65; margin-block: 1.25rem 0;
+  }
+
+  .acciones { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.85rem; }
+  .retrato { position: relative; justify-self: center; margin-top: 2rem; }
+
+  @keyframes rule-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes portrait-in {
+    from { opacity: 0; transform: translateY(14px) scale(.98); }
+    to   { opacity: 1; transform: none; }
+  }
+  [data-enter] .retrato { animation: portrait-in .45s var(--ease) both; }
+
+  @media (min-width: 720px) {
+    .hero {
+      grid-template-columns: 1fr auto;
+      gap: 3.75rem;
+      min-height: calc(100svh - var(--header-h) - 3.5rem);
+      padding-block: 1.5rem 2.5rem;
+    }
+    .retrato { justify-self: end; order: 2; margin-top: 0; }
+    .texto { order: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-enter] .retrato, .rol::before { animation: none; }
+  }
+</style>

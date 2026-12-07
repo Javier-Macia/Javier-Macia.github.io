@@ -1,0 +1,97 @@
+---
+interface Props {
+  text?: string;
+}
+const { text = '¡Golpéame!' } = Astro.props;
+---
+
+<div class="pixel-bubble" data-pixel-prompt aria-live="polite">
+  <span class="pixel-text">{text}</span>
+  <span class="pixel-tail" aria-hidden="true"></span>
+</div>
+
+<script>
+  const bubble = document.querySelector<HTMLElement>('[data-pixel-prompt]');
+  const portrait = document.querySelector<HTMLElement>('[data-tilt-portrait][data-interactive] .tilt-card');
+
+  if (bubble && portrait) {
+    const dismiss = () => {
+      bubble.classList.add('is-dismissed');
+      bubble.setAttribute('aria-hidden', 'true');
+      window.setTimeout(() => bubble.remove(), 260);
+    };
+
+    portrait.addEventListener('pointerdown', dismiss, { once: true, passive: true });
+    portrait.addEventListener(
+      'keydown',
+      (e) => { if (e.key === 'Enter' || e.key === ' ') dismiss(); },
+      { once: true }
+    );
+  }
+</script>
+
+<style>
+  .pixel-bubble {
+    --px: 3px;
+    --px-bg: var(--surface, #ffffff);
+    --px-border: var(--ink, #0f172a);
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    translate: -50% 0;
+    z-index: 4;
+    display: inline-block;
+    padding: 6px 12px;
+    background: var(--px-bg);
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .03em;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    /* Stepped 8-bit pixel border with drop shadow */
+    box-shadow:
+      0 calc(-1 * var(--px)) 0 0 var(--px-border),
+      0 var(--px) 0 0 var(--px-border),
+      calc(-1 * var(--px)) 0 0 0 var(--px-border),
+      var(--px) 0 0 0 var(--px-border),
+      0 calc(2 * var(--px)) 0 0 rgba(15, 23, 42, .16),
+      var(--px) calc(2 * var(--px)) 0 0 rgba(15, 23, 42, .16);
+    animation: pixel-bob .75s steps(2, end) infinite;
+    transition: opacity .22s ease, transform .22s ease;
+  }
+
+  .pixel-tail {
+    position: absolute;
+    left: calc(50% - 3px);
+    bottom: calc(-2 * var(--px));
+    width: var(--px);
+    height: var(--px);
+    background: var(--px-bg);
+    box-shadow:
+      var(--px) 0 0 0 var(--px-bg),
+      calc(-1 * var(--px)) 0 0 0 var(--px-border),
+      calc(2 * var(--px)) 0 0 0 var(--px-border),
+      0 var(--px) 0 0 var(--px-bg),
+      calc(-1 * var(--px)) var(--px) 0 0 var(--px-border),
+      var(--px) var(--px) 0 0 var(--px-border),
+      0 calc(2 * var(--px)) 0 0 var(--px-border);
+  }
+
+  .pixel-bubble.is-dismissed {
+    opacity: 0;
+    transform: translateY(-6px) scale(.92);
+  }
+
+  @keyframes pixel-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pixel-bubble { animation: none; transition: none; }
+  }
+</style>

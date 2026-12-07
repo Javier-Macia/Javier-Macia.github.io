@@ -1,0 +1,29 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import StackCategory from './StackCategory.astro';
+import { ui } from '../../lib/ui';
+import type { Tec } from './StackCategory.astro';
+
+export type { Tec };
+export interface Stack { grupos: { grupo: string; items: Tec[] }[] }
+
+interface Props { data: Stack }
+const { data } = Astro.props;
+---
+
+<section class="stack">
+  <SectionHeading icon="terminal" title={ui.inicio.stack_titulo} />
+
+  <div class="grupos" data-reveal>
+    {data.grupos.map((g, gi) => (
+      <StackCategory grupo={g.grupo} items={g.items} offset={gi * 5} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .grupos { display: grid; gap: 1.75rem; }
+  @media (min-width: 740px) {
+    .grupos { grid-template-columns: 1fr 1.15fr; gap: 2.5rem; align-items: start; }
+  }
+</style>

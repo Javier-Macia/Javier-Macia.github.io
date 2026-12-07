@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets';
+import DizzyStars from './DizzyStars.astro';
+
+interface Props {
+  nombre: string;
+  size?: 'lg' | 'sm';
+  interactive?: boolean;
+}
+const { nombre, size = 'lg', interactive = false } = Astro.props;
+const Tag = interactive ? 'button' : 'div';
+const slices = interactive ? Array.from({ length: 19 }, (_, i) => -4.5 + i * 0.5) : [];
+---
+
+<div class:list={['portrait-stage', size]} data-tilt-portrait data-interactive={interactive ? '1' : undefined}>
+  <span class="soft-halo" aria-hidden="true"></span>
+  <span class="floor-shadow" aria-hidden="true"></span>
+  {interactive && <DizzyStars />}
+
+  <Tag
+    type={interactive ? 'button' : undefined}
+    class:list={['tilt-card', { 'hit-btn': interactive }]}
+    aria-label={interactive ? `Retrato de ${nombre}` : undefined}
+  >
+    <span class="face face-front">
+      <Image
+        src="/assets/img/jms.webp"
+        alt={interactive ? '' : `Retrato de ${nombre}`}
+        width={413}
+        height={531}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </span>
+
+    {slices.map((z) => (
+      <span class="edge-slice" style={`transform:translateZ(${z}px)`} aria-hidden="true"></span>
+    ))}
+
+    {interactive && (
+      <span class="face face-back" aria-hidden="true">
+        <span class="medal-ring">
+          <span class="medal-mark">JM</span>
+          <span class="medal-sub">BACKEND · IA</span>
+        </span>
+      </span>
+    )}
+  </Tag>
+</div>
+
+<script>
+  import { mountPortraitPhysics } from '../../lib/portrait-physics';
+  document.querySelectorAll<HTMLElement>('[data-tilt-portrait]').forEach(mountPortraitPhysics);
+</script>
+
+<style>
+  .portrait-stage { position: relative; display: inline-block; isolation: isolate; }
+  .soft-halo {
+    position: absolute; inset: -18px -22px -14px -14px; z-index: -2;
+    background:
+      radial-gradient(circle at 32% 24%, rgba(var(--accent-rgb), .24), transparent 58%),
+      radial-gradient(ellipse at 56% 58%, rgba(15, 23, 42, .18), transparent 68%);
+    filter: blur(20px); border-radius: 36px; pointer-events: none;
+    transition: transform .35s var(--ease), opacity .35s var(--ease);
+  }
+  .floor-shadow {
+    position: absolute; left: 8%; right: 8%; bottom: -22px; height: 22px; z-index: -1;
+    background: radial-gradient(ellipse at center, rgba(15, 23, 42, .34) 0%, rgba(15, 23, 42, .12) 48%, transparent 74%);
+    filter: blur(8px); border-radius: 50%; pointer-events: none;
+    transition: transform .35s var(--ease), opacity .35s var(--ease);
+  }
+  .portrait-stage:hover .floor-shadow { transform: scaleX(.94) translateY(2px); opacity: .88; }
+  .tilt-card {
+    position: relative; display: block; padding: 0; border: 0; background: transparent;
+    border-radius: 56px 18px 68px 22px; transform-style: preserve-3d;
+    transition: transform .25s var(--ease); will-change: transform;
+  }
+  .hit-btn { cursor: grab; touch-action: none; user-select: none; font: inherit; color: inherit; }
+  .hit-btn:active { cursor: grabbing; }
+  .edge-slice {
+    position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(135deg, #cbd5e1, #64748b 45%, #94a3b8 70%, #475569);
+  }
+  .face {
+    display: block; backface-visibility: hidden; border-radius: inherit;
+    border: 1px solid #94a3b8; padding: 8px;
+  }
+  .face-front {
+    position: relative; transform: translateZ(5px);
+    background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 26%, #94a3b8 50%, #e2e8f0 74%, #64748b 100%);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, .9), inset 0 -2px 3px rgba(15, 23, 42, .28),
+                0 20px 36px -14px rgba(15, 23, 42, .30), var(--shadow-card-hover);
+  }
+  .face-front img { display: block; height: auto; border-radius: 49px 12px 61px 16px; background: #fff; pointer-events: none; }
+  .lg .face-front img { width: clamp(195px, 46vw, 256px); }
+  .sm .face-front img { width: clamp(135px, 32vw, 154px); }
+
+  .face-back {
+    position: absolute; inset: 0; transform: rotateY(180deg) translateZ(5px);
+    border-radius: 18px 56px 22px 68px;
+    display: grid; place-items: center; padding: 14px;
+    background: repeating-linear-gradient(125deg, rgba(255, 255, 255, .07) 0 2px, transparent 2px 5px),
+                linear-gradient(145deg, #e2e8f0 0%, #94a3b8 42%, #f1f5f9 60%, #64748b 100%);
+    box-shadow: inset 0 2px 6px rgba(15, 23, 42, .25), inset 0 -2px 4px rgba(255, 255, 255, .55),
+                0 20px 36px -14px rgba(15, 23, 42, .32);
+  }
+  .medal-ring {
+    width: 100%; height: 100%; border-radius: 10px 44px 14px 56px;
+    border: 1.5px solid rgba(255, 255, 255, .45); box-shadow: inset 0 1px 4px rgba(15, 23, 42, .25);
+    display: grid; place-content: center; text-align: center; gap: .35rem;
+  }
+  .medal-mark {
+    font-family: var(--font-display); font-size: clamp(2.4rem, 6vw, 3.2rem); font-weight: 800;
+    letter-spacing: -.04em; color: #334155; text-shadow: 0 1px 0 rgba(255, 255, 255, .65);
+  }
+  .medal-sub {
+    font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: .16em;
+    color: #475569; text-shadow: 0 1px 0 rgba(255, 255, 255, .55);
+  }
+  :global([data-theme="dark"]) .soft-halo {
+    background:
+      radial-gradient(circle at 32% 24%, rgba(var(--accent-rgb), .26), transparent 58%),
+      radial-gradient(ellipse at 56% 58%, rgba(0, 0, 0, .58), transparent 70%);
+  }
+  :global([data-theme="dark"]) .floor-shadow {
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .24) 50%, transparent 76%);
+  }
+  :global([data-theme="dark"]) .face { border-color: #64748b; }
+  :global([data-theme="dark"]) .face-front {
+    background: linear-gradient(135deg, #64748b 0%, #334155 28%, #94a3b8 52%, #1e293b 78%, #475569 100%);
+  }
+  :global([data-theme="dark"]) .face-back {
+    background: repeating-linear-gradient(125deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 5px),
+                linear-gradient(145deg, #475569 0%, #1e293b 45%, #64748b 62%, #0f172a 100%);
+  }
+  :global([data-theme="dark"]) .medal-mark { color: #cbd5e1; text-shadow: 0 -1px 0 rgba(0, 0, 0, .6); }
+  :global([data-theme="dark"]) .medal-sub { color: #94a3b8; text-shadow: 0 -1px 0 rgba(0, 0, 0, .6); }
+
+  .portrait-stage.is-dizzy { animation: dizzy-sway .55s ease-in-out infinite alternate; }
+  @keyframes dizzy-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+
+  @media (min-width: 720px) { .lg .face-front img { width: clamp(220px, 24vw, 272px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .tilt-card { transition: none; will-change: auto; }
+    .portrait-stage.is-dizzy { animation: none; }
+  }
+</style>

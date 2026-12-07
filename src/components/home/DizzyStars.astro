@@ -1,0 +1,45 @@
+---
+interface Props {
+  activeClass?: string;
+}
+---
+
+<div class="dizzy-halo" aria-hidden="true">
+  <svg class="star s1" viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 9.3l-4.9 4.3 1.4 6.4L12 16.6 6.5 20l1.4-6.4L3 9.3l6.4-.9z"/></svg>
+  <svg class="star s2" viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 9.3l-4.9 4.3 1.4 6.4L12 16.6 6.5 20l1.4-6.4L3 9.3l6.4-.9z"/></svg>
+  <svg class="star s3" viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 9.3l-4.9 4.3 1.4 6.4L12 16.6 6.5 20l1.4-6.4L3 9.3l6.4-.9z"/></svg>
+</div>
+
+<style>
+  .dizzy-halo {
+    position: absolute; top: -26px; left: 50%; width: 150px; height: 48px;
+    transform: translateX(-50%); pointer-events: none; opacity: 0; z-index: 3;
+    transition: opacity .25s var(--ease);
+  }
+  :global(.is-dizzy) .dizzy-halo { opacity: 1; }
+
+  .star {
+    position: absolute; top: 10px; left: 50%; width: 22px; height: 22px;
+    fill: #f59e0b; stroke: #b45309; stroke-width: 1.3;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .18));
+    animation: orbit-star 1.25s linear infinite;
+  }
+  .s2 { width: 18px; height: 18px; animation-delay: -.42s; }
+  .s3 { width: 15px; height: 15px; animation-delay: -.84s; }
+
+  @keyframes orbit-star {
+    0%   { transform: translate(-50%, 0) translateX(-54px) translateY(4px) scale(.85) rotate(0deg); }
+    25%  { transform: translate(-50%, 0) translateX(0px) translateY(-10px) scale(1.1) rotate(90deg); }
+    50%  { transform: translate(-50%, 0) translateX(54px) translateY(4px) scale(.85) rotate(180deg); }
+    75%  { transform: translate(-50%, 0) translateX(0px) translateY(14px) scale(.7) rotate(270deg); }
+    100% { transform: translate(-50%, 0) translateX(-54px) translateY(4px) scale(.85) rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dizzy-halo { transition: none; }
+    .star { animation: none; }
+    .s1 { transform: translate(-50%, 0) translateX(-40px); }
+    .s2 { transform: translate(-50%, 0) translateY(-6px); }
+    .s3 { transform: translate(-50%, 0) translateX(40px); }
+  }
+</style>

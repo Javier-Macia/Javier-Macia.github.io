@@ -29,4 +29,10 @@ export const collections = {
     loader: md('diario'),
     schema: base,
   }),
+
+  // Registro de avances y cambios de proyectos.
+  noticias: defineCollection({
+    loader: md('noticias'),
+    schema: base,
+  }),
 };

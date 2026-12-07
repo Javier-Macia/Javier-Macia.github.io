@@ -44,6 +44,7 @@ export const SPACES: Record<SpaceId, Space> = {
 export const CONTENT_TYPES: ContentType[] = [
   type('dev', 'dev', 'block'),
   type('diario', 'blog', 'doc'),
+  type('noticias', 'blog', 'doc'),
 ];
 
 export const getType = (id: string): ContentType => {

@@ -1,0 +1,124 @@
+# Interface text for every page except /blog/. Edit values, keep keys.
+# Placeholders in braces ({n}, {label}, {year}) are filled in by code.
+# Guide: TEXTOS.md
+
+marca:
+  iniciales: JM
+  nombre: Javier Maciá
+
+nav:
+  aria: Navegación principal
+  abrir_menu: Abrir menú
+  cerrar_menu: Cerrar menú
+  enlaces:
+    - { href: /, label: Inicio, icon: home }
+    - { href: /cv/, label: CV, icon: cv }
+    - { href: /dev/, label: Dev, icon: dev }
+    - { href: /blog/, label: Personal, icon: personal }
+
+tema:
+  a_oscuro: Cambiar a tema oscuro
+  a_claro: Cambiar a tema claro
+
+comun:
+  saltar: Saltar al contenido
+  volver_arriba: Volver arriba
+  copiar: Copiar
+  copiar_aria: Copiar código
+  copiado: ¡Copiado!
+  error_copia: No se ha podido copiar
+
+pie:
+  aria: Perfiles
+  copyright: "© {year} Javier Maciá Sempere"
+  perfiles:
+    - { href: "https://github.com/Javier-Macia", label: GitHub, icon: github }
+    - { href: "https://gitlab.com/Javier-Macia", label: GitLab, icon: gitlab }
+    - { href: "https://packagist.org/users/JavierMS/packages/", label: Packagist, icon: packagist }
+    - { href: "https://www.linkedin.com/in/javiermaciasempere/", label: LinkedIn, icon: linkedin }
+
+fechas:
+  meses: [Enero, Febrero, Marzo, Abril, Mayo, Junio, Julio, Agosto, Septiembre, Octubre, Noviembre, Diciembre]
+  actualidad: Actualidad
+  ano: año
+  anos: años
+  mes: mes
+  meses_n: meses
+  y: y
+
+paginas:
+  inicio:
+    titulo: Javier Maciá Sempere · Ingeniero informático · Backend e IA aplicada
+    descripcion: >-
+      Ingeniero informático en Alicante. Desarrollo web y backend con Drupal y PHP,
+      e implementación práctica de inteligencia artificial.
+  cv:
+    titulo: CV · Javier Maciá Sempere
+    descripcion: >-
+      Currículum de Javier Maciá Sempere: experiencia, conocimientos y certificaciones
+      en backend e inteligencia artificial aplicada.
+  dev:
+    titulo: Dev · Javier Maciá
+  no_encontrada:
+    titulo: 404 · Página no encontrada · Javier Maciá
+    descripcion: La página que buscas no existe o ha cambiado de dirección.
+
+inicio:
+  stack_titulo: Con qué trabajo
+  escrito_titulo: Lo último que he escrito
+  escrito_vacio: Todavía no he publicado nada. Pronto.
+  ver_todo: "Todo en {label}"
+  seguir_titulo: Por dónde seguir
+
+posts:
+  dev_tipo: Desarrollo
+  dev_cta: Leer artículo
+  personal_cta: Abrir en mi espacio personal
+
+espacios:
+  dev:
+    label: Dev
+    tagline: "Artículos técnicos: Drupal, PHP, inteligencia artificial y lo que vaya aprendiendo."
+  blog:
+    label: Personal
+    tagline: Mi espacio personal. Lo que no cabe en un artículo técnico.
+
+tipos:
+  dev:
+    label: Artículos
+    tagline: Notas técnicas y cosas que me encuentro trabajando.
+  diario:
+    label: Diario
+    tagline: Entradas sueltas, sin pretensión de artículo.
+
+cv:
+  sobre_mi: Sobre mí
+  experiencia: Experiencia
+  proyectos: Proyectos
+  conocimientos: Conocimientos
+  certificados: Certificados
+  ver_codigo: Ver en GitHub
+  ver_packagist: Packagist
+  datos_aria: Resumen de trayectoria
+  etapa_actual: Etapa actual
+  etapas: "{n} etapas profesionales"
+  etapas_label: Experiencia
+  certificaciones: "{n} certificaciones"
+  certificaciones_label: Formación acreditada
+  actual: Actual
+  logo_alt: "Logo de {label}"
+  contacto_aria: Otros perfiles y contacto
+
+dev:
+  contador_uno: artículo publicado
+  contador_varios: artículos publicados
+  vacio: Aún no hay artículos publicados.
+  volver: Todos los artículos
+  insignia: Artículo
+
+no_encontrada:
+  codigo: "404"
+  titulo: Esta ruta no existe
+  texto: Puede que el enlace haya cambiado al migrar la web o que la dirección tenga algún error.
+  inicio: Volver al inicio
+  dev: Ir a Dev

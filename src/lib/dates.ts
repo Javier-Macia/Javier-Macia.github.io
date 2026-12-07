@@ -1,15 +1,16 @@
-const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio',
-               'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+import { ui } from './ui';
 
 export interface Period { start: string; end: string | null }
+
+const f = ui.fechas;
 
 /** "2025-03" -> "Marzo 2025" */
 export function mesLargo(iso: string): string {
   const [y, m] = String(iso).split('-').map(Number);
-  return `${MESES[m - 1]} ${y}`;
+  return `${f.meses[m - 1]} ${y}`;
 }
 
-/** Suma los meses de todos los periodos y los formatea. */
+/** Sum of all periods in months, inclusive of start and end month. */
 export function duracion(periods: Period[]): string {
   const hoy = new Date();
   const meses = periods.reduce((acc, p) => {
@@ -23,14 +24,18 @@ export function duracion(periods: Period[]): string {
   const a = Math.floor(meses / 12);
   const m = meses % 12;
   const partes: string[] = [];
-  if (a) partes.push(`${a} año${a > 1 ? 's' : ''}`);
-  if (m) partes.push(`${m} mes${m > 1 ? 'es' : ''}`);
-  return partes.join(' y ') || '1 mes';
+  if (a) partes.push(`${a} ${a > 1 ? f.anos : f.ano}`);
+  if (m) partes.push(`${m} ${m > 1 ? f.meses_n : f.mes}`);
+  return partes.join(` ${f.y} `) || `1 ${f.mes}`;
 }
 
-/** "Marzo 2025 - Actualidad", o varias etapas unidas por · */
+/** "Marzo 2025 - Actualidad"; several periods joined with " · ". */
 export function rangoLargo(periods: Period[]): string {
   return periods
-    .map((p) => `${mesLargo(p.start)} - ${p.end ? mesLargo(p.end) : 'Actualidad'}`)
+    .map((p) => `${mesLargo(p.start)} - ${p.end ? mesLargo(p.end) : f.actualidad}`)
     .join(' · ');
 }
+
+/** Sort key for "YYYY-MM"; undated items sort last. */
+export const fechaOrden = (iso?: string): number =>
+  iso ? Number(String(iso).replace('-', '')) : 0;

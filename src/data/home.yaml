@@ -1,0 +1,64 @@
+# Home page content. icon = a key from src/config/icons.ts.
+# Guide: TEXTOS.md
+
+presentacion:
+  nombre: Javier Maciá
+  rol: Ingeniero informático · Backend e IA aplicada
+  lead: >-
+    Construyo tu intranet o web pública. Te implemento la inteligencia artificial y te enseño a usarla en tu día a día.
+  datos:
+    - { icon: brain, texto: Reenfocando carrera hacia la IA }
+    - { icon: drupal, texto: Drupal desde 2021 }
+    - { icon: cv, texto: The Blue DropSense }
+    - { icon: place, texto: "Alicante, España" }
+  acciones:
+    - { label: Ver mi CV, url: /cv/, icon: cv, primary: true }
+    - { label: Escríbeme, url: "mailto:javierms.dev@gmail.com", icon: mail }
+
+stack:
+  grupos:
+    - grupo: Ingeniería & Backend
+      items:
+        - { nombre: Drupal, icon: drupal }
+        - { nombre: PHP, icon: php }
+        - { nombre: MySQL, icon: mysql }
+        - { nombre: Docker, icon: docker }
+        - { nombre: Linux, icon: linux }
+        - { nombre: Git, icon: git }
+    - grupo: IA, Web & Exploración
+      items:
+        - { nombre: Python, icon: python }
+        - { nombre: TypeScript, icon: ts }
+        - { nombre: Next.js, icon: next }
+        - { nombre: React, icon: react }
+        - { nombre: Node.js, icon: node }
+        - { nombre: Astro, icon: astro }
+        - { nombre: JavaScript, icon: js }
+
+sitios:
+  - label: Mi CV
+    url: /cv/
+    icon: cv
+    section: dev
+    texto: >-
+      Experiencia, conocimientos y certificados. Se genera desde cuatro ficheros
+      de datos, así que no se queda viejo por pereza.
+  - label: Blog técnico
+    url: /dev/
+    icon: dev
+    section: dev
+    texto: >-
+      Notas de trabajo: Drupal, PHP, arquitectura y las cosas que me encuentro
+      por el camino.
+  - label: Blog personal
+    url: /blog/
+    icon: personal
+    section: blog
+    texto: >-
+      Diario y textos personales fuera de lo técnico. Sin algoritmos ni
+      redes sociales, en una web a la antigua.
+
+# Closing line under "Por dónde seguir".
+cierre:
+  texto: ¿Tienes un proyecto, una intranet o quieres empezar a usar IA en tu día a día?
+  accion: { label: Escríbeme, url: "mailto:javierms.dev@gmail.com", icon: mail }

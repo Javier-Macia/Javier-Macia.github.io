@@ -1,49 +1,21 @@
-/*  Identidad del sitio.
- *  Recupera lo que vivía en _config.yml de Jekyll y en el JSON-LD que estaba
- *  escrito a mano en _layouts/default.html.
- */
+import { loadData } from '../lib/data';
 
-export const SITE = {
-  url: 'https://javierms.dev',
-  title: 'Javier Maciá Sempere',
-  description:
-    'Portfolio personal de Javier Maciá Sempere, ingeniero informático y ' +
-    'desarrollador Full Stack. Especializado en Drupal, PHP, JavaScript, ' +
-    'Next.js y TypeScript.',
-  lang: 'es',
-  ogLocale: 'es_ES',
-  defaultImage: '/assets/img/jms.jpg',
-} as const;
+interface SiteData {
+  site: {
+    url: string; title: string; description: string;
+    lang: string; ogLocale: string; defaultImage: string;
+  };
+  person: {
+    name: string; alternateName: string; url: string; image: string; email: string;
+    jobTitle: string; description: string; twitter: string; alumniOf: string;
+    sameAs: string[]; knowsAbout: string[];
+  };
+  feeds: { title: string; href: string }[];
+}
 
-export const PERSON = {
-  name: 'Javier Maciá Sempere',
-  alternateName: 'Javier MS',
-  url: 'https://javierms.dev/',
-  image: '/assets/img/jms.jpg',
-  email: 'javierms.dev@gmail.com',
-  jobTitle: 'Desarrollador Full Stack',
-  description:
-    'Ingeniero informático y desarrollador Full Stack especializado en ' +
-    'Drupal, PHP y JavaScript.',
-  twitter: 'javierms_dev',
-  alumniOf: 'Universidad Miguel Hernández de Elche',
-  sameAs: [
-    'https://www.linkedin.com/in/javiermaciasempere/',
-    'https://github.com/Javier-Macia',
-    'https://gitlab.com/Javier-Macia',
-  ],
-  knowsAbout: [
-    'Drupal',
-    'PHP',
-    'JavaScript',
-    'Next.js',
-    'TypeScript',
-    'Full Stack Development',
-  ],
-} as const;
+/* Related: @src/data/site.yaml */
+const data = loadData<SiteData>('site.yaml');
 
-/** Feeds RSS declarados en los layouts con <link rel="alternate">. */
-export const FEEDS = [
-  { title: 'Javier Maciá · Dev', href: '/dev/rss.xml' },
-  { title: 'Javier Maciá · Personal', href: '/blog/rss.xml' },
-] as const;
+export const SITE = data.site;
+export const PERSON = data.person;
+export const FEEDS = data.feeds;

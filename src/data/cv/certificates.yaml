@@ -1,0 +1,81 @@
+# Certificados. Unifica los 3 ficheros HTML de
+# _includes/home_sections/certificates/ (133 líneas con TRES maquetaciones
+# distintas para la misma cosa) en un solo schema.
+#
+# Campos opcionales: date, issuer, description. Los badges de CISCO no los
+# tienen y antes eso obligaba a un HTML aparte; ahora simplemente se omiten.
+
+- grupo: CISCO
+  emoji: "🖥️"
+  icon: bx-shield-quarter
+  items:
+    - titulo: Introduction to Cybersecurity
+      imagen: /assets/img/certificates/cisco-badge-1.png
+      ancho: 300
+      alto: 300
+      enlace:
+        url: "https://www.credly.com/badges/780a1381-3cfe-420f-893e-c287e615b85a/public_url"
+        label: Ver en Credly
+
+    - titulo: Networking Academy Learn-A-Thon 2023
+      imagen: /assets/img/certificates/cisco-badge-2.png
+      ancho: 300
+      alto: 300
+      enlace:
+        url: "https://www.credly.com/badges/5fa61f5f-eccc-4ef8-8d86-88f597fa7c30/public_url"
+        label: Ver en Credly
+
+- grupo: Drupal 10
+  emoji: "💧"
+  icon: bx-droplet
+  items:
+    - titulo: Introducción a Drupal 10
+      subtitulo: Curso de Forcontu para el desarrollo de páginas web profesionales
+      fecha: 2025-04
+      emisor: Forcontu
+      imagen: /assets/img/certificates/forcontu.png
+      ancho: 225
+      alto: 225
+      descripcion: >-
+        Curso inicial de desarrollo de páginas web profesionales, donde se aprenden
+        habilidades de crear y gestionar sitios web utilizando Drupal 10.
+      enlace:
+        # OJO: en tu HTML esta ruta era relativa ("assets/pdf/...") y se rompe
+        # en cualquier URL anidada. Corregida a absoluta.
+        url: "/assets/pdf/Certificate/Introduction to Drupal 10 Certificate.pdf"
+        label: Ver Certificado Completo
+
+    - titulo: Experto en Back End en Drupal 10
+      subtitulo: >-
+        Curso de experto en Back End de Forcontu para el desarrollo de aplicaciones
+        web robustas y escalables
+      fecha: 2025-08
+      emisor: Forcontu
+      imagen: /assets/img/certificates/forcontu_badge_d10_en_be.png
+      ancho: 220
+      alto: 206
+      descripcion: >-
+        Curso de experto en Back End en Drupal 10, donde se aprenden habilidades
+        avanzadas para el desarrollo de aplicaciones web robustas y escalables.
+      enlace:
+        url: "/assets/pdf/Certificate/Expert In Drupal 10 Back End Development Certificate.pdf"
+        label: Ver Certificado Completo
+
+- grupo: Inteligencia Artificial y Deep Learning
+  emoji: "🤖"
+  icon: bx-brain
+  items:
+    - titulo: Saturdays.AI
+      subtitulo: Curso de Inteligencia Artificial y Deep Learning
+      fecha: 2024-05
+      emisor: Saturday AI
+      imagen: /assets/img/certificates/saturday-ai-badge.png
+      ancho: 440
+      alto: 369
+      descripcion: >-
+        Formación completa en Inteligencia Artificial y Deep Learning, abarcando
+        conceptos fundamentales, implementación de redes neuronales y desarrollo de
+        soluciones con Python.
+      enlace:
+        url: "https://app.onlinecoursehost.com/certificate-proof/9rvLAQECS7ddrJilBjGjIVoQazm1-1/YL6oPHtfZcWNG0noY2KJ/crDOp3hvBZYhpocyRqpQCi5pGoO2"
+        label: Ver Certificado Completo

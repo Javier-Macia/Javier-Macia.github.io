@@ -1,0 +1,40 @@
+# Introducción y enlaces de contacto.
+# Recuperado de _includes/home_sections/about.html y contact.html
+
+nombre: Javier Maciá Sempere
+titular: Ingeniero informático y desarrollador Full Stack
+
+intro:
+  - "¡Hola! 👋"
+  - >-
+    Soy ingeniero informático y desarrollador Full Stack, con clara inclinación al
+    Back End. Priorizo construir sistemas bien pensados, claros y sostenibles a
+    largo plazo.
+  - >-
+    Aunque mi día a día se centra en Drupal y PHP, me considero un desarrollador un
+    poco inquieto. Disfruto construyendo software con Next.js y TypeScript, y
+    probando las tecnologías nuevas que van saliendo. Mi filosofía es clara: buscar
+    siempre la eficiencia y no dejar de aprender.
+
+# icon = clase de boxicons. primary: true => se pinta como acción principal.
+contacto:
+  - label: Correo
+    icon: bx-mail-send
+    url: "mailto:javierms.dev@gmail.com"
+  - label: LinkedIn
+    icon: bxl-linkedin
+    url: "https://www.linkedin.com/in/javiermaciasempere/"
+    external: true
+  - label: Currículum Vitae
+    icon: bxs-file-pdf
+    url: "/assets/pdf/Javier Maciá Sempere - CV.pdf"
+    external: true
+    primary: true
+  - label: GitHub
+    icon: bxl-github
+    url: "https://github.com/Javier-Macia"
+    external: true
+  - label: GitLab
+    icon: bxl-gitlab
+    url: "https://gitlab.com/Javier-Macia"
+    external: true

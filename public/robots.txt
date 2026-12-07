@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Evitar indexación de páginas de error
+Disallow: /404.html
+
+# Sitemap (lo genera @astrojs/sitemap)
+Sitemap: https://javierms.dev/sitemap-index.xml

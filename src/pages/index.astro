@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Javier Maciá Sempere · Desarrollador Full Stack" description="Portfolio personal de Javier Maciá Sempere.">
+  <section class="hero">
+    <picture>
+      <source srcset="/assets/img/jms.webp" type="image/webp" />
+      <img src="/assets/img/jms.jpg" alt="Javier Maciá Sempere" width="413" height="531" />
+    </picture>
+    <div>
+      <h1>Javier Maciá</h1>
+      <p class="role">Full-stack developer</p>
+      <p>
+        Ingeniero informático con inclinación al Back End. Drupal y PHP en el día a día,
+        Next.js y TypeScript por gusto propio.
+      </p>
+    </div>
+  </section>
+
+  <h2 class="section-title"><i class="bx bx-search-alt"></i> Dónde ir</h2>
+  <div class="cards">
+    <a class="card" href="/cv/" data-section="dev">
+      <i class="bx bx-briefcase"></i>
+      <h3>CV</h3>
+      <p>Experiencia, formación y certificaciones. Generado desde datos.</p>
+    </a>
+    <a class="card" href="/dev/" data-section="dev">
+      <i class="bx bx-code-alt"></i>
+      <h3>Blog profesional</h3>
+      <p>Drupal, PHP, arquitectura y notas técnicas.</p>
+    </a>
+    <a class="card" href="/blog/" data-section="blog">
+      <i class="bx bx-happy-beaming"></i>
+      <h3>Blog personal</h3>
+      <p>Lo demás: ideas, aprendizajes y cosas que me interesan.</p>
+    </a>
+  </div>
+
+  <style>
+    .hero { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+    .hero picture { flex: 0 0 180px; }
+    .hero img { border-radius: 12px; border: 2px solid var(--accent); }
+    .hero > div { flex: 1; min-width: 260px; }
+    h1 { font-size: 2.6rem; }
+    .role { color: var(--accent); font-weight: 500; margin-top: .2rem; }
+
+    .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .card {
+      padding: 1.25rem; border-radius: 12px; color: var(--black);
+      border: 1px solid var(--light-grey-border); background: var(--white);
+      transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-3px); text-decoration: none; }
+    .card i { font-size: 1.8rem; color: var(--accent); }
+    .card h3 { margin-block: .4rem .3rem; }
+    .card p { margin: 0; font-size: .9rem; color: var(--grey); line-height: 1.5; }
+  </style>
+</BaseLayout>

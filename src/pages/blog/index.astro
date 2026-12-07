@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import RetroLayout from '../../layouts/RetroLayout.astro';
+import RetroGif from '../../components/retro/RetroGif.astro';
+import { typesOf, baseOf, urlOf } from '../../config/content';
+
+const types = typesOf('blog');
+
+// MISMA capa de datos que /dev/. Solo cambia cómo se pinta.
+const grouped = await Promise.all(
+  types.map(async (t) => {
+    const entries = await getCollection(t.id as any, ({ data }: any) => !data.draft);
+    return entries.map((p: any) => ({
+      title: p.data.title,
+      description: p.data.description,
+      date: p.data.date,
+      url: urlOf(t, p.id),
+      tipo: t.label,
+    }));
+  })
+);
+const items = grouped.flat().sort((a, b) => b.date.valueOf() - a.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+---
+
+<RetroLayout title="La web de Javi · Mi rincón personal" description="Mi espacio personal: diario y cosas mías.">
+  <h3>¡Hola, visitante!</h3>
+
+  <div class="r-inset">
+    <p style="margin:0 0 8px">
+      <RetroGif name="estrella" size={24} /> <strong>Bienvenid@ a mi página personal.</strong>
+    </p>
+    <p style="margin:0;font-family:'Times New Roman',serif;line-height:1.6">
+      Esto no es mi portfolio ni mi blog técnico — eso está
+      <a href="/dev/">por aquí</a>. Esto es el otro sitio: el que tenía cuando
+      Internet era raro y escribías HTML en el Notepad. Aquí va lo que no cabe en
+      un artículo.
+    </p>
+  </div>
+
+  <hr class="r-hr" />
+
+  <h3>Mis secciones</h3>
+  <ul class="r-entries">
+    {types.map((t) => (
+      <li class="r-entry">
+        <h4><a href={`${baseOf(t)}/`}>📁 {t.label}</a></h4>
+        <p>{t.tagline}</p>
+      </li>
+    ))}
+    <li class="r-entry" style="opacity:.75">
+      <h4>📁 Próximamente… <RetroGif name="obras" size={28} /></h4>
+      <p>Iré abriendo secciones nuevas cuando se me ocurra algo.</p>
+    </li>
+  </ul>
+
+  <hr class="r-hr" />
+
+  <h3>Últimas entradas <span class="r-blink" style="color:#ff0000">¡NUEVO!</span></h3>
+  {items.length === 0 ? (
+    <div class="r-inset"><p>Todavía no he escrito nada. ¡Vuelve pronto!</p></div>
+  ) : (
+    <ul class="r-entries">
+      {items.map((i) => (
+        <li class="r-entry">
+          <h4><a href={i.url}>{i.title}</a></h4>
+          <span class="r-date">📅 {fmt(i.date)} &middot; en {i.tipo}</span>
+          <p>{i.description}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+</RetroLayout>

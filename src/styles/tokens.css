@@ -1,0 +1,54 @@
+/* ── Paleta base: portada de _sass/jmstyle/_variables.scss ───────────────── */
+:root {
+  --black: #050a0d;
+  --white: #f1f1f1;
+  --grey: #798a96;
+  --light-grey: #eaeaea;
+  --background: #f7fafc;
+  --primary: #4493c9;
+  --primary-rgb: 68, 147, 201;
+  --primary-darkened: #2c7bb0;
+  --secondary: #97c6e5;
+  --tertiary: #273646;
+  --border: #868686;
+  --light-grey-border: #ccc;
+
+  --font: 'Roboto', system-ui, sans-serif;
+  --mono: 'Inconsolata', ui-monospace, monospace;
+
+  --header-h: 98px;
+  --w-max: 1024px;
+
+  /* Acento por defecto = tu azul de marca */
+  --accent: var(--primary);
+  --accent-soft: rgba(var(--primary-rgb), 0.12);
+}
+
+[data-theme="dark"] {
+  --black: #f1f1f1;
+  --white: #050a0d;
+  --grey: #a0b3c1;
+  --light-grey: #2a3b4c;
+  --background: #0d1216;
+  --primary-darkened: #6bb1e1;
+  --secondary: #1a2633;
+  --tertiary: #3a4b5c;
+  --light-grey-border: #445566;
+}
+
+/* ── Identidad por sección ───────────────────────────────────────────────── */
+/* Un token, dos caras. Misma estructura, acento distinto.                    */
+
+[data-section="dev"] {
+  --accent: #4493c9;                        /* azul técnico (tu marca) */
+  --accent-rgb: 68, 147, 201;
+  --accent-soft: rgba(68, 147, 201, 0.12);
+  --section-label: 'dev';
+}
+
+[data-section="blog"] {
+  --accent: #d98634;                        /* ámbar cálido = personal */
+  --accent-rgb: 217, 134, 52;
+  --accent-soft: rgba(217, 134, 52, 0.14);
+  --section-label: 'personal';
+}

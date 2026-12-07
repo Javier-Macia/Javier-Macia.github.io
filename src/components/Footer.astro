@@ -1,0 +1,21 @@
+---
+const year = new Date().getFullYear();
+---
+<footer>
+  <p>© {year} Javier Maciá Sempere</p>
+  <nav>
+    <a href="https://github.com/Javier-Macia" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+    <a href="https://gitlab.com/Javier-Macia" aria-label="GitLab"><i class="bx bxl-gitlab"></i></a>
+    <a href="https://www.linkedin.com/in/javiermaciasempere/" aria-label="LinkedIn"><i class="bx bxl-linkedin-square"></i></a>
+  </nav>
+</footer>
+<style>
+  footer {
+    border-top: 1px solid var(--light-grey-border);
+    padding: 1.5rem clamp(1rem, 4vw, 3rem);
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    align-items: center; justify-content: space-between;
+    color: var(--grey); font-size: .9rem;
+  }
+  nav { display: flex; gap: .85rem; font-size: 1.3rem; }
+</style>

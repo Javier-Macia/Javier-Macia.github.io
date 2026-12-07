@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import RetroLayout from '../../../layouts/RetroLayout.astro';
+import RetroGif from '../../../components/retro/RetroGif.astro';
+import { typesOf, urlOf } from '../../../config/content';
+
+/* UNA ruta sirve a TODOS los tipos del espacio personal.
+   Añadir un tipo al registro crea su landing automáticamente. */
+export async function getStaticPaths() {
+  return typesOf('blog').map((type) => ({
+    params: { type: type.id },
+    props: { type },
+  }));
+}
+
+const { type } = Astro.props;
+
+const entries = await getCollection(type.id as any, ({ data }: any) => !data.draft);
+const items = entries
+  .map((p: any) => ({
+    title: p.data.title,
+    description: p.data.description,
+    date: p.data.date,
+    url: urlOf(type, p.id),
+    tags: p.data.tags ?? [],
+  }))
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf());
+
+const fmt = (d: Date) => d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+---
+
+<RetroLayout title={`${type.label} · La web de Javi`} description={type.tagline}>
+  <h3>📁 {type.label}</h3>
+
+  <div class="r-inset">
+    <p style="margin:0;font-family:'Times New Roman',serif">
+      {type.tagline}
+      <br />
+      <strong>{items.length}</strong> {items.length === 1 ? 'entrada' : 'entradas'} por ahora.
+    </p>
+  </div>
+
+  <hr class="r-hr" />
+
+  {items.length === 0 ? (
+    <div class="r-inset" style="text-align:center">
+      <RetroGif name="obras" size={54} />
+      <p>Sección en obras. ¡Vuelve pronto!</p>
+    </div>
+  ) : (
+    <ul class="r-entries">
+      {items.map((i, n) => (
+        <li class="r-entry">
+          <h4>
+            <a href={i.url}>{i.title}</a>
+            {n === 0 && <RetroGif name="nuevo" size={30} />}
+          </h4>
+          <span class="r-date">📅 {fmt(i.date)}</span>
+          <p>{i.description}</p>
+          {i.tags.length > 0 && (
+            <p style="margin-top:6px;font-size:.75rem;color:#555">
+              🏷️ {i.tags.join(', ')}
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <hr class="r-hr" />
+  <p style="text-align:center;font-size:.8rem">
+    <a href="/blog/">⬅ Volver al inicio</a>
+  </p>
+</RetroLayout>

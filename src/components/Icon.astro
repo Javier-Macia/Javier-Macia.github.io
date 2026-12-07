@@ -1,0 +1,50 @@
+---
+/* Incrusta el SVG en el HTML en tiempo de build: ni fuente de iconos, ni CDN,
+   ni petición extra. El icono hereda color (currentColor) y tamaño (1em).
+   Related: @src/config/icons.ts, @scripts/sync-icons.mjs */
+import type { IconName } from '../config/icons';
+
+const files = import.meta.glob<string>('../icons/*.svg', {
+  query: '?raw', import: 'default', eager: true,
+});
+
+interface Props {
+  name: IconName;
+  /** Tamaño del icono; cualquier medida CSS. Por defecto hereda del texto. */
+  size?: string;
+  class?: string;
+  /** Texto para lectores de pantalla. Sin él el icono es decorativo. */
+  label?: string;
+}
+const { name, size, class: cls, label } = Astro.props;
+
+const raw = files[`../icons/${name}.svg`];
+if (!raw) {
+  throw new Error(
+    `Icono «${name}» no encontrado en src/icons/. Declaralo en src/config/icons.ts y ejecuta "npm run icons".`
+  );
+}
+const viewBox = raw.match(/viewBox="([^"]+)"/)![1];
+const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
+---
+<svg
+  class:list={['icon', cls]}
+  viewBox={viewBox}
+  fill="currentColor"
+  focusable="false"
+  style={size ? `font-size:${size}` : undefined}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  set:html={inner}
+/>
+
+<style is:global>
+  .icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    flex: none;
+    vertical-align: -0.125em;
+  }
+</style>

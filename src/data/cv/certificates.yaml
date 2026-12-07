@@ -1,33 +1,26 @@
-# Certificados. Unifica los 3 ficheros HTML de
-# _includes/home_sections/certificates/ (133 líneas con TRES maquetaciones
-# distintas para la misma cosa) en un solo schema.
-#
-# Campos opcionales: date, issuer, description. Los badges de CISCO no los
-# tienen y antes eso obligaba a un HTML aparte; ahora simplemente se omiten.
+# Certificates, grouped. Groups show in this order; items inside a group sort by
+# fecha (newest first). Optional fields: subtitulo, fecha, emisor, descripcion.
 
-- grupo: CISCO
-  emoji: "🖥️"
-  icon: bx-shield-quarter
+- grupo: Inteligencia Artificial y Deep Learning
+  icon: brain
   items:
-    - titulo: Introduction to Cybersecurity
-      imagen: /assets/img/certificates/cisco-badge-1.png
-      ancho: 300
-      alto: 300
+    - titulo: Saturdays.AI
+      subtitulo: Curso de Inteligencia Artificial y Deep Learning
+      fecha: 2024-05
+      emisor: Saturday AI
+      imagen: /assets/img/certificates/saturday-ai-badge.png
+      ancho: 440
+      alto: 369
+      descripcion: >-
+        Formación completa en Inteligencia Artificial y Deep Learning, abarcando
+        conceptos fundamentales, implementación de redes neuronales y desarrollo de
+        soluciones con Python.
       enlace:
-        url: "https://www.credly.com/badges/780a1381-3cfe-420f-893e-c287e615b85a/public_url"
-        label: Ver en Credly
-
-    - titulo: Networking Academy Learn-A-Thon 2023
-      imagen: /assets/img/certificates/cisco-badge-2.png
-      ancho: 300
-      alto: 300
-      enlace:
-        url: "https://www.credly.com/badges/5fa61f5f-eccc-4ef8-8d86-88f597fa7c30/public_url"
-        label: Ver en Credly
+        url: "https://app.onlinecoursehost.com/certificate-proof/9rvLAQECS7ddrJilBjGjIVoQazm1-1/YL6oPHtfZcWNG0noY2KJ/crDOp3hvBZYhpocyRqpQCi5pGoO2"
+        label: Ver Certificado Completo
 
 - grupo: Drupal 10
-  emoji: "💧"
-  icon: bx-droplet
+  icon: drop
   items:
     - titulo: Introducción a Drupal 10
       subtitulo: Curso de Forcontu para el desarrollo de páginas web profesionales
@@ -40,8 +33,6 @@
         Curso inicial de desarrollo de páginas web profesionales, donde se aprenden
         habilidades de crear y gestionar sitios web utilizando Drupal 10.
       enlace:
-        # OJO: en tu HTML esta ruta era relativa ("assets/pdf/...") y se rompe
-        # en cualquier URL anidada. Corregida a absoluta.
         url: "/assets/pdf/Certificate/Introduction to Drupal 10 Certificate.pdf"
         label: Ver Certificado Completo
 
@@ -61,21 +52,21 @@
         url: "/assets/pdf/Certificate/Expert In Drupal 10 Back End Development Certificate.pdf"
         label: Ver Certificado Completo
 
-- grupo: Inteligencia Artificial y Deep Learning
-  emoji: "🤖"
-  icon: bx-brain
+- grupo: CISCO
+  icon: shield
   items:
-    - titulo: Saturdays.AI
-      subtitulo: Curso de Inteligencia Artificial y Deep Learning
-      fecha: 2024-05
-      emisor: Saturday AI
-      imagen: /assets/img/certificates/saturday-ai-badge.png
-      ancho: 440
-      alto: 369
-      descripcion: >-
-        Formación completa en Inteligencia Artificial y Deep Learning, abarcando
-        conceptos fundamentales, implementación de redes neuronales y desarrollo de
-        soluciones con Python.
+    - titulo: Introduction to Cybersecurity
+      imagen: /assets/img/certificates/cisco-badge-1.png
+      ancho: 300
+      alto: 300
       enlace:
-        url: "https://app.onlinecoursehost.com/certificate-proof/9rvLAQECS7ddrJilBjGjIVoQazm1-1/YL6oPHtfZcWNG0noY2KJ/crDOp3hvBZYhpocyRqpQCi5pGoO2"
-        label: Ver Certificado Completo
+        url: "https://www.credly.com/badges/780a1381-3cfe-420f-893e-c287e615b85a/public_url"
+        label: Ver en Credly
+
+    - titulo: Networking Academy Learn-A-Thon 2023
+      imagen: /assets/img/certificates/cisco-badge-2.png
+      ancho: 300
+      alto: 300
+      enlace:
+        url: "https://www.credly.com/badges/5fa61f5f-eccc-4ef8-8d86-88f597fa7c30/public_url"
+        label: Ver en Credly

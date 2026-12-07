@@ -1,0 +1,93 @@
+---
+import Icon from '../Icon.astro';
+import ActionButton from '../ui/ActionButton.astro';
+import { ui } from '../../lib/ui';
+import type { IconName } from '../../config/icons';
+
+export interface Project {
+  titulo: string;
+  subtitulo?: string;
+  icon?: IconName;
+  descripcion: string;
+  imagen?: string;
+  tecnologias: string[];
+  repositorio: string;
+  packagist?: string;
+}
+
+interface Props { project: Project }
+const { project } = Astro.props;
+const imgSrc = project.imagen ? `/assets/img/projects/${project.imagen}` : null;
+---
+
+<article class="project doc-card" data-reveal>
+  {imgSrc && (
+    <div class="media">
+      <img
+        src={imgSrc}
+        alt={`Captura de ${project.titulo}`}
+        width="800"
+        height="450"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  )}
+
+  <div class="body">
+    <header>
+      {!imgSrc && (
+        <span class="ic">
+          <Icon name={project.icon ?? 'dev'} />
+        </span>
+      )}
+      <div>
+        <h3>{project.titulo}</h3>
+        {project.subtitulo && <p class="sub">{project.subtitulo}</p>}
+      </div>
+    </header>
+
+    <p class="desc">{project.descripcion}</p>
+
+    <ul class="tech">
+      {project.tecnologias.map((item) => <li>{item}</li>)}
+    </ul>
+
+    <div class="act">
+      <ActionButton href={project.repositorio} label={ui.cv.ver_codigo ?? 'Ver en GitHub'} icon="github" size="sm" external />
+      {project.packagist && (
+        <ActionButton href={project.packagist} label={ui.cv.ver_packagist ?? 'Packagist'} icon="packagist" size="sm" external />
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .project { display: flex; flex-direction: column; overflow: hidden; }
+  .media {
+    aspect-ratio: 16 / 9;
+    background: var(--bg-deep);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .body { display: flex; flex-direction: column; gap: .75rem; padding: 1.15rem 1.25rem; flex: 1; }
+  header { display: flex; gap: .7rem; align-items: flex-start; }
+  .ic {
+    flex: 0 0 38px; height: 38px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent-ink); font-size: 1.2rem;
+    border: 1px solid rgba(var(--accent-rgb), .2);
+  }
+  h3 { font-size: var(--step-1); letter-spacing: -.015em; margin: 0; }
+  .sub { margin: .2rem 0 0; font-size: .85rem; color: var(--muted); }
+  .desc { margin: 0; font-size: .92rem; line-height: 1.6; color: var(--muted); }
+
+  .tech { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; }
+  .tech li {
+    font-size: .76rem; padding: .18rem .58rem; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent-ink); font-weight: 500;
+  }
+  .act { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; padding-top: .25rem; }
+</style>

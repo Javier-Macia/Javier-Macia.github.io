@@ -1,8 +1,8 @@
 ---
-/* UN componente para los tres formatos de certificado que antes eran
-   tres ficheros HTML distintos (cisco.html, forcontu.html, saturday_ai.html).
-   Los campos que CISCO no tiene son simplemente opcionales. */
+import { Image } from 'astro:assets';
 import { mesLargo } from '../../lib/dates';
+import Icon from '../Icon.astro';
+import ActionButton from '../ui/ActionButton.astro';
 
 export interface Enlace { url: string; label: string }
 export interface Certificate {
@@ -17,14 +17,15 @@ export interface Certificate {
   enlace: Enlace;
 }
 
-interface Props { cert: Certificate; icon: string }
-const { cert, icon } = Astro.props;
+interface Props { cert: Certificate }
+const { cert } = Astro.props;
 const compacto = !cert.descripcion;
+const isPdf = cert.enlace.url.toLowerCase().endsWith('.pdf');
 ---
 
-<article class:list={['cert', { compacto }]}>
-  <div class="img">
-    <img
+<article class:list={['cert', 'doc-card', { compacto }]}>
+  <div class="pedestal">
+    <Image
       src={cert.imagen}
       alt={cert.titulo}
       width={cert.ancho ?? 240}
@@ -36,70 +37,69 @@ const compacto = !cert.descripcion;
 
   <div class="info">
     <header>
-      {!compacto && (
-        <span class="ic"><i class={`bx ${icon}`} aria-hidden="true"></i></span>
-      )}
-      <div>
-        <h4>{cert.titulo}</h4>
-        {cert.subtitulo && <p class="sub">{cert.subtitulo}</p>}
-      </div>
+      <h4>{cert.titulo}</h4>
+      {cert.subtitulo && <p class="sub">{cert.subtitulo}</p>}
     </header>
 
     {(cert.fecha || cert.emisor) && (
       <p class="meta">
-        {cert.fecha && (
-          <span><i class="bx bx-calendar" aria-hidden="true"></i> {mesLargo(cert.fecha)}</span>
-        )}
-        {cert.emisor && (
-          <span><i class="bx bxs-institution" aria-hidden="true"></i> {cert.emisor}</span>
-        )}
+        {cert.emisor && <span class="pill"><Icon name="institution" /> {cert.emisor}</span>}
+        {cert.fecha && <span class="pill"><Icon name="calendar" /> {mesLargo(cert.fecha)}</span>}
       </p>
     )}
 
     {cert.descripcion && <p class="desc">{cert.descripcion}</p>}
 
-    <a href={cert.enlace.url} target="_blank" rel="noopener noreferrer">
-      <i class="bx bx-file-blank" aria-hidden="true"></i> {cert.enlace.label}
-    </a>
+    <div class="act">
+      <ActionButton
+        href={cert.enlace.url}
+        label={cert.enlace.label}
+        icon={isPdf ? 'pdf' : 'external'}
+        size="sm"
+        external
+      />
+    </div>
   </div>
 </article>
 
 <style>
   .cert {
-    display: grid; grid-template-columns: minmax(0, 170px) 1fr; gap: 1.25rem;
-    align-items: center; padding: 1.1rem 1.25rem;
-    background: var(--white); border: 1px solid var(--light-grey-border);
+    display: grid; grid-template-columns: 1fr; gap: 1.15rem;
+    align-items: start; padding: 1.35rem 1.4rem;
+    background: linear-gradient(155deg, rgba(var(--accent-rgb), .045), var(--surface) 55%);
+    border-top: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+    height: 100%;
+  }
+  .cert.compacto { grid-template-columns: 84px 1fr; align-items: center; gap: 1.1rem; padding: 1.15rem 1.25rem; }
+
+  .pedestal {
+    width: 96px; aspect-ratio: 1 / 1; padding: .7rem;
+    display: grid; place-items: center; overflow: hidden;
     border-radius: 12px;
+    background: linear-gradient(145deg, #ffffff, #f2f6fa);
+    border: 1px solid rgba(var(--accent-rgb), .2);
+    box-shadow: 0 4px 14px -6px rgba(5, 10, 13, .14);
   }
-  .cert.compacto { grid-template-columns: minmax(0, 110px) 1fr; gap: 1rem; }
+  .cert.compacto .pedestal { width: 84px; padding: .5rem; }
+  .pedestal img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 
-  .img { display: grid; place-items: center; }
-  .img img { max-width: 100%; height: auto; object-fit: contain; }
-
-  .info { display: grid; gap: .5rem; min-width: 0; }
-  header { display: flex; gap: .7rem; align-items: flex-start; }
-  .ic {
-    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 9px;
-    display: grid; place-items: center;
-    background: var(--accent-soft); color: var(--accent); font-size: 1.2rem;
+  .info { display: flex; flex-direction: column; gap: .6rem; min-width: 0; height: 100%; }
+  h4 { font-size: var(--step-1); line-height: 1.26; letter-spacing: -.015em; margin: 0; }
+  .sub { margin: .25rem 0 0; font-size: .88rem; color: var(--muted); line-height: 1.45; }
+  .meta { margin: .1rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; font-variant-numeric: tabular-nums; }
+  .pill {
+    display: inline-flex; align-items: center; gap: .35rem;
+    font-size: .78rem; font-weight: 500;
+    padding: .2rem .58rem; border-radius: 99px;
+    background: var(--accent-soft); color: var(--accent-ink);
   }
-  h4 { font-size: 1.05rem; line-height: 1.3; }
-  .sub { margin: .2rem 0 0; font-size: .85rem; color: var(--grey); line-height: 1.45; }
+  .desc { margin: .15rem 0 0; font-size: .92rem; line-height: 1.62; color: var(--muted); }
+  .act { margin-top: auto; padding-top: .35rem; }
 
-  .meta { margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .82rem; color: var(--grey); }
-  .meta i { color: var(--accent); }
-
-  .desc { margin: 0; font-size: .9rem; line-height: 1.6; }
-
-  a {
-    justify-self: start; display: inline-flex; gap: .4rem; align-items: center;
-    font-size: .87rem; font-weight: 500; padding: .4rem .8rem;
-    border: 1px solid var(--accent); border-radius: 8px; color: var(--accent);
-  }
-  a:hover { background: var(--accent); color: #fff; text-decoration: none; }
-
-  @media (max-width: 620px) {
-    .cert, .cert.compacto { grid-template-columns: 1fr; }
-    .img img { max-height: 180px; }
+  @media (min-width: 581px) {
+    .cert { grid-template-columns: 116px 1fr; gap: 1.45rem; padding: 1.45rem 1.6rem; }
+    .pedestal { width: 116px; padding: .75rem; }
+    .cert.compacto { grid-template-columns: 96px 1fr; gap: 1.2rem; padding: 1.2rem 1.35rem; }
+    .cert.compacto .pedestal { width: 96px; padding: .6rem; }
   }
 </style>

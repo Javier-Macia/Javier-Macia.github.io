@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { ui } from '../../lib/ui';
 
 export async function getStaticPaths() {
   const posts = await getCollection('dev');
@@ -19,9 +20,9 @@ const { Content } = await render(post);
   banner={post.data.banner}
   tags={post.data.tags}
   section="dev"
-  badge="Artículo"
+  badge={ui.dev.insignia}
   backTo="/dev/"
-  backLabel="Todos los artículos"
+  backLabel={ui.dev.volver}
 >
   <Content />
 </ArticleLayout>

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import RetroLayout from '../../../layouts/RetroLayout.astro';
 import RetroGif from '../../../components/retro/RetroGif.astro';
+import Comments from '../../../components/Comments.astro';
 import { typesOf, baseOf } from '../../../config/content';
 
 export async function getStaticPaths() {
@@ -32,24 +33,24 @@ const fecha = post.data.date.toLocaleDateString('es-ES', {
   autor={post.data.autor}
   tags={post.data.tags}
 >
-  <p style="font-size:.8rem;margin:0 0 10px">
-    <a href="/blog/">Inicio</a> &gt;
-    <a href={`${baseOf(type)}/`}>{type.label}</a> &gt;
+  <p style="font-size:12px;margin:0 0 8px">
+    <a href="/blog/">Inicio</a>{' '}&gt;{' '}
+    <a href={`${baseOf(type)}/`}>{type.label}</a>{' '}&gt;{' '}
     <strong>{post.data.title}</strong>
   </p>
 
-  <h3>{post.data.title}</h3>
+  <h2>{post.data.title}</h2>
 
-  <div class="r-inset" style="margin-bottom:12px">
-    <span class="r-date" style="margin:0">
-      📅 {fecha} &middot; ✍️ {post.data.autor}
-      {post.data.tags?.length > 0 && <> &middot; 🏷️ {post.data.tags.join(', ')}</>}
+  <div class="r-inset" style="margin-bottom:10px">
+    <span class="r-date" style="margin:0;font-family:var(--r-mono);font-size:12px;color:var(--r-muted)">
+      {fecha} &middot; {post.data.autor}
+      {post.data.tags?.length > 0 && <> &middot; {post.data.tags.join(', ')}</>}
     </span>
   </div>
 
   {post.data.banner && (
-    <div class="r-inset" style="text-align:center;margin-bottom:12px">
-      <img src={post.data.banner} alt="" style="max-width:100%;border:2px ridge #c0c0c0" />
+    <div class="r-inset" style="text-align:center;margin-bottom:10px">
+      <img src={post.data.banner} alt="" style="max-width:100%;border:1px solid #808080" />
     </div>
   )}
 
@@ -57,15 +58,17 @@ const fecha = post.data.date.toLocaleDateString('es-ES', {
     <Content />
   </div>
 
+  <Comments retro />
+
   <hr class="r-hr" />
 
   <div style="text-align:center">
-    <RetroGif name="mail" size={40} />
-    <p style="font-size:.82rem;margin:4px 0">
-      ¿Te ha gustado? <a href="mailto:javierms.dev@gmail.com">Mándame un correo</a>
+    <RetroGif name="mail" size={32} />
+    <p style="font-size:12px;margin:4px 0">
+      Comentarios o respuestas a <a href="mailto:javierms.dev@gmail.com">javierms.dev@gmail.com</a>
     </p>
-    <p style="font-size:.8rem">
-      <a href={`${baseOf(type)}/`}>⬅ Más entradas de {type.label}</a>
+    <p style="font-size:12px">
+      <a href={`${baseOf(type)}/`}>&laquo; Más entradas de {type.label}</a>
     </p>
   </div>
 </RetroLayout>

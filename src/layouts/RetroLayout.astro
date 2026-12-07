@@ -1,8 +1,7 @@
 ---
-/* Shell COMPLETAMENTE independiente para /blog/.
-   No importa tokens.css ni global.css: /blog/ no comparte diseño con el resto.
-   Lo único compartido con /dev/ es la capa de datos (las content collections). */
+/* Independent shell for /blog/; shares only content collections with /dev/. */
 import '../styles/retro.css';
+import '../styles/retro-prose.css';
 import Seo from '../components/Seo.astro';
 import RetroGif from '../components/retro/RetroGif.astro';
 import CopyCode from '../components/CopyCode.astro';
@@ -12,7 +11,6 @@ import { SITE, FEEDS } from '../config/site';
 interface Props {
   title: string;
   description?: string;
-  /** SEO */
   image?: string;
   ogType?: 'website' | 'article';
   publishedDate?: Date;
@@ -32,16 +30,14 @@ const {
 const path = Astro.url.pathname;
 const types = typesOf('blog');
 const activo = (href: string) => path === href || path.startsWith(href);
-
-// Contador de visitas: 6 dígitos, como manda la tradición.
-const visitas = String(104729).padStart(6, '0').split('');
+const visitas = '------'.split('');
 
 const badges = [
-  { t: 'BEST VIEWED IN NETSCAPE', bg: '#000080', fg: '#ffffff' },
-  { t: 'MADE WITH NOTEPAD',       bg: '#c0c0c0', fg: '#000080' },
-  { t: 'HTML 4.0 VALID',          bg: '#ff6600', fg: '#ffffff' },
-  { t: '800x600 OPTIMIZED',       bg: '#008080', fg: '#ffff00' },
-  { t: 'NO FRAMES!',              bg: '#990000', fg: '#ffff00' },
+  { l: 'HTML', r: '4.01', lbg: '#000080', lfg: '#ffffff', rbg: '#ffffff', rfg: '#000000' },
+  { l: 'RES', r: '800x600', lbg: '#333333', lfg: '#ffffff', rbg: '#ffcc00', rfg: '#000000' },
+  { l: 'SIN', r: 'COOKIES', lbg: '#006600', lfg: '#ffffff', rbg: '#eeeeee', rfg: '#000000' },
+  { l: 'MADE IN', r: 'ALICANTE', lbg: '#660000', lfg: '#ffffff', rbg: '#ffffff', rfg: '#000000' },
+  { l: 'RSS', r: 'FEED', lbg: '#cc5500', lfg: '#ffffff', rbg: '#ffffff', rfg: '#000000' },
 ];
 ---
 
@@ -50,6 +46,7 @@ const badges = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="disfora-site-verification" content="53ad7172e93da6b16eb088fd9f529a38" />
   <Seo
     title={title}
     description={description}
@@ -59,32 +56,27 @@ const badges = [
     author={autor}
     tags={tags}
   />
-
   <link rel="shortcut icon" href="/assets/img/favicon.png" type="image/x-icon" />
-  <link rel="stylesheet" href="/assets/vendor/boxicons/css/boxicons.min.css" />
-
   <link rel="sitemap" href="/sitemap-index.xml" />
   {FEEDS.map((f) => (
     <link rel="alternate" type="application/rss+xml" title={f.title} href={f.href} />
   ))}
+  <script data-goatcounter="https://javierms.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </head>
 
 <body class="retro">
+  <a class="r-skip" href="#contenido">Saltar al contenido</a>
   <div class="r-shell">
-
-    <!-- ── Cabecera ─────────────────────────────────────────────────────── -->
     <div class="r-banner">
-      <h1 class="r-title">~ La web de Javi ~</h1>
-      <p class="r-tagline">Mi rinconcito personal en Internet</p>
-
+      <h1 class="r-title">La web de Javi</h1>
+      <p class="r-tagline">Bitácora personal y apuntes fuera de lo técnico</p>
       <div class="r-marquee">
         <span>
-          *** BIENVENID@ A MI PAGINA PERSONAL *** Esta web esta EN OBRAS
-          permanentes *** Firma mi libro de visitas *** Mejor vista a 800x600 ***
-          Actualizada por ultima vez: hoy mismo ***
+          *** La web personal de Javier Maciá *** Sin cookies ni rastreadores ***
+          HTML sencillo · Texto sin prisa *** Contacto: javierms.dev@gmail.com ***
         </span>
       </div>
-
       <ul class="r-nav">
         <li><a href="/blog/" class={path === '/blog/' ? 'on' : undefined}>Inicio</a></li>
         {types.map((t) => (
@@ -94,93 +86,100 @@ const badges = [
             </a>
           </li>
         ))}
-        <li><a href="/">⬅ Volver a la web seria</a></li>
+        <li><a href="/">Volver a javierms.dev</a></li>
       </ul>
     </div>
 
-    <!-- ── Cuerpo a dos columnas ────────────────────────────────────────── -->
     <div class="r-cols">
-
       <aside class="r-panel r-side">
-        <h3>Sobre mí</h3>
+        <h2>Autor</h2>
         <div class="r-inset" style="text-align:center">
-          <img src="/assets/img/jms.jpg" alt="Javi" width="120" height="154"
-               style="max-width:100%;border:2px ridge #c0c0c0" />
-          <p style="font-size:.78rem;margin:6px 0 0">
-            Javi, 🖥️ informático<br />Alicante, España
+          <img src="/assets/img/jms.jpg" alt="Javier Maciá" width="120" height="154"
+               style="max-width:100%;border:1px solid #808080" />
+          <p style="font-size:12px;margin:6px 0 0">
+            Javier Maciá<br />Alicante, España
           </p>
         </div>
 
-        <h3 style="margin-top:12px">Secciones</h3>
+        <h2 style="margin-top:10px">Secciones</h2>
         <ul>
           {types.map((t) => (
             <li>
-              <a href={`${baseOf(t)}/`}>📁 {t.label}</a>
-              {t.id === 'diario' && <RetroGif name="nuevo" size={34} />}
+              &raquo; <a href={`${baseOf(t)}/`}>{t.label}</a>{' '}
+              {t.id === 'diario' && <RetroGif name="nuevo" size={28} />}
             </li>
           ))}
         </ul>
 
-        <h3 style="margin-top:12px">Escríbeme</h3>
+        <h2 style="margin-top:10px">Contacto</h2>
         <div style="text-align:center">
-          <a href="mailto:javierms.dev@gmail.com" aria-label="Mándame un correo">
-            <RetroGif name="mail" size={44} />
+          <a href="mailto:javierms.dev@gmail.com" aria-label="Enviar correo">
+            <RetroGif name="mail" size={34} />
           </a>
-          <p style="font-size:.72rem;margin:4px 0 0">
-            <span class="r-blink">¡Firma mi libro de visitas!</span>
+          <p style="font-size:11px;margin:4px 0 0">
+            <a href="mailto:javierms.dev@gmail.com">javierms.dev@gmail.com</a>
           </p>
         </div>
 
-        <h3 style="margin-top:12px">Visitas</h3>
+        <h2 style="margin-top:10px">Visitas</h2>
         <div style="text-align:center">
-          <span class="r-counter">
+          <span class="r-counter" id="r-visits" aria-label="Contador de visitas">
             {visitas.map((d) => <span>{d}</span>)}
           </span>
         </div>
 
-        <h3 style="margin-top:12px">En obras</h3>
+        <h2 style="margin-top:10px">Estado</h2>
         <div style="text-align:center">
-          <RetroGif name="obras" size={44} />
-          <p style="font-size:.72rem;margin:4px 0 0">Secciones nuevas pronto…</p>
+          <RetroGif name="obras" size={32} />
+          <p style="font-size:11px;margin:4px 0 0">En construcción continua</p>
         </div>
       </aside>
 
-      <main class="r-panel">
+      <main id="contenido" class="r-main">
         <slot />
       </main>
     </div>
 
-    <!-- ── Pie ──────────────────────────────────────────────────────────── -->
-    <hr class="r-hr" />
-
     <div class="r-panel r-foot">
       <div class="r-badges">
         {badges.map((b) => (
-          <span class="r-badge" style={`background:${b.bg};color:${b.fg}`}>{b.t}</span>
+          <span class="r-badge">
+            <span class="r-badge-l" style={`background:${b.lbg};color:${b.lfg}`}>{b.l}</span>
+            <span class="r-badge-r" style={`background:${b.rbg};color:${b.rfg}`}>{b.r}</span>
+          </span>
         ))}
       </div>
-
       <hr class="r-hr" />
-
       <p>
-        <RetroGif name="estrella" size={22} />
-        Esta pagina es parte del <a href="/blog/">WebRing de Javi</a>
-        <RetroGif name="estrella" size={22} />
+        <RetroGif name="disquete" size={16} />
+        &copy; {new Date().getFullYear()} Javier Maciá &middot; Optimizada para 800x600 &middot;
+        <a href="/blog/rss.xml">RSS</a>
       </p>
-      <p>
-        <RetroGif name="disquete" size={20} />
-        © {new Date().getFullYear()} Javier Maciá &middot; Hecho con mucho cariño y
-        poco CSS moderno
-      </p>
-      <p style="font-size:.72rem;color:#555">
-        <a href="/">Volver a javierms.dev</a> &middot;
+      <p style="color:#595959">
+        <a href="/">javierms.dev</a> &middot;
         <a href="/dev/">Blog técnico</a> &middot;
-        <a href="/cv/">Mi CV</a>
+        <a href="/cv/">CV</a>
       </p>
     </div>
-
   </div>
-
   <CopyCode />
+  <script is:inline>
+    (function () {
+      var box = document.getElementById('r-visits');
+      if (!box || !window.fetch) return;
+      fetch('https://javierms.goatcounter.com/counter/TOTAL.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !data.count) return;
+          var digits = String(data.count).replace(/\D/g, '').padStart(6, '0').slice(-6);
+          var spans = box.querySelectorAll('span');
+          for (var i = 0; i < spans.length; i++) {
+            spans[i].textContent = digits[i] || '0';
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+  <script src="https://disfora.com/public/disfora.js" async></script>
 </body>
 </html>

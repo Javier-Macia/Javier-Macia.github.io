@@ -1,0 +1,32 @@
+---
+import DevPostItem from './DevPostItem.astro';
+import type { DevPostProps } from './DevPostItem.astro';
+
+interface Props {
+  items: Omit<DevPostProps, 'featured' | 'staggerIndex'>[];
+  empty?: string;
+}
+const { items, empty = 'Aún no hay artículos publicados.' } = Astro.props;
+---
+
+{items.length === 0 ? (
+  <p class="empty">{empty}</p>
+) : (
+  <div class="dev-grid" data-reveal>
+    {items.map((item, idx) => (
+      <DevPostItem {...item} headingTag="h2" featured={idx === 0} eagerImage={idx < 2} staggerIndex={idx} />
+    ))}
+  </div>
+)}
+
+<style>
+  .dev-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  .empty {
+    padding: 2rem; text-align: center; color: var(--muted);
+    border: 1px dashed var(--line); border-radius: 16px;
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { ui } from '../../lib/ui';
+
+export interface DevPostProps {
+  title: string;
+  description: string;
+  date: Date;
+  url: string;
+  tags?: string[];
+  banner?: string | null;
+  featured?: boolean;
+  staggerIndex?: number;
+  headingTag?: 'h2' | 'h3';
+  eagerImage?: boolean;
+}
+const {
+  title, description, date, url, tags = [], banner,
+  featured = false, staggerIndex, headingTag: Heading = 'h3', eagerImage = false,
+} = Astro.props as DevPostProps;
+
+const fecha = date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<a
+  class:list={['dev-post', { featured, stagger: staggerIndex !== undefined }]}
+  style={staggerIndex !== undefined ? `--si:${staggerIndex}` : undefined}
+  href={url}
+>
+  <article class="inner card-link">
+    {banner && (
+      <div class="media">
+        <Image src={banner} alt="" width={800} height={400} loading={eagerImage ? 'eager' : 'lazy'} decoding="async" />
+      </div>
+    )}
+
+    <div class="content">
+      <div class="meta-bar">
+        <span class="kind"><Icon name="dev" /> {ui.posts.dev_tipo}</span>
+        <time datetime={date.toISOString()}>{fecha}</time>
+      </div>
+
+      <Heading class="post-title">{title}</Heading>
+      <p class="desc">{description}</p>
+
+      <div class="foot">
+        {tags.length > 0 ? (
+          <ul class="tags">{tags.slice(0, 4).map((t) => <li>{t}</li>)}</ul>
+        ) : <span />}
+
+        <span class="cta">
+          <span>{ui.posts.dev_cta}</span>
+          <Icon name="arrow" class="arr" />
+        </span>
+      </div>
+    </div>
+  </article>
+</a>
+
+<style>
+  .dev-post { display: flex; text-decoration: none; color: var(--ink); }
+  .dev-post:hover { text-decoration: none; }
+  .inner { flex: 1; display: flex; flex-direction: column; border-radius: var(--radius); }
+
+  .media { overflow: hidden; aspect-ratio: 16/8; background: var(--code-bg); border-bottom: 1px solid var(--line); }
+  .media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--slow) var(--ease); }
+  .dev-post:hover .media img { transform: scale(1.035); }
+
+  .content { flex: 1; display: flex; flex-direction: column; gap: .55rem; padding: 1.35rem 1.45rem; }
+  .meta-bar { display: flex; align-items: center; justify-content: space-between; gap: .6rem; font-size: .82rem; color: var(--muted); }
+  .kind {
+    display: inline-flex; align-items: center; gap: .35rem;
+    padding: .18rem .6rem; border-radius: 99px;
+    background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; font-size: .76rem;
+  }
+
+  .post-title { font-size: var(--step-1); line-height: 1.28; margin: 0; transition: color var(--fast) var(--ease); }
+  .dev-post:hover .post-title { color: var(--accent-ink); }
+
+  .desc {
+    margin: 0; font-size: .93rem; color: var(--muted); line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .foot {
+    margin-top: auto; padding-top: .75rem;
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+  }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; }
+  .tags li {
+    font-size: .75rem; padding: .15rem .55rem; border-radius: 6px;
+    border: 1px solid var(--line); color: var(--muted); background: var(--bg);
+  }
+  .cta { display: inline-flex; align-items: center; gap: .35rem; font-size: .86rem; font-weight: 600; color: var(--accent-ink); }
+  .cta :global(.arr) { transition: transform var(--med) var(--ease); }
+  .dev-post:hover .cta :global(.arr) { transform: translateX(4px); }
+
+  @media (min-width: 760px) {
+    .featured { grid-column: 1 / -1; }
+    .featured .inner { flex-direction: row; align-items: stretch; }
+    .featured .media { flex: 0 0 42%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+    .featured .post-title { font-size: var(--step-2); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .media img, .post-title, .cta :global(.arr) { transition: none; }
+    .dev-post:hover .media img, .dev-post:hover .cta :global(.arr) { transform: none; }
+  }
+</style>

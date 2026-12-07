@@ -1,253 +1,196 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   RETRO 2000  ·  hoja de estilos independiente para /blog/
-   No comparte NADA con tokens.css salvo la existencia de --accent.
-   Paleta web-safe, tipografías de sistema, bordes biselados, fondo tileado.
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* Independent stylesheet for /blog/ (1999-2003 Spanish personal web). */
 
 .retro {
-  /* Paleta de 2003: web-safe y sin piedad */
   --r-navy: #000080;
-  --r-blue: #0000ee;
+  --r-blue: #0000cc;
   --r-purple: #551a8b;
-  --r-magenta: #ff00ff;
-  --r-cyan: #00ffff;
+  --r-red: #cc0000;
   --r-lime: #00ff00;
   --r-yellow: #ffff00;
-  --r-red: #ff0000;
-  --r-silver: #c0c0c0;
+  --r-silver: #d4d0c8;
   --r-grey: #808080;
+  --r-muted: #595959;
   --r-white: #ffffff;
   --r-black: #000000;
-
-  --r-font: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', cursive, sans-serif;
+  --r-ui: Verdana, Geneva, Tahoma, Arial, sans-serif;
   --r-serif: 'Times New Roman', Times, serif;
   --r-mono: 'Courier New', Courier, monospace;
 
-  font-family: var(--r-font);
+  margin: 0;
+  font-family: var(--r-ui);
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--r-black);
-
-  /* Fondo tileado: estrellas sobre azul noche, hecho con gradientes */
-  background-color: #000040;
+  background-color: #000033;
   background-image:
-    radial-gradient(circle at 12% 18%, #fff 0 1px, transparent 1.5px),
-    radial-gradient(circle at 63% 41%, #fff 0 1.2px, transparent 1.8px),
-    radial-gradient(circle at 34% 77%, #ffff99 0 1px, transparent 1.5px),
-    radial-gradient(circle at 86% 88%, #fff 0 1px, transparent 1.5px),
-    radial-gradient(circle at 48% 8%, #99ccff 0 1px, transparent 1.5px),
-    linear-gradient(170deg, #000050 0%, #000030 100%);
-  background-size: 120px 120px, 120px 120px, 120px 120px, 120px 120px, 120px 120px, 100% 100%;
+    radial-gradient(1px 1px at 18px 24px, #ffffff 100%, transparent),
+    radial-gradient(1px 1px at 74px 58px, #ffffcc 100%, transparent),
+    radial-gradient(1px 1px at 42px 92px, #99ccff 100%, transparent),
+    radial-gradient(1px 1px at 105px 14px, #ffffff 100%, transparent);
+  background-size: 120px 120px;
   min-height: 100vh;
 }
 
-/* ── El "marco" central, como las tablas de ancho fijo de la época ───────── */
+.retro a:focus-visible { outline: 1px dotted var(--r-black); outline-offset: 2px; }
+
+.r-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--r-yellow);
+  color: var(--r-black);
+  padding: 4px 8px;
+  font-weight: 700;
+  z-index: 100;
+}
+.r-skip:focus { left: 6px; top: 6px; }
+
 .r-shell {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 10px;
+  max-width: 780px;
+  margin: 10px auto;
+  padding: 6px;
+  background: var(--r-silver);
+  border: 2px outset var(--r-white);
 }
 
 .r-panel {
   background: var(--r-silver);
-  border: 3px outset var(--r-white);
-  padding: 12px;
-  margin-bottom: 12px;
+  border: 2px outset var(--r-white);
+  padding: 8px;
 }
 
-.r-panel--light { background: var(--r-white); }
+.r-main {
+  background: var(--r-white);
+  border: 2px inset var(--r-grey);
+  padding: 12px 14px;
+  min-width: 0;
+}
 
 .r-inset {
-  border: 2px inset var(--r-silver);
-  background: var(--r-white);
-  padding: 10px;
+  border: 1px solid var(--r-grey);
+  background: #f4f4ee;
+  padding: 8px 10px;
 }
 
-/* ── Cabecera ───────────────────────────────────────────────────────────── */
 .r-banner {
   text-align: center;
   background: var(--r-navy);
-  border: 3px outset #4444cc;
-  padding: 14px 10px 10px;
+  border: 2px inset var(--r-grey);
+  padding: 10px 8px 8px;
+  margin-bottom: 8px;
 }
 
 .r-title {
-  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  font-family: var(--r-ui);
+  font-size: clamp(1.35rem, 4.5vw, 1.95rem);
   font-weight: 700;
   margin: 0;
-  letter-spacing: 1px;
-  background: linear-gradient(90deg,
-    #ff0000, #ff8800, #ffff00, #00ff00, #00ffff, #ff00ff, #ff0000);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: r-rainbow 6s linear infinite;
-  text-shadow: none;
+  color: var(--r-yellow);
+  text-shadow: 2px 2px 0 var(--r-black);
+  letter-spacing: 0.5px;
 }
-@keyframes r-rainbow { to { background-position: 200% 0; } }
 
 .r-tagline {
-  color: var(--r-yellow);
-  font-size: .95rem;
-  margin: 6px 0 0;
+  color: var(--r-white);
+  font-size: 12px;
+  margin: 4px 0 0;
   font-family: var(--r-serif);
   font-style: italic;
 }
 
-/* ── Marquesina ─────────────────────────────────────────────────────────── */
 .r-marquee {
   overflow: hidden;
   background: var(--r-black);
-  border: 2px inset var(--r-grey);
-  padding: 4px 0;
-  margin-top: 10px;
+  border: 1px solid var(--r-grey);
+  padding: 2px 0;
+  margin-top: 8px;
 }
 .r-marquee > span {
   display: inline-block;
   white-space: nowrap;
   color: var(--r-lime);
   font-family: var(--r-mono);
-  font-size: .85rem;
+  font-size: 12px;
   padding-left: 100%;
-  animation: r-scroll 18s linear infinite;
+  animation: r-scroll 22s linear infinite;
 }
 @keyframes r-scroll { to { transform: translateX(-100%); } }
-
 @media (prefers-reduced-motion: reduce) {
   .r-marquee > span { animation: none; padding-left: 0; }
-  .r-title { animation: none; }
 }
 
-/* ── Navegación de botones ──────────────────────────────────────────────── */
 .r-nav {
-  display: flex; flex-wrap: wrap; gap: 6px;
-  justify-content: center; margin-top: 10px;
-  list-style: none; padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  margin: 8px 0 0;
+  list-style: none;
+  padding: 0;
 }
 .r-nav a {
   display: block;
-  padding: 4px 12px;
+  padding: 3px 10px;
   background: var(--r-silver);
   border: 2px outset var(--r-white);
-  color: var(--r-navy);
+  color: var(--r-black);
   text-decoration: none;
-  font-size: .85rem;
+  font-size: 12px;
   font-weight: 700;
 }
-.r-nav a:hover { background: var(--r-yellow); text-decoration: none; }
-.r-nav a:active { border-style: inset; }
-.r-nav a.on { background: var(--r-navy); color: var(--r-yellow); border-style: inset; }
+.r-nav a:hover { background: #e8e6e0; color: var(--r-navy); }
+.r-nav a:active, .r-nav a.on {
+  border-style: inset;
+  background: #b8b4ac;
+  color: var(--r-navy);
+}
 
-/* ── Layout de 2 columnas (el clásico sidebar) ──────────────────────────── */
 .r-cols {
   display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 12px;
+  grid-template-columns: 176px 1fr;
+  gap: 8px;
   align-items: start;
 }
 @media (max-width: 680px) { .r-cols { grid-template-columns: 1fr; } }
 
-.r-side h3, .r-box h3 {
+.r-side h2, .r-main h2 {
   background: var(--r-navy);
-  color: var(--r-yellow);
-  font-size: .8rem;
+  color: var(--r-white);
+  font-size: 11px;
+  font-family: var(--r-ui);
   text-transform: uppercase;
-  letter-spacing: .05em;
-  padding: 4px 8px;
+  letter-spacing: 0.04em;
+  padding: 3px 7px;
   margin: 0 0 8px;
-  border: 2px outset #4444cc;
 }
+.r-main h2 { font-size: 12px; }
 
-.r-side ul { list-style: none; padding: 0; margin: 0; font-size: .85rem; }
-.r-side li { margin-bottom: 5px; }
+.r-side ul { list-style: none; padding: 0; margin: 0; font-size: 12px; }
+.r-side li { margin-bottom: 4px; }
 .r-side a { color: var(--r-blue); }
 .r-side a:visited { color: var(--r-purple); }
 
-/* ── Separadores arcoíris ───────────────────────────────────────────────── */
 .r-hr {
-  height: 6px; border: 0; margin: 14px 0;
-  background: repeating-linear-gradient(90deg,
-    #ff0000 0 14px, #ff8800 14px 28px, #ffff00 28px 42px,
-    #00ff00 42px 56px, #00ffff 56px 70px, #ff00ff 70px 84px);
+  border: 0;
+  border-top: 1px solid var(--r-grey);
+  border-bottom: 1px solid var(--r-white);
+  height: 2px;
+  margin: 12px 0;
 }
 
-/* ── Listado de entradas ────────────────────────────────────────────────── */
-.r-entries { list-style: none; padding: 0; margin: 0; }
-.r-entry {
-  background: var(--r-white);
-  border: 2px inset var(--r-silver);
-  padding: 10px 12px;
-  margin-bottom: 10px;
-}
-.r-entry h4 { margin: 0 0 4px; font-size: 1.1rem; }
-.r-entry h4 a { color: var(--r-blue); text-decoration: underline; }
-.r-entry h4 a:visited { color: var(--r-purple); }
-.r-entry .r-date {
-  font-family: var(--r-mono); font-size: .78rem; color: var(--r-grey);
-  display: block; margin-bottom: 6px;
-}
-.r-entry p { margin: 0; font-size: .9rem; line-height: 1.5; font-family: var(--r-serif); }
-
-/* ── Contador de visitas ────────────────────────────────────────────────── */
 .r-counter {
-  display: inline-flex; gap: 2px; padding: 3px;
-  background: var(--r-black); border: 2px inset var(--r-grey);
+  display: inline-flex;
+  gap: 1px;
+  padding: 2px;
+  background: var(--r-black);
+  border: 2px inset var(--r-grey);
 }
 .r-counter span {
-  background: #111; color: var(--r-lime);
-  font-family: var(--r-mono); font-weight: 700; font-size: 1rem;
-  padding: 1px 4px; border: 1px solid #333;
+  background: #111111;
+  color: var(--r-lime);
+  font-family: var(--r-mono);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 1px 4px;
+  border: 1px solid #333333;
 }
-
-/* ── Botones 88x31 ──────────────────────────────────────────────────────── */
-.r-badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-.r-badge {
-  width: 88px; height: 31px;
-  border: 1px solid var(--r-black);
-  display: grid; place-items: center;
-  font-size: 8px; font-family: var(--r-mono); font-weight: 700;
-  text-align: center; line-height: 1.15; padding: 2px;
-  text-transform: uppercase; letter-spacing: -.2px;
-}
-
-/* ── Texto parpadeante (lo siento) ──────────────────────────────────────── */
-.r-blink { animation: r-blink 1s steps(2, start) infinite; }
-@keyframes r-blink { to { visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { .r-blink { animation: none; } }
-
-/* ── Contenido del post ─────────────────────────────────────────────────── */
-.r-prose { font-family: var(--r-serif); font-size: 1rem; line-height: 1.7; }
-.r-prose h1, .r-prose h2, .r-prose h3 {
-  font-family: var(--r-font); color: var(--r-navy);
-  margin: 1.4rem 0 .6rem;
-  border-bottom: 2px dotted var(--r-magenta);
-}
-.r-prose h2 { font-size: 1.3rem; }
-.r-prose h3 { font-size: 1.1rem; }
-.r-prose a { color: var(--r-blue); }
-.r-prose a:visited { color: var(--r-purple); }
-.r-prose blockquote {
-  background: #ffffcc; border: 2px ridge var(--r-yellow);
-  padding: 8px 12px; margin: 1rem 0; font-style: italic;
-}
-.r-prose pre {
-  background: var(--r-black); color: var(--r-lime);
-  font-family: var(--r-mono); font-size: .85rem;
-  padding: 10px; overflow-x: auto; border: 2px inset var(--r-grey);
-}
-.r-prose :not(pre) > code {
-  font-family: var(--r-mono); background: #ffffcc;
-  padding: 0 3px; border: 1px solid var(--r-silver);
-}
-.r-prose ul, .r-prose ol { padding-left: 1.6rem; }
-.r-prose table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-.r-prose th, .r-prose td { border: 1px solid var(--r-grey); padding: 4px 7px; }
-.r-prose th { background: var(--r-navy); color: var(--r-white); }
-.r-prose tr:nth-child(even) td { background: #eeeeff; }
-
-/* ── Pie ────────────────────────────────────────────────────────────────── */
-.r-foot {
-  text-align: center; font-size: .78rem;
-  font-family: var(--r-mono); color: var(--r-black);
-}
-.r-foot a { color: var(--r-blue); }

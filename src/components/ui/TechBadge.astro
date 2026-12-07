@@ -1,0 +1,29 @@
+---
+import Icon from '../Icon.astro';
+import type { IconName } from '../../config/icons';
+
+interface Props {
+  nombre: string;
+  icon?: IconName;
+  code?: string;
+  compact?: boolean;
+}
+const { nombre, icon = 'dev', code, compact = false } = Astro.props;
+---
+
+<span class:list={['tag-chip', { compact }]}>
+  {code ? <span class="code-pill">{code}</span> : <Icon name={icon} />}
+  <span>{nombre}</span>
+</span>
+
+<style>
+  .tag-chip :global(.icon) { font-size: 1.15rem; }
+  .compact { padding: .35rem .7rem; font-size: .85rem; border-radius: 8px; }
+  .compact :global(.icon) { font-size: 1.02rem; }
+  .code-pill {
+    font-family: var(--mono); font-size: .72rem; font-weight: 700;
+    letter-spacing: .04em; line-height: 1;
+    padding: .22rem .38rem; border-radius: 5px;
+    background: var(--accent-soft); color: var(--accent-ink);
+  }
+</style>

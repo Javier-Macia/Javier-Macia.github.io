@@ -1,0 +1,75 @@
+---
+import Icon from '../Icon.astro';
+import type { IconName } from '../../config/icons';
+
+interface Props {
+  icon: IconName;
+  title: string;
+  count?: number;
+}
+const { icon, title, count } = Astro.props;
+---
+
+<div class="sec-head" data-reveal>
+  <h2 class="sec-title">
+    <span class="ic-box"><Icon name={icon} /></span>
+    <span>{title}</span>
+  </h2>
+  <span class="rule" aria-hidden="true"></span>
+  {count !== undefined && <span class="count">{count}</span>}
+</div>
+
+<style>
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    margin-block: 3.25rem 1.5rem;
+  }
+  .sec-title {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    font-size: var(--step-2);
+    font-weight: 750;
+    letter-spacing: -.025em;
+    margin: 0;
+  }
+  .ic-box {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 1.2rem;
+    border: 1px solid rgba(var(--accent-rgb), .2);
+  }
+  .rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), var(--line) 55%, transparent);
+    transform-origin: left;
+    transition: transform .8s var(--ease) .1s;
+  }
+  :global(html.js-ready) .sec-head:not(.is-visible) .rule { transform: scaleX(0); }
+
+  .count {
+    font-family: var(--mono);
+    font-size: .82rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding: .18rem .65rem;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+
+  @media (min-width: 520px) {
+    .sec-title { white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rule { transition: none; transform: none !important; }
+  }
+</style>

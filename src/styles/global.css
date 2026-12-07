@@ -1,35 +1,114 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+@view-transition { navigation: auto; }
+
 html {
-  background: var(--background);
-  color: var(--black);
+  background: var(--bg);
+  color: var(--ink);
   scroll-behavior: smooth;
   font-family: var(--font);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--line) transparent;
 }
 
-body { min-height: 100vh; display: flex; flex-direction: column; }
+::selection { background: var(--accent-soft); color: var(--accent-ink); }
+
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+
+a, button, summary { touch-action: manipulation; }
+
+/* Keeps anchored headings clear of the fixed header. */
+[id], h2, h3 { scroll-margin-top: calc(var(--header-h) + 1rem); }
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: .65rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-fill);
+  color: var(--accent-on-fill);
+  font-weight: 600;
+  box-shadow: var(--shadow-card-hover);
+  transition: top var(--fast) var(--ease);
+}
+.skip-link:focus { top: 1rem; text-decoration: none; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: clip;
+}
 
 main {
   flex: 1;
   width: 100%;
   max-width: var(--w-max);
   margin-inline: auto;
-  padding: calc(var(--header-h) + 2rem) 1.25rem 4rem;
+  padding: calc(var(--header-h) + 1.5rem) 1.25rem 4rem;
 }
 
-a { color: var(--accent); text-decoration: none; }
+a { color: var(--accent-ink); text-decoration: none; text-underline-offset: .2em; }
 a:hover { text-decoration: underline; }
 
-h1, h2, h3 { line-height: 1.25; }
-p { margin-block: 1rem; line-height: 1.7; }
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+p { margin-block: 1rem; line-height: 1.7; text-wrap: pretty; }
 code, pre { font-family: var(--mono); }
-
+time { font-variant-numeric: tabular-nums; }
 img { max-width: 100%; height: auto; }
 
-.section-title {
-  display: flex; align-items: center; gap: .6rem;
-  font-size: 1.6rem; margin-block: 2.5rem 1.25rem;
-  padding-bottom: .5rem;
-  border-bottom: 2px solid var(--accent-soft);
+/* Shiki dual theme: inline styles default to github-light. Related: @astro.config.mjs */
+:root:not([data-theme="dark"]) .astro-code span[style*="color:#E36209"],
+:root:not([data-theme="dark"]) .astro-code span[style*="color:#e36209"] {
+  color: #a84300 !important; /* github-light #e36209 is 3.49:1 on #fff; #a84300 is 5.82:1. */
 }
-.section-title i { color: var(--accent); }
+[data-theme="dark"] .astro-code,
+[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Hero entrance is the one authored moment; everything else only fades in.
+   Hidden states apply under .js-ready so content stays visible without JS.
+   Related: @src/layouts/BaseLayout.astro */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes mask-up { from { transform: translateY(105%); } to { transform: translateY(0); } }
+
+[data-enter] .r { animation: rise .55s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+[data-enter] .mask-line { display: block; overflow: hidden; padding-bottom: .08em; }
+[data-enter] .mask-line > span {
+  display: block;
+  animation: mask-up .7s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+html.js-ready [data-reveal] { opacity: 0; transition: opacity var(--slow) var(--ease); }
+html.js-ready [data-reveal].is-visible { opacity: 1; }
+
+/* Lists only: a short cascade, capped by the item count. */
+html.js-ready [data-reveal] .stagger {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+  transition-delay: calc(var(--si, 0) * 50ms);
+}
+html.js-ready [data-reveal].is-visible .stagger { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-enter] .r, [data-enter] .mask-line > span { animation: none; }
+  html.js-ready [data-reveal], html.js-ready [data-reveal] .stagger {
+    transform: none;
+    transition: opacity var(--fast) ease;
+    transition-delay: 0ms;
+  }
+}

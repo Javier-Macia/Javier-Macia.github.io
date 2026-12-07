@@ -1,0 +1,22 @@
+---
+/* Disfora comment container for /dev/ and /blog/ posts. */
+interface Props {
+  retro?: boolean;
+}
+const { retro = false } = Astro.props;
+---
+
+<section class={retro ? 'r-comments' : 'comments'} aria-label="Comentarios">
+  {retro ? <h3>Comentarios</h3> : <h2>Comentarios</h2>}
+  <div data-disfora-comments></div>
+</section>
+
+<style>
+  .comments {
+    margin-top: 3rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .comments h2 { font-size: var(--step-2); margin-bottom: 1rem; }
+  .r-comments { margin-top: 14px; }
+</style>

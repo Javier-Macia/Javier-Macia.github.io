@@ -1,0 +1,84 @@
+---
+import Icon from './Icon.astro';
+import { ui } from '../lib/ui';
+
+const path = Astro.url.pathname;
+const activo = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<nav id="nav" aria-label={ui.nav.aria}>
+  {ui.nav.enlaces.map((n) => (
+    <a
+      href={n.href}
+      class:list={['link', { on: activo(n.href) }]}
+      aria-current={activo(n.href) ? 'page' : undefined}
+    >
+      <Icon name={n.icon} />
+      <span>{n.label}</span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  nav {
+    position: fixed;
+    inset: var(--header-h) 0 auto;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    padding: .75rem 1rem 1.1rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .14);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity .18s, transform .18s, visibility .18s;
+  }
+  :global(body.nav-open) nav { opacity: 1; visibility: visible; transform: none; }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    width: 100%;
+    padding: .8rem .9rem;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background var(--fast) var(--ease), color var(--fast) var(--ease);
+  }
+  .link :global(.icon) { font-size: 1.3rem; }
+  .link:hover { background: var(--accent-soft); color: var(--accent-ink); text-decoration: none; }
+  .link.on {
+    background: var(--accent-fill);
+    color: var(--accent-on-fill);
+    box-shadow: 0 2px 8px rgba(var(--accent-rgb), .28);
+  }
+  .link.on:hover { color: var(--accent-on-fill); }
+
+  @media (min-width: 721px) {
+    nav {
+      position: static;
+      flex-direction: row;
+      gap: .3rem;
+      margin-left: auto;
+      padding: 0;
+      background: transparent;
+      border-bottom: 0;
+      box-shadow: none;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+    .link { width: auto; padding: .5rem .9rem; font-size: .92rem; }
+    .link :global(.icon) { font-size: 1.15rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    nav, .link { transition: none; }
+  }
+</style>

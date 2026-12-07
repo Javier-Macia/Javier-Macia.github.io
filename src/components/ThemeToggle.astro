@@ -1,0 +1,103 @@
+---
+import Icon from './Icon.astro';
+import { ui } from '../lib/ui';
+---
+
+<button
+  id="theme"
+  class="theme-switch"
+  type="button"
+  aria-label={ui.tema.a_oscuro}
+  data-to-dark={ui.tema.a_oscuro}
+  data-to-light={ui.tema.a_claro}
+>
+  <span class="track" aria-hidden="true">
+    <span class="thumb"></span>
+    <Icon name="sun" class="ic-sun" />
+    <Icon name="moon" class="ic-moon" />
+  </span>
+</button>
+
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme');
+    var meta = document.getElementById('theme-color');
+    if (!btn) return;
+
+    function syncLabel() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      btn.setAttribute('aria-label', dark ? btn.dataset.toLight : btn.dataset.toDark);
+      if (meta) meta.setAttribute('content', dark ? '#0d1216' : '#f7fafc');
+    }
+    syncLabel();
+
+    btn.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      if (dark) root.removeAttribute('data-theme');
+      else root.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', dark ? 'light' : 'dark');
+      syncLabel();
+    });
+  })();
+</script>
+
+<style>
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 62px;
+    min-height: 44px;
+    padding: 4px 2px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 99px;
+  }
+
+  .track {
+    position: relative;
+    width: 58px;
+    height: 32px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, .06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 7px;
+    transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease);
+  }
+  .theme-switch:hover .track { border-color: var(--accent); }
+
+  .thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent-fill);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+    transition: transform var(--med) var(--ease), background var(--fast) var(--ease);
+  }
+  :global([data-theme='dark']) .thumb { transform: translateX(26px); }
+
+  .track :global(.icon) {
+    position: relative;
+    z-index: 1;
+    font-size: .95rem;
+    transition: color var(--fast) var(--ease), transform var(--med) var(--ease);
+  }
+  .track :global(.ic-sun) { color: var(--accent-on-fill); }
+  .track :global(.ic-moon) { color: var(--muted); }
+
+  :global([data-theme='dark']) .track :global(.ic-sun) { color: var(--muted); transform: rotate(-45deg); }
+  :global([data-theme='dark']) .track :global(.ic-moon) { color: var(--accent-on-fill); transform: rotate(-12deg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track, .thumb, .track :global(.icon) { transition: none; }
+  }
+</style>

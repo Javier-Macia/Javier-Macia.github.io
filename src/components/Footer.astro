@@ -1,21 +1,63 @@
 ---
+import Icon from './Icon.astro';
+import { ui, t } from '../lib/ui';
+
 const year = new Date().getFullYear();
 ---
 <footer>
-  <p>© {year} Javier Maciá Sempere</p>
-  <nav>
-    <a href="https://github.com/Javier-Macia" aria-label="GitHub"><i class="bx bxl-github"></i></a>
-    <a href="https://gitlab.com/Javier-Macia" aria-label="GitLab"><i class="bx bxl-gitlab"></i></a>
-    <a href="https://www.linkedin.com/in/javiermaciasempere/" aria-label="LinkedIn"><i class="bx bxl-linkedin-square"></i></a>
-  </nav>
+  <div class="inner">
+    <nav aria-label={ui.pie.aria}>
+      {ui.pie.perfiles.map((s) => (
+        <a href={s.href} aria-label={s.label} title={s.label} target="_blank" rel="me noopener noreferrer">
+          <Icon name={s.icon} />
+        </a>
+      ))}
+    </nav>
+    <p>{t(ui.pie.copyright, { year })}</p>
+  </div>
 </footer>
+
 <style>
   footer {
-    border-top: 1px solid var(--light-grey-border);
-    padding: 1.5rem clamp(1rem, 4vw, 3rem);
-    display: flex; flex-wrap: wrap; gap: 1rem;
-    align-items: center; justify-content: space-between;
-    color: var(--grey); font-size: .9rem;
+    border-top: 1px solid var(--line);
+    margin-top: 2rem;
   }
-  nav { display: flex; gap: .85rem; font-size: 1.3rem; }
+  .inner {
+    max-width: var(--w-max);
+    margin-inline: auto;
+    padding: 2rem 1.25rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  p { margin: 0; }
+  nav { display: flex; gap: .4rem; }
+  nav a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-size: 1.28rem;
+    transition: color var(--fast) var(--ease), background var(--fast) var(--ease),
+                border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+  }
+  nav a:hover {
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border-color: rgba(var(--accent-rgb), .25);
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    nav a { transition: none; }
+    nav a:hover { transform: none; }
+  }
 </style>

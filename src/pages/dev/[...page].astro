@@ -1,0 +1,74 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DevPostList from '../../components/posts/DevPostList.astro';
+import DevPager from '../../components/posts/DevPager.astro';
+import DevSearch from '../../components/posts/DevSearch.astro';
+import Icon from '../../components/Icon.astro';
+import { SPACES, getType, urlOf } from '../../config/content';
+import { ui } from '../../lib/ui';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const type = getType('dev');
+  const posts = (await getCollection('dev', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+  const items = posts.map((p) => ({
+    title: p.data.title,
+    description: p.data.description,
+    date: p.data.date,
+    url: urlOf(type, p.id),
+    tags: p.data.tags,
+    banner: p.data.banner,
+  }));
+
+  const searchItems = posts.map((p) => ({
+    title: p.data.title,
+    description: p.data.description,
+    dateStr: p.data.date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }),
+    isoDate: p.data.date.toISOString().slice(0, 10),
+    url: urlOf(type, p.id),
+    tags: p.data.tags,
+  }));
+
+  return paginate(items, {
+    pageSize: 15,
+    props: { totalCount: items.length, searchItems },
+  });
+}) satisfies GetStaticPaths;
+
+const { page, totalCount, searchItems } = Astro.props as { page: any; totalCount: number; searchItems: any[] };
+const space = SPACES.dev;
+---
+
+<BaseLayout title={ui.paginas.dev.titulo} description={space.tagline} section="dev">
+  <header class="hd" data-enter>
+    <h1 class="mask-line" style="--i:0">
+      <span><Icon name={space.icon} /> {space.label}</span>
+    </h1>
+    <p class="r" style="--i:1">{space.tagline}</p>
+    <p class="count r" style="--i:2">
+      {totalCount} {totalCount === 1 ? ui.dev.contador_uno : ui.dev.contador_varios}
+    </p>
+  </header>
+
+  <DevSearch items={searchItems} />
+  <DevPager cur={page.currentPage} last={page.lastPage} prevUrl={page.url.prev} nextUrl={page.url.next} />
+  <DevPostList items={page.data} empty={ui.dev.vacio} />
+  <DevPager cur={page.currentPage} last={page.lastPage} prevUrl={page.url.prev} nextUrl={page.url.next} />
+
+  <style>
+    .hd { margin-bottom: 2.5rem; }
+    h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -.035em; }
+    h1 span { display: inline-flex; align-items: center; gap: .6rem; }
+    h1 :global(.icon) { color: var(--accent); }
+    .hd > p { color: var(--muted); max-width: 60ch; margin-block: .65rem 0; font-size: 1.05rem; }
+    .count {
+      display: inline-flex; align-items: center; gap: .4rem; margin-top: .95rem;
+      font-family: var(--mono); font-size: .8rem; font-variant-numeric: tabular-nums;
+      padding: .25rem .75rem; border-radius: 99px;
+      background: var(--accent-soft); color: var(--accent-ink); font-weight: 600;
+    }
+  </style>
+</BaseLayout>

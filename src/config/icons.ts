@@ -12,7 +12,7 @@
 
 export const MATERIAL_ICONS = {
   // Navegación y acciones
-  home: 'space_dashboard',
+  home: 'explore',
   cv: 'work',
   dev: 'code',
   personal: 'mood',
@@ -57,12 +57,12 @@ export const MATERIAL_ICONS = {
   lang: 'language',
   terminal: 'terminal',
   bolt: 'bolt',
-  packagist: 'package_2',
 } as const;
 
 export const BRAND_ICONS = {
   github: 'github',
   gitlab: 'gitlab',
+  packagist: 'packagist',
   drupal: 'drupal',
   php: 'php',
   python: 'python',

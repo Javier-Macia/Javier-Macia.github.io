@@ -1,0 +1,54 @@
+---
+import HeroPortrait from '../home/HeroPortrait.astro';
+import ContactLinks from './ContactLinks.astro';
+import type { Contacto } from './ContactLinks.astro';
+
+interface Props {
+  nombre: string;
+  titular: string;
+  contacto: Contacto[];
+}
+const { nombre, titular, contacto } = Astro.props;
+---
+
+<header class="cv-hero" data-enter>
+  <div class="r" style="--i:0">
+    <HeroPortrait nombre={nombre} size="sm" />
+  </div>
+
+  <div class="info">
+    <h1 class="mask-line" style="--i:0"><span>{nombre}</span></h1>
+    <p class="titular r" style="--i:1">{titular}</p>
+    <div class="r" style="--i:2">
+      <ContactLinks items={contacto} />
+    </div>
+  </div>
+</header>
+
+<style>
+  .cv-hero {
+    display: flex;
+    gap: 2.25rem;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-block: .5rem 1.5rem;
+  }
+  .info {
+    flex: 1;
+    min-width: 260px;
+    display: grid;
+    gap: .8rem;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: 1.04;
+  }
+  .titular {
+    margin: 0;
+    color: var(--accent-ink);
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+</style>

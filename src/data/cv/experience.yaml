@@ -1,6 +1,5 @@
-# Fuente única de verdad: alimenta /cv, la timeline de la home y el PDF.
-# Fechas en ISO (YYYY-MM) para poder ordenar y calcular duración.
-# end: null  =>  se renderiza como "Actualidad"
+# Jobs, newest first. Dates as YYYY-MM so duration can be computed.
+# end: null -> shown as the text in ui.yaml fechas.actualidad. Without logo, icon is used.
 
 - company: The Blue DropSense S.L.
   role: Ingeniero informático
@@ -9,14 +8,14 @@
     - { start: 2025-03, end: null }
   skills: [Drupal, PHP, JavaScript, HTML, CSS, MySQL, Git, DDEV, Docker, Linux]
   achievements:
-    - { icon: bxl-drupal,        text: Programación en Drupal 9, 10 y 11. PHP, HTML, CSS y JavaScript. }
-    - { icon: bx-layout,         text: Diseñé tanto la arquitectura de las páginas web como la experiencia de usuario (UX). }
-    - { icon: bx-server,         text: Instalé y configuré servidores Linux y ordenadores Windows. }
-    - { icon: bx-code-alt,       text: Creé módulos personalizados y APIs para Drupal. }
-    - { icon: bx-rocket,         text: Implementé soluciones de optimización de rendimiento. }
-    - { icon: bx-shield-quarter, text: Aseguré la seguridad de las aplicaciones web. }
-    - { icon: bx-code-block,     text: Creé y mantuve entornos de desarrollo y producción. }
-    - { icon: bx-support,        text: Aporté asistencia técnica a los clientes. }
+    - { icon: drupal,        text: "Programación en Drupal 9, 10 y 11. PHP, HTML, CSS y JavaScript." }
+    - { icon: layout,         text: Diseñé tanto la arquitectura de las páginas web como la experiencia de usuario (UX). }
+    - { icon: server,         text: Instalé y configuré servidores Linux y ordenadores Windows. }
+    - { icon: dev,       text: Creé módulos personalizados y APIs para Drupal. }
+    - { icon: rocket,         text: Implementé soluciones de optimización de rendimiento. }
+    - { icon: shield, text: Aseguré la seguridad de las aplicaciones web. }
+    - { icon: block,     text: Creé y mantuve entornos de desarrollo y producción. }
+    - { icon: support,        text: Aporté asistencia técnica a los clientes. }
 
 - company: Aire Networks del Mediterráneo S.L.
   role: Becario
@@ -25,32 +24,32 @@
     - { start: 2024-11, end: 2025-02 }
   skills: [Redes FTTH, Configuración de Routers, Soporte Técnico, VLANs, IP]
   achievements:
-    - { icon: bx-server,          text: Configuré Routers y ONTs. }
-    - { icon: bx-network-chart,   text: Gestioné las VLANs e IPs de los clientes. }
-    - { icon: bx-support,         text: Ofrecí soporte técnico a distribuidores y contratas en solicitudes de fibra. }
-    - { icon: bx-analyse,         text: Aporté estudios de viabilidad FTTH para nuevas instalaciones de red. }
+    - { icon: server,          text: Configuré Routers y ONTs. }
+    - { icon: hub,   text: Gestioné las VLANs e IPs de los clientes. }
+    - { icon: support,         text: Ofrecí soporte técnico a distribuidores y contratas en solicitudes de fibra. }
+    - { icon: stats,         text: Aporté estudios de viabilidad FTTH para nuevas instalaciones de red. }
 
 - company: GIOS Brand Distribution S.L.
   role: Programador informático
-  icon: bx-code-alt          # sin logo: se renderiza icono
+  icon: dev
   periods:
     - { start: 2024-04, end: 2024-11 }
   skills: [WordPress, PHP, JavaScript, HTML, CSS, MySQL]
   achievements:
-    - { icon: bx-user-voice,  text: Único informático en la empresa, liderando el desarrollo técnico. }
-    - { icon: bxl-wordpress,  text: Desarrollé WordPress personalizado con HTML, CSS, JavaScript y PHP. }
-    - { icon: bx-paint,       text: Implementé interfaces estéticas, eficientes, adaptables y accesibles. }
-    - { icon: bx-search-alt,  text: Generé contenido para productos y mejoré el posicionamiento SEO. }
-    - { icon: bx-conversation, text: Coordiné actividades con diferentes departamentos de la empresa. }
-    - { icon: bx-revision,    text: Optimicé módulos existentes y desarrollé nuevas funcionalidades. }
+    - { icon: voice,  text: "Único informático en la empresa, liderando el desarrollo técnico." }
+    - { icon: wordpress,  text: "Desarrollé WordPress personalizado con HTML, CSS, JavaScript y PHP." }
+    - { icon: palette,       text: "Implementé interfaces estéticas, eficientes, adaptables y accesibles." }
+    - { icon: search,  text: Generé contenido para productos y mejoré el posicionamiento SEO. }
+    - { icon: forum, text: Coordiné actividades con diferentes departamentos de la empresa. }
+    - { icon: refresh,    text: Optimicé módulos existentes y desarrollé nuevas funcionalidades. }
 
 - company: Parque Científico de la UMH de Elche
   role: Becario
   logo: parquecientifico.png
-  periods:                   # dos etapas no consecutivas
+  periods:
     - { start: 2021-05, end: 2022-10 }
     - { start: 2023-06, end: 2023-10 }
   skills: [Drupal 7, HTML, CSS]
   achievements:
-    - { icon: bxl-drupal,    text: Desarrollo de ejercicios interactivos en Drupal 7. }
-    - { icon: bx-code-block, text: Implementación de soluciones adaptadas a necesidades específicas. }
+    - { icon: drupal,    text: Desarrollo de ejercicios interactivos en Drupal 7. }
+    - { icon: block, text: Implementación de soluciones adaptadas a necesidades específicas. }

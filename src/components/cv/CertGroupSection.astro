@@ -1,0 +1,43 @@
+---
+import Icon from '../Icon.astro';
+import CertificateCard from './CertificateCard.astro';
+import { fechaOrden } from '../../lib/dates';
+import type { Certificate } from './CertificateCard.astro';
+import type { IconName } from '../../config/icons';
+
+export interface CertGroup {
+  grupo: string;
+  icon: IconName;
+  items: Certificate[];
+}
+interface Props { group: CertGroup }
+const { group } = Astro.props;
+const sorted = [...group.items].sort((a, b) => fechaOrden(b.fecha) - fechaOrden(a.fecha));
+const allCompact = sorted.every((c) => !c.descripcion);
+---
+
+<section class="certgroup" data-reveal>
+  <header class="ghd">
+    <h3><Icon name={group.icon} /> {group.grupo}</h3>
+    <span class="gcount">{sorted.length}</span>
+  </header>
+
+  <div class:list={['certs', { grid2: allCompact }]}>
+    {sorted.map((cert) => <CertificateCard cert={cert} />)}
+  </div>
+</section>
+
+<style>
+  .certgroup { margin-block: 1.75rem 2.25rem; }
+  .ghd { display: flex; align-items: center; gap: .55rem; margin-bottom: .95rem; }
+  h3 { font-size: 1.05rem; margin: 0; display: inline-flex; align-items: center; gap: .5rem; }
+  h3 :global(.icon) { color: var(--accent-ink); font-size: 1.2rem; }
+  .gcount {
+    font-family: var(--mono); font-size: .75rem; font-weight: 600; font-variant-numeric: tabular-nums;
+    padding: .1rem .5rem; border-radius: 99px; background: var(--accent-soft); color: var(--accent-ink);
+  }
+  .certs { display: grid; gap: 1rem; }
+  @media (min-width: 720px) {
+    .certs.grid2 { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

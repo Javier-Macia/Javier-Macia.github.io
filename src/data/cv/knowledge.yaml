@@ -1,30 +1,30 @@
-# Conocimientos. Sustituye a los 3 ficheros HTML de
-# _includes/home_sections/knowledge/ (64 líneas -> 1 fichero de datos).
+# Skills by group. icon = a key from src/config/icons.ts.
 
 - grupo: Lenguajes de programación
-  icon: bx-code-alt
+  icon: dev
   items:
-    - { nombre: "C++",        icon: bxl-c-plus-plus }
-    - { nombre: HTML,         icon: bxl-html5 }
-    - { nombre: CSS,          icon: bxl-css3 }
-    - { nombre: JavaScript,   icon: bxl-javascript }
-    - { nombre: Java,         icon: bxl-java }
-    - { nombre: SQL,          icon: bx-data }
-    - { nombre: PHP,          icon: bxl-php }
-    - { nombre: Python,       icon: bxl-python }
+    - { nombre: "C++",        icon: cpp }
+    - { nombre: HTML,         icon: html }
+    - { nombre: CSS,          icon: css }
+    - { nombre: JavaScript,   icon: js }
+    - { nombre: Java,         icon: java }
+    - { nombre: SQL,          icon: data }
+    - { nombre: PHP,          icon: php }
+    - { nombre: Python,       icon: python }
 
 - grupo: Frameworks y librerías
-  icon: bx-layout
+  icon: layout
   items:
-    - { nombre: React,        icon: bxl-react }
-    - { nombre: Node.js,      icon: bxl-nodejs }
-    - { nombre: Drupal,       icon: bxl-drupal }
-    - { nombre: Bootstrap,    icon: bxl-bootstrap }
+    - { nombre: React,        icon: react }
+    - { nombre: Node.js,      icon: node }
+    - { nombre: Drupal,       icon: drupal }
+    - { nombre: WordPress,    icon: wordpress }
+    - { nombre: Bootstrap,    icon: bootstrap }
 
 - grupo: Idiomas
-  icon: bx-conversation
+  icon: forum
   items:
-    - { nombre: Español,      icon: bxs-circle }
-    - { nombre: Inglés,       icon: bxs-circle }
-    - { nombre: Catalán,      icon: bxs-circle }
-    - { nombre: Alemán,       icon: bxs-circle }
+    - { nombre: Español,      code: ES }
+    - { nombre: Inglés,       code: EN }
+    - { nombre: Catalán,      code: CA }
+    - { nombre: Alemán,       code: DE }

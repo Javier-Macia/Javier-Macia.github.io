@@ -1,0 +1,72 @@
+---
+import Icon from '../Icon.astro';
+import { ui, t } from '../../lib/ui';
+
+interface Props {
+  paragraphs: string[];
+  currentCompany?: string;
+  jobsCount: number;
+  certsCount: number;
+}
+const { paragraphs, currentCompany, jobsCount, certsCount } = Astro.props;
+---
+
+<section class="about" data-reveal>
+  <div class="prose">
+    {paragraphs.map((p, i) => (
+      <p class:list={[{ greeting: i === 0 && p.length < 24 }]}>{p}</p>
+    ))}
+  </div>
+
+  <aside class="facts" aria-label={ui.cv.datos_aria}>
+    {currentCompany && (
+      <div class="fact">
+        <span class="ic"><Icon name="cv" /></span>
+        <div>
+          <span class="lbl">{ui.cv.etapa_actual}</span>
+          <strong>{currentCompany}</strong>
+        </div>
+      </div>
+    )}
+    <div class="fact">
+      <span class="ic"><Icon name="server" /></span>
+      <div>
+        <span class="lbl">{ui.cv.etapas_label}</span>
+        <strong>{t(ui.cv.etapas, { n: jobsCount })}</strong>
+      </div>
+    </div>
+    <div class="fact">
+      <span class="ic"><Icon name="cert" /></span>
+      <div>
+        <span class="lbl">{ui.cv.certificaciones_label}</span>
+        <strong>{t(ui.cv.certificaciones, { n: certsCount })}</strong>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<style>
+  .about { display: grid; gap: 1.5rem; }
+  .prose p { margin-block: 0 .95rem; font-size: 1rem; line-height: 1.72; color: var(--ink); max-width: 66ch; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose p.greeting { font-size: var(--step-1); font-weight: 700; margin-bottom: .65rem; }
+
+  .facts {
+    display: grid; gap: .85rem; align-content: start;
+    padding-top: 1.25rem; border-top: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+  }
+  .fact { display: flex; align-items: center; gap: .75rem; }
+  .ic {
+    flex: 0 0 38px; height: 38px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); font-size: 1.15rem;
+  }
+  .lbl { display: block; font-size: .76rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  strong { font-size: .95rem; font-weight: 650; }
+
+  @media (min-width: 780px) {
+    .about { grid-template-columns: 1.55fr 1fr; gap: 2.25rem; align-items: start; }
+    .facts { padding-top: 0; padding-left: 1.75rem; border-top: 0; border-left: 1px solid var(--line); }
+  }
+</style>

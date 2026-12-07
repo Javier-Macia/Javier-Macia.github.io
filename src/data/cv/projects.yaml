@@ -1,0 +1,41 @@
+# Projects shown on /cv/ between Experience and Knowledge.
+# Put project screenshots in public/assets/img/projects/ and set imagen: archivo.png.
+
+- titulo: Ticket Relay
+  subtitulo: Módulo de Drupal 11
+  icon: drupal
+  descripcion: >-
+    Sistema para enviar incidencias, tareas y sugerencias entre sitios Drupal
+    mediante API REST con clave por origen, adjuntos privados y seguimiento bidireccional.
+  tecnologias: [Drupal 11, PHP 8.3, REST API, Composer]
+  repositorio: https://github.com/Javier-Macia/ticket_relay
+  packagist: https://packagist.org/packages/javierms/ticket_relay
+
+- titulo: Subadmin Toolbar
+  subtitulo: Módulo de Drupal 10 y 11
+  icon: drupal
+  descripcion: >-
+    Barra de administración horizontal para roles secundarios con constructor visual
+    drag-and-drop, permisos granulares por rol e iconos locales compatibles con RGPD.
+  tecnologias: [Drupal 10/11, PHP, JavaScript, CSS]
+  repositorio: https://github.com/Javier-Macia/subadmin_toolbar
+  packagist: https://packagist.org/packages/javierms/subadmin_toolbar
+
+- titulo: Subroles
+  subtitulo: Módulo de Drupal 11
+  icon: drupal
+  descripcion: >-
+    Entidad de configuración y campo base para añadir conjuntos de permisos extra
+    sobre un rol padre sin alterar vistas, bloques ni comprobaciones del tema.
+  tecnologias: [Drupal 11, PHP 8.3, Config Entity API]
+  repositorio: https://github.com/Javier-Macia/subroles
+  packagist: https://packagist.org/packages/javierms/subroles
+
+- titulo: Proyectos UMH
+  subtitulo: Ingeniería Informática
+  icon: terminal
+  descripcion: >-
+    Colección de prácticas universitarias en C y sistemas: computación paralela,
+    sistemas operativos y fundamentos de programación.
+  tecnologias: [C, Computación Paralela, Sistemas Operativos]
+  repositorio: https://github.com/Javier-Macia/ProyectosUMH

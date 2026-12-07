@@ -1,40 +1,45 @@
-# Introducción y enlaces de contacto.
-# Recuperado de _includes/home_sections/about.html y contact.html
+# CV header, "Sobre mí" and contact links. Guide: TEXTOS.md
 
 nombre: Javier Maciá Sempere
-titular: Ingeniero informático y desarrollador Full Stack
+titular: Ingeniero informático · Backend e IA aplicada
 
+# The first paragraph shows in bold when it is short (a greeting).
 intro:
-  - "¡Hola! 👋"
+  - "¡Hola!"
   - >-
-    Soy ingeniero informático y desarrollador Full Stack, con clara inclinación al
-    Back End. Priorizo construir sistemas bien pensados, claros y sostenibles a
-    largo plazo.
+    Soy ingeniero informático, con clara inclinación al back end. Priorizo construir
+    sistemas bien pensados, claros y sostenibles a largo plazo.
   - >-
-    Aunque mi día a día se centra en Drupal y PHP, me considero un desarrollador un
-    poco inquieto. Disfruto construyendo software con Next.js y TypeScript, y
-    probando las tecnologías nuevas que van saliendo. Mi filosofía es clara: buscar
-    siempre la eficiencia y no dejar de aprender.
+    Mi día a día se centra en Drupal y PHP, y ahora enfoco mi carrera hacia la
+    inteligencia artificial aplicada: implantarla en empresas y enseñar a usarla.
+    Disfruto construyendo software con Next.js, TypeScript y Python, y probando las
+    tecnologías nuevas que van saliendo. Mi filosofía es clara: buscar siempre la
+    eficiencia y no dejar de aprender.
 
-# icon = clase de boxicons. primary: true => se pinta como acción principal.
+# icon = a key from src/config/icons.ts.
+# primary: true -> large button; the rest show as icon links with their label as name.
 contacto:
-  - label: Correo
-    icon: bx-mail-send
-    url: "mailto:javierms.dev@gmail.com"
-  - label: LinkedIn
-    icon: bxl-linkedin
-    url: "https://www.linkedin.com/in/javiermaciasempere/"
-    external: true
-  - label: Currículum Vitae
-    icon: bxs-file-pdf
+  - label: Descargar CV en PDF
+    icon: pdf
     url: "/assets/pdf/Javier Maciá Sempere - CV.pdf"
     external: true
     primary: true
+  - label: Correo
+    icon: mail
+    url: "mailto:javierms.dev@gmail.com"
+  - label: LinkedIn
+    icon: linkedin
+    url: "https://www.linkedin.com/in/javiermaciasempere/"
+    external: true
   - label: GitHub
-    icon: bxl-github
+    icon: github
     url: "https://github.com/Javier-Macia"
     external: true
   - label: GitLab
-    icon: bxl-gitlab
+    icon: gitlab
     url: "https://gitlab.com/Javier-Macia"
+    external: true
+  - label: Packagist
+    icon: packagist
+    url: "https://packagist.org/users/JavierMS/packages/"
     external: true

@@ -1,7 +1,12 @@
 ---
+import ActionButton from '../ui/ActionButton.astro';
+import Icon from '../Icon.astro';
+import { ui } from '../../lib/ui';
+import type { IconName } from '../../config/icons';
+
 export interface Contacto {
   label: string;
-  icon: string;
+  icon: IconName;
   url: string;
   external?: boolean;
   primary?: boolean;
@@ -9,34 +14,56 @@ export interface Contacto {
 
 interface Props { items: Contacto[] }
 const { items } = Astro.props;
+const principal = items.find((c) => c.primary);
+const secundarios = items.filter((c) => !c.primary);
 ---
 
-<ul class="links">
-  {items.map((c) => (
-    <li>
-      <a
-        href={c.url}
-        class:list={[{ primary: c.primary }]}
-        target={c.external ? '_blank' : undefined}
-        rel={c.external ? 'noopener noreferrer' : undefined}
-      >
-        <i class={`bx ${c.icon}`} aria-hidden="true"></i>{c.label}
-      </a>
-    </li>
-  ))}
-</ul>
+<div class="contact-bar">
+  {principal && (
+    <ActionButton
+      href={principal.url}
+      label={principal.label}
+      icon={principal.icon}
+      primary
+      external={principal.external}
+      size="sm"
+    />
+  )}
+
+  {secundarios.length > 0 && (
+    <ul class="icon-links" aria-label={ui.cv.contacto_aria}>
+      {secundarios.map((c) => (
+        <li>
+          <a
+            href={c.url}
+            aria-label={c.label}
+            title={c.label}
+            target={c.external ? '_blank' : undefined}
+            rel={c.external ? 'noopener noreferrer' : undefined}
+          >
+            <Icon name={c.icon} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
 
 <style>
-  .links { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
-  a {
-    display: inline-flex; gap: .45rem; align-items: center;
-    padding: .5rem .9rem; border-radius: 8px; font-size: .9rem;
-    border: 1px solid var(--light-grey-border); color: var(--black);
+  .contact-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem .85rem; }
+  .icon-links { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+  .icon-links a {
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface);
+    color: var(--muted); font-size: 1.2rem;
+    box-shadow: var(--shadow-card);
+    transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease);
   }
-  a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-  a i { font-size: 1.1rem; color: var(--accent); }
+  .icon-links a:hover { border-color: var(--accent); color: var(--accent-ink); transform: translateY(-2px); text-decoration: none; }
 
-  a.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
-  a.primary i { color: #fff; }
-  a.primary:hover { background: var(--primary-darkened); border-color: var(--primary-darkened); color: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    .icon-links a { transition: none; }
+    .icon-links a:hover { transform: none; }
+  }
 </style>

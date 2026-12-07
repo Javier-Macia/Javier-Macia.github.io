@@ -1,14 +1,17 @@
 ---
-// UN componente. N empleos. Props tipadas: si falta un campo, falla el build.
+import { Image } from 'astro:assets';
 import { rangoLargo, duracion } from '../../lib/dates';
+import { ui, t } from '../../lib/ui';
+import Icon from '../Icon.astro';
+import type { IconName } from '../../config/icons';
 
 export interface Period      { start: string; end: string | null }
-export interface Achievement { icon: string; text: string }
+export interface Achievement { icon: IconName; text: string }
 export interface Job {
   company: string;
   role: string;
   logo?: string;
-  icon?: string;
+  icon?: IconName;
   periods: Period[];
   skills: string[];
   achievements: Achievement[];
@@ -16,22 +19,25 @@ export interface Job {
 
 interface Props { job: Job }
 const { job } = Astro.props;
+const activo = job.periods.some((p) => p.end === null);
+const dosCols = job.achievements.length >= 4;
 ---
 
-<article class="item">
+<article class:list={['item', { activo }]} data-reveal>
   <div class="dot">
     {job.logo
-      ? <img src={`/assets/img/logos/${job.logo}`} alt={`Logo ${job.company}`} loading="lazy" decoding="async" />
-      : <i class={`bx ${job.icon ?? 'bx-briefcase'}`} aria-hidden="true"></i>}
+      ? <Image src={`/assets/img/logos/${job.logo}`} alt={t(ui.cv.logo_alt, { label: job.company })} width={46} height={46} loading="eager" decoding="async" />
+      : <Icon name={job.icon ?? 'cv'} />}
   </div>
 
   <div class="content">
     <p class="date">
       <span>{rangoLargo(job.periods)}</span>
       <span class="dur">{duracion(job.periods)}</span>
+      {activo && <span class="now">{ui.cv.actual}</span>}
     </p>
 
-    <div class="card">
+    <div class="card doc-card">
       <header>
         <h3>{job.company}</h3>
         <span class="badge">{job.role}</span>
@@ -41,10 +47,10 @@ const { job } = Astro.props;
         {job.skills.map((s) => <li>{s}</li>)}
       </ul>
 
-      <ul class="achievements">
+      <ul class:list={['achievements', { cols: dosCols }]}>
         {job.achievements.map((a) => (
           <li>
-            <i class={`bx ${a.icon}`} aria-hidden="true"></i>
+            <span class="ach-ic"><Icon name={a.icon} /></span>
             <span>{a.text}</span>
           </li>
         ))}
@@ -54,55 +60,66 @@ const { job } = Astro.props;
 </article>
 
 <style>
-  /* CSS scoped: solo afecta a este componente. Sin cascada global. */
-  .item { display: flex; gap: 1.25rem; position: relative; padding-bottom: 2.5rem; }
-  .item::before {
-    content: ''; position: absolute; left: 29px; top: 68px; bottom: 0;
-    width: 2px; background: var(--light-grey-border);
-  }
-  .item:last-child::before { display: none; }
+  .item { display: flex; gap: 1rem; position: relative; padding-bottom: 2rem; }
+  .item:last-child { padding-bottom: .5rem; }
 
   .dot {
-    flex: 0 0 60px; height: 60px; border-radius: 50%;
-    background: var(--white); border: 2px solid var(--accent);
+    flex: 0 0 46px; height: 46px; border-radius: 50%;
+    background: var(--surface); border: 2px solid var(--line);
+    box-shadow: var(--shadow-card);
     display: grid; place-items: center; overflow: hidden; z-index: 1;
   }
-  .dot img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
-  .dot i { font-size: 1.6rem; color: var(--accent); }
+  .activo .dot { border-color: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+  .dot img { width: 100%; height: 100%; object-fit: contain; padding: 6px; background: #fff; }
+  .dot :global(.icon) { font-size: 1.35rem; color: var(--accent); }
 
   .content { flex: 1; min-width: 0; }
   .date {
-    margin: 0 0 .5rem; display: flex; flex-wrap: wrap; gap: .5rem .75rem;
-    align-items: baseline; font-size: .9rem; color: var(--grey);
+    margin: 0 0 .55rem; display: flex; flex-wrap: wrap; gap: .45rem .65rem;
+    align-items: center; font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums;
   }
-  .dur {
-    font-size: .78rem; padding: .1rem .5rem; border-radius: 99px;
-    background: var(--accent-soft); color: var(--accent); font-weight: 500;
+  .dur, .now {
+    font-family: var(--mono); font-size: .76rem; padding: .12rem .55rem; border-radius: 99px; font-weight: 600;
   }
+  .dur { background: var(--accent-soft); color: var(--accent-ink); }
+  .now { background: var(--accent-fill); color: var(--accent-on-fill); }
 
-  .card {
-    background: var(--white); border: 1px solid var(--light-grey-border);
-    border-radius: 10px; padding: 1.1rem 1.25rem;
-  }
-  .card header { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; }
-  .card h3 { font-size: 1.1rem; }
+  .card { border-radius: var(--radius); padding: 1.25rem 1.35rem; }
+  .activo .card { background: linear-gradient(155deg, rgba(var(--accent-rgb), .05), var(--surface) 50%); }
+
+  .card header { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; justify-content: space-between; }
+  .card h3 { font-size: var(--step-1); letter-spacing: -.015em; }
   .badge {
-    font-size: .8rem; padding: .15rem .6rem; border-radius: 99px;
-    background: var(--accent); color: #fff;
+    font-size: .8rem; padding: .2rem .7rem; border-radius: 99px; font-weight: 500;
+    background: var(--accent-soft); color: var(--accent-ink);
+    border: 1px solid rgba(var(--accent-rgb), .22);
   }
 
-  .skills { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .85rem 0 0; }
+  .skills { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 0; }
   .skills li {
-    font-size: .76rem; padding: .18rem .55rem; border-radius: 4px;
-    background: var(--accent-soft); color: var(--black);
+    font-size: .76rem; padding: .18rem .58rem; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-weight: 500;
   }
 
-  .achievements { list-style: none; margin: 1rem 0 0; display: grid; gap: .5rem; }
-  .achievements li { display: flex; gap: .6rem; align-items: flex-start; font-size: .93rem; line-height: 1.5; }
-  .achievements i { color: var(--accent); font-size: 1.05rem; flex: 0 0 auto; margin-top: .15rem; }
+  .achievements { list-style: none; margin: 1.1rem 0 0; display: grid; gap: .65rem .9rem; }
+  .achievements li { display: flex; gap: .6rem; align-items: flex-start; font-size: .92rem; line-height: 1.52; }
+  .ach-ic {
+    flex: 0 0 26px; height: 26px; border-radius: 7px; margin-top: .05rem;
+    display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: .95rem;
+  }
 
-  @media (max-width: 560px) {
-    .item::before { display: none; }
-    .dot { flex-basis: 46px; height: 46px; }
+  @media (min-width: 561px) {
+    .item { gap: 1.35rem; padding-bottom: 2.25rem; }
+    .item::before {
+      content: ''; position: absolute; left: 29px; top: 66px; bottom: 0;
+      width: 2px; background: var(--line);
+    }
+    .item:last-child::before { display: none; }
+    .dot { flex-basis: 60px; height: 60px; }
+    .dot img { padding: 7px; }
+    .dot :global(.icon) { font-size: 1.55rem; }
+  }
+  @media (min-width: 720px) {
+    .achievements.cols { grid-template-columns: repeat(2, 1fr); }
   }
 </style>

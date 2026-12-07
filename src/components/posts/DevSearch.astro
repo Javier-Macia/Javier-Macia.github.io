@@ -1,0 +1,147 @@
+---
+/* Client-side instant search across all /dev/ articles. */
+export interface DevSearchItem {
+  title: string;
+  description: string;
+  dateStr: string;
+  isoDate: string;
+  url: string;
+  tags: string[];
+}
+interface Props {
+  items: DevSearchItem[];
+}
+const { items } = Astro.props;
+---
+
+<div class="dev-search">
+  <label class="sr-only" for="dev-search-input">Buscar artículos técnicos</label>
+  <input
+    class="ds-input"
+    id="dev-search-input"
+    type="search"
+    placeholder="Buscar por título, fecha, tema o etiqueta…"
+    autocomplete="off"
+  />
+  <span class="ds-status" id="dev-search-status" aria-live="polite"></span>
+</div>
+
+<div class="dev-grid" id="dev-search-results" hidden></div>
+
+<script id="dev-all-posts" type="application/json" set:html={JSON.stringify(items)} />
+<script is:inline>
+  (function () {
+    var input = document.getElementById('dev-search-input');
+    var status = document.getElementById('dev-search-status');
+    var results = document.getElementById('dev-search-results');
+    var dataEl = document.getElementById('dev-all-posts');
+    if (!input || !results || !dataEl) return;
+
+    var posts = JSON.parse(dataEl.textContent || '[]');
+    var setHidden = function (hide) {
+      var grid = document.querySelector('main .dev-grid:not(#dev-search-results)');
+      if (grid) grid.hidden = hide;
+      document.querySelectorAll('.dev-pager').forEach(function (p) { p.hidden = hide; });
+    };
+    var esc = function (s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    };
+
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      if (!q) {
+        setHidden(false);
+        results.hidden = true;
+        results.innerHTML = '';
+        if (status) status.textContent = '';
+        return;
+      }
+      var matches = posts.filter(function (p) {
+        return (
+          p.title.toLowerCase().indexOf(q) !== -1 ||
+          p.description.toLowerCase().indexOf(q) !== -1 ||
+          p.dateStr.toLowerCase().indexOf(q) !== -1 ||
+          p.isoDate.indexOf(q) !== -1 ||
+          p.tags.join(' ').toLowerCase().indexOf(q) !== -1
+        );
+      });
+      setHidden(true);
+      results.hidden = false;
+      var shown = matches.slice(0, 15);
+      if (status) {
+        status.textContent = matches.length > 15
+          ? matches.length + ' resultados (mostrando 15)'
+          : matches.length + (matches.length === 1 ? ' resultado' : ' resultados');
+      }
+      if (!matches.length) {
+        results.innerHTML = '<p class="ds-empty">Sin resultados para "' + esc(input.value.trim()) + '".</p>';
+        return;
+      }
+      results.innerHTML = shown.map(function (p) {
+        var tags = p.tags.slice(0, 3).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+        return '<a class="ds-card card-link" href="' + esc(p.url) + '">' +
+          '<div class="ds-meta">' + esc(p.dateStr) + '</div>' +
+          '<h2>' + esc(p.title) + '</h2>' +
+          '<p>' + esc(p.description) + '</p>' +
+          (tags ? '<ul class="ds-tags">' + tags + '</ul>' : '') +
+          '</a>';
+      }).join('');
+    });
+  })();
+</script>
+
+<style>
+  .dev-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.5rem;
+  }
+  .ds-input {
+    flex: 1;
+    min-width: 220px;
+    padding: .6rem .95rem;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: .95rem;
+  }
+  .ds-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ds-status { font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+  #dev-search-results[hidden] { display: none; }
+  #dev-search-results {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  #dev-search-results :global(.ds-card) {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  #dev-search-results :global(.ds-card h2) { font-size: var(--step-1); line-height: 1.25; margin: 0; }
+  #dev-search-results :global(.ds-card p) { margin: 0; font-size: .92rem; color: var(--muted); line-height: 1.55; }
+  #dev-search-results :global(.ds-meta) { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+  #dev-search-results :global(.ds-tags) { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .25rem 0 0; }
+  #dev-search-results :global(.ds-tags li) {
+    font-size: .74rem; padding: .15rem .5rem; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent-ink); font-weight: 500;
+  }
+  #dev-search-results :global(.ds-empty) {
+    grid-column: 1 / -1;
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--line);
+    border-radius: 16px;
+  }
+</style>

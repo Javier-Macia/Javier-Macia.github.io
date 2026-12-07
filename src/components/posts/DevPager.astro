@@ -1,0 +1,82 @@
+---
+/* Mini-paginator for /dev/ matching site design tokens. */
+interface Props {
+  cur: number;
+  last: number;
+  prevUrl?: string;
+  nextUrl?: string;
+  basePath?: string;
+}
+const { cur, last, prevUrl, nextUrl, basePath = '/dev' } = Astro.props;
+
+let winStart = Math.max(1, cur - 3);
+const winEnd = Math.min(last, winStart + 6);
+if (winEnd - winStart < 6) winStart = Math.max(1, winEnd - 6);
+const pageNums = Array.from({ length: winEnd - winStart + 1 }, (_, i) => winStart + i);
+const pageHref = (n: number) => (n === 1 ? `${basePath}/` : `${basePath}/${n}/`);
+---
+
+{last > 1 && (
+  <nav class="dev-pager" aria-label="Paginación">
+    {prevUrl ? (
+      <a class="dp-btn" href={prevUrl} aria-label="Página anterior">&laquo;</a>
+    ) : (
+      <span class="dp-btn is-disabled" aria-hidden="true">&laquo;</span>
+    )}
+
+    {winStart > 1 && <span class="dp-ellipsis" aria-hidden="true">…</span>}
+
+    {pageNums.map((n) => (
+      n === cur ? (
+        <span class="dp-btn is-active" aria-current="page">{n}</span>
+      ) : (
+        <a class="dp-btn" href={pageHref(n)}>{n}</a>
+      )
+    ))}
+
+    {winEnd < last && <span class="dp-ellipsis" aria-hidden="true">…</span>}
+
+    {nextUrl ? (
+      <a class="dp-btn" href={nextUrl} aria-label="Página siguiente">&raquo;</a>
+    ) : (
+      <span class="dp-btn is-disabled" aria-hidden="true">&raquo;</span>
+    )}
+  </nav>
+)}
+
+<style>
+  .dev-pager[hidden] { display: none; }
+  .dev-pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    margin-block: 1.5rem;
+  }
+  .dp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.1rem;
+    height: 2.1rem;
+    padding: 0 .6rem;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), background var(--fast) var(--ease);
+  }
+  a.dp-btn:hover { border-color: var(--accent); color: var(--accent-ink); text-decoration: none; }
+  .dp-btn.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .dp-btn.is-disabled { opacity: .4; }
+  .dp-ellipsis { color: var(--muted); font-family: var(--mono); padding-inline: .25rem; }
+</style>

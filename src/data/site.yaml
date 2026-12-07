@@ -1,0 +1,42 @@
+# Site identity: SEO, social cards and the Person data that search engines read.
+
+site:
+  url: "https://javierms.dev"
+  title: Javier Maciá Sempere
+  description: >-
+    Portfolio de Javier Maciá Sempere, ingeniero informático especializado en backend
+    con Drupal y PHP e inteligencia artificial aplicada.
+  lang: es
+  ogLocale: es_ES
+  defaultImage: /assets/img/og.png
+
+person:
+  name: Javier Maciá Sempere
+  alternateName: Javier MS
+  url: "https://javierms.dev/"
+  image: /assets/img/jms.jpg
+  email: javierms.dev@gmail.com
+  jobTitle: Ingeniero informático · Backend e IA aplicada
+  description: >-
+    Ingeniero informático especializado en backend con Drupal y PHP e implementación
+    práctica de inteligencia artificial.
+  twitter: javierms_dev
+  alumniOf: Universidad Miguel Hernández de Elche
+  sameAs:
+    - "https://www.linkedin.com/in/javiermaciasempere/"
+    - "https://github.com/Javier-Macia"
+    - "https://gitlab.com/Javier-Macia"
+    - "https://packagist.org/users/JavierMS/packages/"
+  knowsAbout:
+    - Inteligencia Artificial
+    - Drupal
+    - PHP
+    - Python
+    - JavaScript
+    - TypeScript
+    - Next.js
+    - Desarrollo backend
+
+feeds:
+  - { title: "Javier Maciá · Dev", href: /dev/rss.xml }
+  - { title: "Javier Maciá · Personal", href: /blog/rss.xml }

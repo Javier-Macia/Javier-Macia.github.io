@@ -1,0 +1,47 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import DestinationPortal from './DestinationPortal.astro';
+import ActionButton from '../ui/ActionButton.astro';
+import { ui } from '../../lib/ui';
+import type { Sitio } from './DestinationPortal.astro';
+import type { IconName } from '../../config/icons';
+
+export type { Sitio };
+export interface Cierre {
+  texto: string;
+  accion: { label: string; url: string; icon: IconName };
+}
+interface Props { items: Sitio[]; cierre?: Cierre }
+const { items, cierre } = Astro.props;
+---
+
+<section class="places">
+  <SectionHeading icon="search" title={ui.inicio.seguir_titulo} />
+
+  <div class="portals" data-reveal>
+    {items.map((s, i) => (
+      <DestinationPortal item={s} featured={i === 0} staggerIndex={i} />
+    ))}
+  </div>
+
+  {cierre && (
+    <div class="closing" data-reveal>
+      <p>{cierre.texto}</p>
+      <ActionButton href={cierre.accion.url} label={cierre.accion.label} icon={cierre.accion.icon} primary />
+    </div>
+  )}
+</section>
+
+<style>
+  .portals { display: grid; gap: 1.15rem; }
+  .closing {
+    margin-top: 2.5rem; padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .closing p { margin: 0; font-size: 1.05rem; color: var(--muted); max-width: 52ch; }
+
+  @media (min-width: 720px) {
+    .portals { grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr; }
+  }
+</style>

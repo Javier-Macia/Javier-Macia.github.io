@@ -1,0 +1,45 @@
+---
+import TechBadge from '../ui/TechBadge.astro';
+import type { IconName } from '../../config/icons';
+
+export interface Tec { nombre: string; icon: IconName }
+interface Props {
+  grupo: string;
+  items: Tec[];
+  offset?: number;
+}
+const { grupo, items, offset = 0 } = Astro.props;
+---
+
+<section class="stage">
+  <header class="hd">
+    <h3>{grupo}</h3>
+    <span class="count">{items.length}</span>
+  </header>
+
+  <ul>
+    {items.map((t, i) => (
+      <li class="stagger" style={`--si:${offset + i}`}>
+        <TechBadge nombre={t.nombre} icon={t.icon} />
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .stage {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .hd { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+  h3 { font-size: var(--step-1); margin: 0; letter-spacing: -.01em; }
+  .count {
+    font-family: var(--mono); font-size: var(--step--1); font-weight: 600;
+    font-variant-numeric: tabular-nums; color: var(--accent-ink);
+  }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: .55rem; margin: 0; }
+  li { display: inline-flex; }
+</style>

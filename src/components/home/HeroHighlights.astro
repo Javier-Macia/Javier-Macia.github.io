@@ -1,0 +1,52 @@
+---
+import Icon from '../Icon.astro';
+import type { IconName } from '../../config/icons';
+
+export interface Dato { icon: IconName; texto: string }
+interface Props { items: Dato[] }
+const { items } = Astro.props;
+const [focus, ...rest] = items;
+---
+
+<div class="highlights">
+  {focus && (
+    <div class="ai-focus">
+      <span class="dot" aria-hidden="true"></span>
+      <Icon name={focus.icon} />
+      <span>{focus.texto}</span>
+    </div>
+  )}
+
+  {rest.length > 0 && (
+    <ul class="meta-strip">
+      {rest.map((d) => (
+        <li><Icon name={d.icon} /><span>{d.texto}</span></li>
+      ))}
+    </ul>
+  )}
+</div>
+
+<style>
+  .highlights { display: flex; flex-direction: column; align-items: flex-start; gap: .85rem; margin-block: 1.5rem 0; }
+  .ai-focus {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .42rem .9rem; border-radius: 99px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(var(--accent-rgb), .25);
+    color: var(--accent-ink); font-size: .88rem; font-weight: 600;
+  }
+  .ai-focus :global(.icon) { font-size: 1.1rem; color: var(--accent); }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    animation: breathe 3s ease-in-out infinite;
+  }
+  .meta-strip {
+    list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem;
+    margin: 0; font-variant-numeric: tabular-nums;
+  }
+  .meta-strip li { display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; color: var(--muted); }
+  .meta-strip :global(.icon) { font-size: 1.08rem; color: var(--accent); }
+
+  @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+</style>

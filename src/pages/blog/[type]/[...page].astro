@@ -1,0 +1,58 @@
+---
+import type { GetStaticPaths } from 'astro';
+import RetroLayout from '../../../layouts/RetroLayout.astro';
+import MiniPager from '../../../components/retro/MiniPager.astro';
+import RetroEntry from '../../../components/retro/RetroEntry.astro';
+import RetroSearch from '../../../components/retro/RetroSearch.astro';
+import { baseOf } from '../../../config/content';
+import { getGroupedBlogEntries, type BlogEntryItem } from '../../../lib/blog';
+import { ui, t } from '../../../lib/ui';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const grouped = await getGroupedBlogEntries();
+  return grouped.flatMap(({ type, items }) =>
+    paginate(items, {
+      params: { type: type.id },
+      pageSize: 15,
+      props: { type, allItems: items },
+    })
+  );
+}) satisfies GetStaticPaths;
+
+const { page, type, allItems } = Astro.props as { page: any; type: any; allItems: BlogEntryItem[] };
+const base = baseOf(type);
+const b = ui.blog;
+---
+
+<RetroLayout title={t(b.tipo.titulo, { label: type.label, site: b.titulo })} description={type.tagline}>
+  <h2>{type.label}</h2>
+
+  <div class="r-inset">
+    <p style="margin:0;font-family:var(--r-serif);font-size:15px">
+      {type.tagline}<br />
+      <strong>{allItems.length}</strong> {allItems.length === 1 ? b.tipo.contador_uno : b.tipo.contador_varias}.
+    </p>
+  </div>
+
+  <hr class="r-hr" />
+
+  {page.data.length === 0 ? (
+    <div class="r-inset"><p style="margin:0">{b.tipo.vacio}</p></div>
+  ) : (
+    <>
+      <RetroSearch items={allItems} />
+      <MiniPager cur={page.currentPage} last={page.lastPage} prevUrl={page.url.prev} nextUrl={page.url.next} basePath={base} />
+      <ul class="r-entries" id="r-archive-list">
+        {page.data.map((i: BlogEntryItem) => (
+          <RetroEntry title={i.title} url={i.url} dateStr={i.dateStr} description={i.description} tags={i.tags} />
+        ))}
+      </ul>
+      <MiniPager cur={page.currentPage} last={page.lastPage} prevUrl={page.url.prev} nextUrl={page.url.next} basePath={base} />
+    </>
+  )}
+
+  <hr class="r-hr" />
+  <p style="text-align:center;font-size:12px">
+    <a href="/blog/">&laquo; {b.tipo.volver}</a>
+  </p>
+</RetroLayout>

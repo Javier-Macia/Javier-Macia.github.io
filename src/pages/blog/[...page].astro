@@ -1,0 +1,143 @@
+---
+import type { GetStaticPaths } from 'astro';
+import RetroLayout from '../../layouts/RetroLayout.astro';
+import MiniPager from '../../components/retro/MiniPager.astro';
+import RetroEntry from '../../components/retro/RetroEntry.astro';
+import Comments from '../../components/Comments.astro';
+import { baseOf } from '../../config/content';
+import { SITE } from '../../config/site';
+import { getGroupedBlogEntries, type BlogEntryItem } from '../../lib/blog';
+import { ui, t } from '../../lib/ui';
+import { renderInlineMd } from '../../lib/inline-md';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const grouped = await getGroupedBlogEntries();
+  const items = grouped.flatMap((g) => g.items).sort((a, b) => b.date.valueOf() - a.date.valueOf());
+  const [latest, ...rest] = items;
+  const channels = grouped.map(({ type, items: list }) => ({ type, count: list.length }));
+
+  return paginate(rest, {
+    pageSize: 6,
+    props: { latest, channels, totalCount: items.length },
+  });
+}) satisfies GetStaticPaths;
+
+const { page, latest, channels, totalCount } = Astro.props as {
+  page: any;
+  latest: BlogEntryItem;
+  channels: { type: any; count: number }[];
+  totalCount: number;
+};
+const b = ui.blog;
+const h = b.inicio;
+---
+
+<RetroLayout
+  title={t(b.titulo_inicio, { site: b.titulo })}
+  description={b.descripcion_inicio}
+>
+  {page.currentPage === 1 && (
+    <>
+      <div class="r-welcome">
+        <p class="r-welcome-lead"><strong set:html={renderInlineMd(h.bienvenida_lead)} /></p>
+        <p>
+          <Fragment set:html={renderInlineMd(h.bienvenida_texto)} />{' '}
+          <a href="/dev/">{h.bienvenida_link}</a>.
+        </p>
+      </div>
+
+      <hr class="r-hr" />
+
+      <h2>{h.canales}</h2>
+      <div class="r-channels">
+        {channels.map(({ type: t, count }) => (
+          <a class="r-channel" href={`${baseOf(t)}/`}>
+            <div class="r-channel-head">
+              <span class="r-channel-title">{t.label}</span>
+              <span class="r-channel-count">{count} {count === 1 ? h.entrada_una : h.entrada_varias}</span>
+            </div>
+            <p>{t.tagline}</p>
+          </a>
+        ))}
+      </div>
+
+      <hr class="r-hr" />
+
+      <h2>{h.ultima_entrada}</h2>
+      {!latest ? (
+        <div class="r-inset"><p style="margin:0">{h.vacio}</p></div>
+      ) : (
+        <article class="r-featured">
+          <h3>{latest.title}</h3>
+          <div class="r-meta-line">
+            <span class="r-meta-date">{latest.dateStr}</span>
+            <span>&middot;</span>
+            <span class="r-meta-author">{h.por} <strong>{latest.autor}</strong></span>
+            <span>&middot;</span>
+            <span>{latest.tipo}</span>
+            {latest.tags.length > 0 && (
+              <>
+                <span>&middot;</span>
+                <ul class="r-tags" aria-label={h.etiquetas_aria}>
+                  {latest.tags.map((tag) => <li class="r-tag">#{tag}</li>)}
+                </ul>
+              </>
+            )}
+          </div>
+          <p class="r-featured-desc">{latest.description}</p>
+          <a class="r-btn-aqua" href={latest.url}>{h.leer_entrada} &raquo;</a>
+        </article>
+      )}
+    </>
+  )}
+
+  {page.data.length > 0 && (
+    <>
+      {page.currentPage === 1 && <hr class="r-hr" />}
+      <h2>{h.anteriores}</h2>
+      <MiniPager cur={page.currentPage} last={page.lastPage} prevUrl={page.url.prev} nextUrl={page.url.next} basePath="/blog" />
+      <ul class="r-entries">
+        {page.data.map((i: BlogEntryItem) => (
+          <RetroEntry title={i.title} url={i.url} dateStr={i.dateStr} description={i.description} tipo={i.tipo} />
+        ))}
+      </ul>
+      <MiniPager cur={page.currentPage} last={page.lastPage} prevUrl={page.url.prev} nextUrl={page.url.next} basePath="/blog" />
+      <p style="margin:12px 0 0">
+        <a class="r-btn-aqua" href="/blog/todas/">{t(h.ver_todas, { n: totalCount })} &raquo;</a>
+      </p>
+    </>
+  )}
+
+  {page.currentPage === 1 && (
+    <>
+      <hr class="r-hr" />
+      <Comments
+        retro
+        title={h.libro_firmas}
+        heading="h2"
+        subtitle={h.libro_firmas_sub}
+        pageUrl={new URL('/libro-de-firmas/', SITE.url).href}
+        moreHref="/libro-de-firmas/"
+        moreLabel={h.libro_firmas_ver}
+      />
+    </>
+  )}
+
+  <hr class="r-hr" />
+
+  <div class="r-widgets">
+    <div class="r-widget">
+      <h3>{h.suscripcion}</h3>
+      <p>
+        {h.suscripcion_texto}{' '}
+        <a class="r-rss" href="/blog/rss.xml">{b.pie.rss}</a>.
+      </p>
+    </div>
+    <div class="r-widget">
+      <h3>{h.resto_sitio}</h3>
+      <p>
+        <a href="/dev/">{b.pie.dev}</a> &middot; <a href="/cv/">{b.pie.cv}</a> &middot; <a href="/">{h.portada_link}</a>
+      </p>
+    </div>
+  </div>
+</RetroLayout>

@@ -1,0 +1,53 @@
+---
+/* Interactive pixel bubbles and beach horizon for /blog/.
+   Related: @src/styles/retro-sea.css */
+const baseBubbles = [
+  'width:36px;height:36px;top:9%;left:4%',
+  'width:24px;height:24px;top:18%;left:9%',
+  'width:44px;height:44px;top:13%;right:5%',
+  'width:28px;height:28px;top:43%;left:3%',
+  'width:32px;height:32px;top:56%;right:4%',
+  'width:22px;height:22px;bottom:22%;left:8%',
+  'width:40px;height:40px;bottom:18%;right:7%',
+];
+---
+
+<div class="r-bubbles" id="r-bubbles" aria-hidden="true">
+  {baseBubbles.map((pos) => (
+    <button type="button" class="r-bubble" style={pos} tabindex="-1" aria-label="Explotar burbuja">
+      <svg viewBox="0 0 12 12" shape-rendering="crispEdges">
+        <g class="r-bshape">
+          <path d="M4 1h4v1h2v2h1v4h-1v2H8v1H4v-1H2V8H1V4h1V2h2z" fill="#bfeef7" fill-opacity="0.45" />
+          <path d="M4 0h4v1H4zm4 1h2v1H8zm2 1h1v2h-1zm1 2h1v4h-1zm-1 4h1v2h-1zm-2 2h2v1H8zm-4 1h4v1H4zm-2-1h2v1H2zm-1-2h1v2H1zM0 4h1v4H0zm1-2h1v2H1zm1-1h2v1H2z" fill="#ffffff" />
+          <rect x="3" y="3" width="2" height="2" fill="#ffffff" />
+          <rect x="8" y="8" width="1" height="1" fill="#6bd1e6" />
+        </g>
+        <g class="r-burst" fill="#ffffff">
+          <rect x="5" y="0" width="2" height="1" />
+          <rect x="5" y="11" width="2" height="1" />
+          <rect x="0" y="5" width="1" height="2" />
+          <rect x="11" y="5" width="1" height="2" />
+          <rect x="1" y="1" width="1" height="1" />
+          <rect x="10" y="1" width="1" height="1" />
+          <rect x="1" y="10" width="1" height="1" />
+          <rect x="10" y="10" width="1" height="1" />
+        </g>
+      </svg>
+    </button>
+  ))}
+</div>
+
+<div class="r-horizon" aria-hidden="true">
+  <svg viewBox="0 0 1200 96" preserveAspectRatio="none">
+    <path d="M0,44 C220,18 430,66 700,36 C930,12 1080,54 1200,28 L1200,96 L0,96 Z" fill="#2cc2d4" opacity="0.45" />
+    <path d="M0,62 C240,42 500,80 780,56 C980,38 1110,68 1200,54 L1200,96 L0,96 Z" fill="#f0d599" opacity="0.92" />
+  </svg>
+</div>
+
+<button type="button" class="r-more-bubbles" id="r-more-bubbles" hidden>
+  ¿Más burbujas?
+</button>
+
+<script>
+  import '../../scripts/retro-bubbles';
+</script>

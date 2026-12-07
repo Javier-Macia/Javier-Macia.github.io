@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { loadData } from './data';
 import type { IconName } from '../config/icons';
 
@@ -21,10 +23,46 @@ export interface Ui {
   cv: Record<string, string>;
   dev: Record<'contador_uno' | 'contador_varios' | 'vacio' | 'volver' | 'insignia', string>;
   no_encontrada: Record<'codigo' | 'titulo' | 'texto' | 'inicio' | 'dev', string>;
+  comentarios: { titulo: string };
+  blog: {
+    titulo: string; tagline: string; winbar: string; marquee: string;
+    titulo_inicio: string; descripcion_inicio: string; titulo_pagina: string;
+    nav: Record<'inicio' | 'volver', string>;
+    pie: Record<'copyright' | 'rss' | 'portada' | 'dev' | 'cv', string>;
+    sidebar: Record<'autor_titulo' | 'autor_nombre' | 'autor_ubicacion' | 'secciones' | 'contacto' | 'enviar_correo' | 'visitas', string>;
+    inicio: Record<
+      'bienvenida_lead' | 'bienvenida_texto' | 'bienvenida_link' | 'canales' |
+      'entrada_una' | 'entrada_varias' | 'ultima_entrada' | 'vacio' | 'etiquetas_aria' |
+      'por' | 'leer_entrada' | 'anteriores' | 'ver_todas' | 'libro_firmas' |
+      'libro_firmas_sub' | 'libro_firmas_ver' | 'suscripcion' | 'suscripcion_texto' |
+      'resto_sitio' | 'portada_link',
+      string
+    >;
+    todas: Record<'titulo' | 'descripcion' | 'encabezado', string>;
+    tipo: Record<'titulo' | 'contador_uno' | 'contador_varias' | 'vacio' | 'volver' | 'mas_entradas', string>;
+    paginacion: Record<'aria' | 'anterior' | 'siguiente', string>;
+    buscador: Record<'label' | 'placeholder' | 'uno' | 'varios' | 'mostrando' | 'vacio', string>;
+    libro_firmas: Record<'titulo' | 'descripcion' | 'encabezado' | 'subtitulo', string>;
+  };
 }
 
-/** Parsed once per build. Related: @src/data/ui.yaml */
-export const ui = loadData<Ui>('ui.yaml');
+export const DEFAULT_LOCALE = 'es';
+const cache = new Map<string, Ui>();
+
+/** Loads UI strings for a locale (ui.<locale>.yaml, falling back to ui.yaml). Related: @src/data/ui.yaml */
+export function getUi(locale = DEFAULT_LOCALE): Ui {
+  const cached = cache.get(locale);
+  if (cached) return cached;
+  const localized = `ui.${locale}.yaml`;
+  const hasLocalized = locale !== DEFAULT_LOCALE
+    && fs.existsSync(path.join(process.cwd(), 'src', 'data', localized));
+  const loaded = loadData<Ui>(hasLocalized ? localized : 'ui.yaml');
+  cache.set(locale, loaded);
+  return loaded;
+}
+
+/** Parsed once per build for the default locale. */
+export const ui = getUi();
 
 /** Replaces {key} placeholders: t('{n} items', { n: 3 }). */
 export function t(text: string, vars: Record<string, string | number> = {}): string {

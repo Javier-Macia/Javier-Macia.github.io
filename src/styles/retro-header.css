@@ -1,0 +1,98 @@
+/* Header banner, marquee ticker and pill navigation for /blog/.
+   Related: @src/styles/retro.css */
+
+.r-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 16px 13px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #045b73;
+  border-bottom: 3px solid #d9a74a;
+  background: linear-gradient(180deg, #1aa4be 0%, #077490 49%, #045b73 51%, #0e8ba6 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 6px rgba(4, 78, 99, 0.22);
+  text-align: center;
+}
+.r-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 52% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 100%);
+  pointer-events: none;
+}
+
+.r-title {
+  position: relative;
+  font-family: var(--r-ui);
+  font-size: clamp(1.5rem, 4.4vw, 2rem);
+  font-weight: 700;
+  margin: 0;
+  color: var(--r-white);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 3px rgba(0, 42, 56, 0.72);
+}
+.r-tagline {
+  position: relative;
+  color: #ffffff;
+  font-size: 12px;
+  margin: 3px 0 0;
+  text-shadow: 0 1px 2px rgba(0, 32, 46, 0.85);
+}
+
+.r-marquee {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #45a9c0;
+  border-radius: 999px;
+  padding: 3px 0;
+  margin-top: 10px;
+  box-shadow: inset 0 1px 2px rgba(4, 78, 99, 0.14);
+}
+.r-marquee > span {
+  display: inline-block;
+  white-space: nowrap;
+  color: #064a5e;
+  font-family: var(--r-ui);
+  font-size: 12px;
+  padding-left: 100%;
+  animation: r-scroll 22s linear infinite;
+}
+.r-marquee:hover > span,
+.r-marquee:focus-within > span { animation-play-state: paused; }
+.r-marquee a { color: #005b78; font-weight: 700; text-decoration: underline; }
+@keyframes r-scroll { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .r-marquee > span { animation: none; padding-left: 10px; }
+}
+
+.r-nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+  margin: 11px 0 0;
+  list-style: none;
+  padding: 0;
+}
+.r-nav a {
+  display: block;
+  padding: 4px 15px;
+  border-radius: 999px;
+  border: 1px solid #2b8ea6;
+  background: linear-gradient(180deg, #ffffff 0%, #e1f9fc 49%, #bfeef5 51%, #e8fbfe 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 50, 65, 0.22);
+  color: #06485c;
+  text-decoration: none;
+  font-family: var(--r-ui);
+  font-size: 12px;
+  font-weight: 700;
+}
+.r-nav a:hover { background: linear-gradient(180deg, #ffffff 0%, #effdff 49%, #d1f5fa 51%, #f3feff 100%); }
+.r-nav a.on {
+  background: linear-gradient(180deg, #5be3b8 0%, #109479 49%, #08735e 51%, #20b395 100%);
+  border-color: #065c4b;
+  color: var(--r-white);
+  text-shadow: 0 1px 1px rgba(0, 40, 32, 0.7);
+}

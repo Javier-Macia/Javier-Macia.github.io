@@ -1,0 +1,85 @@
+/* Water bubbles, extra bubble button and beach horizon layers for /blog/.
+   Related: @src/styles/retro.css */
+
+.r-bubbles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.r-bubble {
+  position: absolute;
+  pointer-events: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  image-rendering: pixelated;
+  animation: r-float 7s ease-in-out infinite alternate;
+}
+.r-bubble svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.r-bubble:nth-child(even) { animation-duration: 9s; animation-delay: -3s; }
+.r-bubble:nth-child(3n) { animation-duration: 11s; animation-delay: -5s; }
+
+.r-burst { opacity: 0; transform-origin: 6px 6px; }
+.r-bubble.is-popped { pointer-events: none; }
+.r-bubble.is-popped .r-bshape { opacity: 0; }
+.r-bubble.is-popped .r-burst { animation: r-pop 0.28s steps(3, end) forwards; }
+
+.r-bubble--entering {
+  animation: r-rise-in 0.25s ease-out forwards, r-float 7s ease-in-out 0.25s infinite alternate;
+}
+
+@keyframes r-rise-in {
+  from { opacity: 0; transform: translateY(26px) scale(0.55); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes r-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+@keyframes r-pop {
+  0% { opacity: 1; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+
+.r-more-bubbles {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 20;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #045b73;
+  background: linear-gradient(180deg, #169ab5 0%, #077490 49%, #045b73 51%, #0e8ba6 100%);
+  color: #ffffff;
+  font-family: var(--r-ui);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-shadow: 0 1px 1px rgba(0, 32, 46, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 10px rgba(4, 72, 92, 0.3);
+}
+.r-more-bubbles[hidden] { display: none; }
+.r-more-bubbles:hover { filter: brightness(1.08); }
+
+.r-horizon {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 96px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+.r-horizon svg { display: block; width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .r-bubble { animation: none; }
+}

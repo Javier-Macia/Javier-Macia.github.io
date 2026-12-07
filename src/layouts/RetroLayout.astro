@@ -1,12 +1,21 @@
 ---
 /* Independent shell for /blog/; shares only content collections with /dev/. */
 import '../styles/retro.css';
+import '../styles/retro-header.css';
+import '../styles/retro-chrome.css';
+import '../styles/retro-sea.css';
 import '../styles/retro-prose.css';
+import '../styles/retro-meta.css';
+import '../styles/retro-home.css';
+import '../styles/retro-archive.css';
 import Seo from '../components/Seo.astro';
-import RetroGif from '../components/retro/RetroGif.astro';
 import CopyCode from '../components/CopyCode.astro';
+import Bubbles from '../components/retro/Bubbles.astro';
+import RetroSidebar from '../components/retro/RetroSidebar.astro';
 import { typesOf, baseOf } from '../config/content';
 import { SITE, FEEDS } from '../config/site';
+import { ui, t } from '../lib/ui';
+import { renderInlineMd } from '../lib/inline-md';
 
 interface Props {
   title: string;
@@ -30,23 +39,16 @@ const {
 const path = Astro.url.pathname;
 const types = typesOf('blog');
 const activo = (href: string) => path === href || path.startsWith(href);
-const visitas = '------'.split('');
-
-const badges = [
-  { l: 'HTML', r: '4.01', lbg: '#000080', lfg: '#ffffff', rbg: '#ffffff', rfg: '#000000' },
-  { l: 'RES', r: '800x600', lbg: '#333333', lfg: '#ffffff', rbg: '#ffcc00', rfg: '#000000' },
-  { l: 'SIN', r: 'COOKIES', lbg: '#006600', lfg: '#ffffff', rbg: '#eeeeee', rfg: '#000000' },
-  { l: 'MADE IN', r: 'ALICANTE', lbg: '#660000', lfg: '#ffffff', rbg: '#ffffff', rfg: '#000000' },
-  { l: 'RSS', r: 'FEED', lbg: '#cc5500', lfg: '#ffffff', rbg: '#ffffff', rfg: '#000000' },
-];
+const b = ui.blog;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={SITE.lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="disfora-site-verification" content="53ad7172e93da6b16eb088fd9f529a38" />
+  <meta name="audio-credits" content="Mocor OS Keypad Sound (MyInstants) - https://www.myinstants.com/en/instant/mocor-os-keypad-sound-6295/" />
   <Seo
     title={title}
     description={description}
@@ -66,19 +68,25 @@ const badges = [
 </head>
 
 <body class="retro">
-  <a class="r-skip" href="#contenido">Saltar al contenido</a>
+  <Bubbles />
+  <a class="r-skip" href="#contenido">{ui.comun.saltar}</a>
   <div class="r-shell">
-    <div class="r-banner">
-      <h1 class="r-title">La web de Javi</h1>
-      <p class="r-tagline">Bitácora personal y apuntes fuera de lo técnico</p>
+    <div class="r-winbar" aria-hidden="true">
+      <span class="r-windots">
+        <span class="r-windot"></span>
+        <span class="r-windot r-windot--green"></span>
+        <span class="r-windot"></span>
+      </span>
+      <span>{b.winbar}</span>
+    </div>
+    <header class="r-banner">
+      <h1 class="r-title">{b.titulo}</h1>
+      <p class="r-tagline" set:html={renderInlineMd(b.tagline)} />
       <div class="r-marquee">
-        <span>
-          *** La web personal de Javier Maciá *** Sin cookies ni rastreadores ***
-          HTML sencillo · Texto sin prisa *** Contacto: javierms.dev@gmail.com ***
-        </span>
+        <span set:html={renderInlineMd(b.marquee)} />
       </div>
       <ul class="r-nav">
-        <li><a href="/blog/" class={path === '/blog/' ? 'on' : undefined}>Inicio</a></li>
+        <li><a href="/blog/" class={path === '/blog/' ? 'on' : undefined}>{b.nav.inicio}</a></li>
         {types.map((t) => (
           <li>
             <a href={`${baseOf(t)}/`} class={activo(`${baseOf(t)}/`) ? 'on' : undefined}>
@@ -86,100 +94,31 @@ const badges = [
             </a>
           </li>
         ))}
-        <li><a href="/">Volver a javierms.dev</a></li>
+        <li><a href="/">{b.nav.volver}</a></li>
       </ul>
-    </div>
+    </header>
 
     <div class="r-cols">
-      <aside class="r-panel r-side">
-        <h2>Autor</h2>
-        <div class="r-inset" style="text-align:center">
-          <img src="/assets/img/jms.jpg" alt="Javier Maciá" width="120" height="154"
-               style="max-width:100%;border:1px solid #808080" />
-          <p style="font-size:12px;margin:6px 0 0">
-            Javier Maciá<br />Alicante, España
-          </p>
-        </div>
-
-        <h2 style="margin-top:10px">Secciones</h2>
-        <ul>
-          {types.map((t) => (
-            <li>
-              &raquo; <a href={`${baseOf(t)}/`}>{t.label}</a>{' '}
-              {t.id === 'diario' && <RetroGif name="nuevo" size={28} />}
-            </li>
-          ))}
-        </ul>
-
-        <h2 style="margin-top:10px">Contacto</h2>
-        <div style="text-align:center">
-          <a href="mailto:javierms.dev@gmail.com" aria-label="Enviar correo">
-            <RetroGif name="mail" size={34} />
-          </a>
-          <p style="font-size:11px;margin:4px 0 0">
-            <a href="mailto:javierms.dev@gmail.com">javierms.dev@gmail.com</a>
-          </p>
-        </div>
-
-        <h2 style="margin-top:10px">Visitas</h2>
-        <div style="text-align:center">
-          <span class="r-counter" id="r-visits" aria-label="Contador de visitas">
-            {visitas.map((d) => <span>{d}</span>)}
-          </span>
-        </div>
-
-        <h2 style="margin-top:10px">Estado</h2>
-        <div style="text-align:center">
-          <RetroGif name="obras" size={32} />
-          <p style="font-size:11px;margin:4px 0 0">En construcción continua</p>
-        </div>
-      </aside>
-
+      <RetroSidebar types={types} />
       <main id="contenido" class="r-main">
         <slot />
       </main>
     </div>
 
-    <div class="r-panel r-foot">
-      <div class="r-badges">
-        {badges.map((b) => (
-          <span class="r-badge">
-            <span class="r-badge-l" style={`background:${b.lbg};color:${b.lfg}`}>{b.l}</span>
-            <span class="r-badge-r" style={`background:${b.rbg};color:${b.rfg}`}>{b.r}</span>
-          </span>
-        ))}
-      </div>
-      <hr class="r-hr" />
+    <footer class="r-foot">
       <p>
-        <RetroGif name="disquete" size={16} />
-        &copy; {new Date().getFullYear()} Javier Maciá &middot; Optimizada para 800x600 &middot;
-        <a href="/blog/rss.xml">RSS</a>
+        {t(b.pie.copyright, { year: new Date().getFullYear() })} &middot;
+        <a class="r-rss" href="/blog/rss.xml">{b.pie.rss}</a>
       </p>
-      <p style="color:#595959">
-        <a href="/">javierms.dev</a> &middot;
-        <a href="/dev/">Blog técnico</a> &middot;
-        <a href="/cv/">CV</a>
+      <p>
+        <a href="/">{b.pie.portada}</a> &middot;
+        <a href="/dev/">{b.pie.dev}</a> &middot;
+        <a href="/cv/">{b.pie.cv}</a>
       </p>
-    </div>
+    </footer>
   </div>
+
   <CopyCode />
-  <script is:inline>
-    (function () {
-      var box = document.getElementById('r-visits');
-      if (!box || !window.fetch) return;
-      fetch('https://javierms.goatcounter.com/counter/TOTAL.json')
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (data) {
-          if (!data || !data.count) return;
-          var digits = String(data.count).replace(/\D/g, '').padStart(6, '0').slice(-6);
-          var spans = box.querySelectorAll('span');
-          for (var i = 0; i < spans.length; i++) {
-            spans[i].textContent = digits[i] || '0';
-          }
-        })
-        .catch(function () {});
-    })();
-  </script>
   <script src="https://disfora.com/public/disfora.js" async></script>
 </body>
 </html>

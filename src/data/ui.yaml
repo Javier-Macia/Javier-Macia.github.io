@@ -1,6 +1,6 @@
-# Interface text for every page except /blog/. Edit values, keep keys.
+# Interface text for the entire site (including /blog/). Edit values, keep keys.
 # Placeholders in braces ({n}, {label}, {year}) are filled in by code.
-# Guide: TEXTOS.md
+# To add a translation, create src/data/ui.<locale>.yaml with the same keys.
 
 marca:
   iniciales: JM
@@ -89,7 +89,10 @@ tipos:
     tagline: Notas técnicas y cosas que me encuentro trabajando.
   diario:
     label: Diario
-    tagline: Entradas sueltas, sin pretensión de artículo.
+    tagline: Entradas sueltas, absolutamente informales. 
+  noticias:
+    label: Noticias
+    tagline: Avances y registro de cambios de la web y otros proyectos.
 
 cv:
   sobre_mi: Sobre mí
@@ -119,6 +122,86 @@ dev:
 no_encontrada:
   codigo: "404"
   titulo: Esta ruta no existe
-  texto: Puede que el enlace haya cambiado al migrar la web o que la dirección tenga algún error.
+  texto: Puede que el enlace haya cambiado o que la dirección tenga algún error.
   inicio: Volver al inicio
-  dev: Ir a Dev
+
+comentarios:
+  titulo: Comentarios
+
+blog:
+  titulo: JavierMS
+  tagline: Mi web personal! Conóceme un poco más ;)
+  winbar: javierms.dev/blog
+  marquee: >-
+    Bienvenido/a a mi sitio web! · Nueva actualización de la web ya disponible! v2.0.0 ·
+    Ya puedes ver el [primer post](/blog/diario/empezando-un-diario/) de la web!
+  titulo_inicio: "{site} · Espacio personal"
+  descripcion_inicio: "Mi espacio personal: diario y textos fuera de lo técnico."
+  titulo_pagina: "{titulo} · {site}"
+  nav:
+    inicio: Inicio
+    volver: Volver a javierms.dev
+  pie:
+    copyright: "© {year} Javier Maciá"
+    rss: RSS
+    portada: javierms.dev
+    dev: Blog técnico
+    cv: CV
+  sidebar:
+    autor_titulo: Autor
+    autor_nombre: Javier Maciá
+    autor_ubicacion: Alicante, España
+    secciones: Secciones
+    contacto: Contacto
+    enviar_correo: Enviar correo
+    visitas: Visitas
+  inicio:
+    bienvenida_lead: Bienvenido a mi página personal.
+    bienvenida_texto: >-
+      Aquí guardo textos personales, apuntes sueltos y cosas que no tienen
+      sitio en el trabajo. Mi currículum y los artículos técnicos están en
+    bienvenida_link: el blog técnico
+    canales: Canales
+    entrada_una: entrada
+    entrada_varias: entradas
+    ultima_entrada: Última entrada
+    vacio: Todavía no hay entradas publicadas.
+    etiquetas_aria: Etiquetas
+    por: Por
+    leer_entrada: Leer entrada
+    anteriores: Entradas anteriores
+    ver_todas: "Ver todas las entradas ({n})"
+    libro_firmas: Libro de firmas
+    libro_firmas_sub: "¡Escríbeme algo bonito!"
+    libro_firmas_ver: Ver todos los comentarios
+    suscripcion: Suscripción
+    suscripcion_texto: Sigue las actualizaciones desde tu lector favorito con
+    resto_sitio: Resto del sitio
+    portada_link: Portada
+  todas:
+    titulo: "Todas las entradas ({cur}/{last}) · {site}"
+    descripcion: Archivo completo y buscador de todas las entradas personales.
+    encabezado: "Todas las entradas ({n})"
+  tipo:
+    titulo: "{label} · {site}"
+    contador_uno: entrada publicada
+    contador_varias: entradas publicadas
+    vacio: Todavía no hay entradas aquí.
+    volver: Volver al inicio
+    mas_entradas: "Más entradas de {label}"
+  paginacion:
+    aria: Paginación
+    anterior: Página anterior
+    siguiente: Página siguiente
+  buscador:
+    label: "Buscar:"
+    placeholder: Título, fecha, tema o etiqueta…
+    uno: resultado
+    varios: resultados
+    mostrando: "{n} resultados (mostrando 15)"
+    vacio: 'Sin resultados para "{q}".'
+  libro_firmas:
+    titulo: "Libro de firmas · {site}"
+    descripcion: Libro de firmas de la web.
+    encabezado: Libro de firmas
+    subtitulo: "¡Escríbeme algo bonito!"

@@ -1,0 +1,57 @@
+/* Post metadata bar and tags for /blog/.
+   Related: @src/styles/retro.css */
+
+.r-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 11px;
+  border: 1px solid #9bdce6;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f7feff 0%, #e4f8fb 100%);
+  font-size: 12px;
+}
+.r-meta-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--r-muted);
+}
+.r-meta-date {
+  font-family: var(--r-mono);
+  font-size: 12px;
+  color: #064a5e;
+  font-weight: 700;
+}
+.r-meta-author { color: var(--r-ink); }
+.r-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--r-muted);
+}
+
+.r-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.r-tag {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: #e6f6f9;
+  color: #064a5e;
+  font-family: var(--r-mono);
+  font-size: 11px;
+}

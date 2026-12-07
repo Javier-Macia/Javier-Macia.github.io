@@ -1,0 +1,76 @@
+/* Sidebar modules, counter, RSS badge and footer for /blog/.
+   Related: @src/styles/retro.css */
+
+.r-side { display: grid; gap: 10px; font-size: 12px; }
+.r-box {
+  background: var(--r-white);
+  border: 1px solid var(--r-border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(4, 78, 99, 0.08);
+}
+.r-box h2 {
+  font-family: var(--r-ui);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--r-white);
+  background: linear-gradient(180deg, #169ab5 0%, #077490 50%, #045b73 51%, #0e8ba6 100%);
+  border-bottom: 1px solid #045b73;
+  padding: 4px 9px;
+  margin: 0;
+  text-shadow: 0 1px 1px rgba(0, 42, 56, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.r-box-body { padding: 9px 10px; }
+.r-box ul { list-style: none; padding: 0; margin: 0; }
+.r-box li { margin-bottom: 5px; }
+.r-box li:last-child { margin-bottom: 0; }
+
+.r-avatar {
+  max-width: 100%;
+  background: var(--r-white);
+  padding: 4px 4px 12px;
+  border: 1px solid var(--r-border);
+  border-radius: 3px;
+  box-shadow: 0 3px 8px rgba(4, 78, 99, 0.16);
+  transform: rotate(-1.5deg);
+}
+
+.r-counter {
+  display: inline-block;
+  font-family: var(--r-mono);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: #08242e;
+  color: #6df7d4;
+  border: 1px solid #359fb8;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.r-rss {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 3px;
+  border: 1px solid #8a2c00;
+  background: linear-gradient(180deg, #c44200 0%, #a33300 100%);
+  color: #ffffff !important;
+  font-family: var(--r-ui);
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 15px;
+}
+
+.r-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #a6e0ea;
+  text-align: center;
+  font-size: 12px;
+  color: var(--r-muted);
+}
+.r-foot p { margin: 4px 0; }

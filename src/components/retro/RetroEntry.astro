@@ -1,0 +1,23 @@
+---
+/* Single post item for /blog/ lists. */
+interface Props {
+  title: string;
+  url: string;
+  dateStr: string;
+  description: string;
+  tipo?: string;
+  tags?: string[];
+}
+const { title, url, dateStr, description, tipo, tags = [] } = Astro.props;
+---
+
+<li class="r-entry">
+  <h3><a href={url}>{title}</a></h3>
+  <span class="r-date">[{dateStr}]{tipo && <> &middot; {tipo}</>}</span>
+  <p>{description}</p>
+  {tags.length > 0 && (
+    <ul class="r-tags" style="margin-top:6px">
+      {tags.map((tag) => <li class="r-tag">#{tag}</li>)}
+    </ul>
+  )}
+</li>

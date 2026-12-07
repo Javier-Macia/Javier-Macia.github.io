@@ -1,0 +1,30 @@
+---
+import RetroLayout from '../layouts/RetroLayout.astro';
+import Comments from '../components/Comments.astro';
+import { SITE } from '../config/site';
+import { ui, t } from '../lib/ui';
+
+const b = ui.blog;
+const g = b.libro_firmas;
+const guestbookUrl = new URL('/libro-de-firmas/', SITE.url).href;
+---
+
+<RetroLayout title={t(g.titulo, { site: b.titulo })} description={g.descripcion}>
+  <p class="r-crumb">
+    <a href="/blog/">{b.nav.inicio}</a>{' '}&gt;{' '}
+    <strong>{g.encabezado}</strong>
+  </p>
+
+  <Comments
+    retro
+    title={g.encabezado}
+    heading="h2"
+    subtitle={g.subtitulo}
+    pageUrl={guestbookUrl}
+  />
+
+  <hr class="r-hr" />
+  <p style="text-align:center;font-size:12px">
+    <a href="/blog/">&laquo; {b.tipo.volver}</a>
+  </p>
+</RetroLayout>

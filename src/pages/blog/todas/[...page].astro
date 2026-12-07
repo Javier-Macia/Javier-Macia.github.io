@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths } from 'astro';
+import RetroLayout from '../../../layouts/RetroLayout.astro';
+import MiniPager from '../../../components/retro/MiniPager.astro';
+import RetroEntry from '../../../components/retro/RetroEntry.astro';
+import RetroSearch from '../../../components/retro/RetroSearch.astro';
+import { getBlogEntries, type BlogEntryItem } from '../../../lib/blog';
+import { ui, t } from '../../../lib/ui';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const allItems = await getBlogEntries();
+  return paginate(allItems, { pageSize: 15, props: { allItems } });
+}) satisfies GetStaticPaths;
+
+const { page, allItems } = Astro.props as { page: any; allItems: BlogEntryItem[] };
+const b = ui.blog;
+---
+
+<RetroLayout
+  title={t(b.todas.titulo, { cur: page.currentPage, last: page.lastPage, site: b.titulo })}
+  description={b.todas.descripcion}
+>
+  <h2>{t(b.todas.encabezado, { n: allItems.length })}</h2>
+
+  <RetroSearch items={allItems} showType />
+  <MiniPager cur={page.currentPage} last={page.lastPage} prevUrl={page.url.prev} nextUrl={page.url.next} basePath="/blog/todas" />
+
+  <ul class="r-entries" id="r-archive-list">
+    {page.data.map((i: BlogEntryItem) => (
+      <RetroEntry title={i.title} url={i.url} dateStr={i.dateStr} description={i.description} tipo={i.tipo} tags={i.tags} />
+    ))}
+  </ul>
+
+  <MiniPager cur={page.currentPage} last={page.lastPage} prevUrl={page.url.prev} nextUrl={page.url.next} basePath="/blog/todas" />
+</RetroLayout>

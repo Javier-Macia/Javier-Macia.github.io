@@ -1,14 +1,37 @@
 ---
-/* Disfora comment container for /dev/ and /blog/ posts. */
+/* Disfora comment container for /dev/, /blog/, and posts. */
+import { ui } from '../lib/ui';
+
 interface Props {
   retro?: boolean;
+  title?: string;
+  heading?: 'h2' | 'h3';
+  subtitle?: string;
+  pageUrl?: string;
+  moreHref?: string;
+  moreLabel?: string;
 }
-const { retro = false } = Astro.props;
+const {
+  retro = false,
+  title = ui.comentarios.titulo,
+  heading,
+  subtitle,
+  pageUrl,
+  moreHref,
+  moreLabel,
+} = Astro.props;
+const Tag = heading ?? (retro ? 'h3' : 'h2');
 ---
 
-<section class={retro ? 'r-comments' : 'comments'} aria-label="Comentarios">
-  {retro ? <h3>Comentarios</h3> : <h2>Comentarios</h2>}
-  <div data-disfora-comments></div>
+<section class={retro ? 'r-comments' : 'comments'} aria-label={title}>
+  <Tag>{title}</Tag>
+  {subtitle && <p class={retro ? 'r-comments-sub' : 'comments-sub'}>{subtitle}</p>}
+  <div data-disfora-comments data-page-url={pageUrl}></div>
+  {moreHref && moreLabel && (
+    <p class={retro ? 'r-comments-more' : 'comments-more'}>
+      <a class={retro ? 'r-btn-aqua' : undefined} href={moreHref}>{moreLabel} &raquo;</a>
+    </p>
+  )}
 </section>
 
 <style>
@@ -18,5 +41,9 @@ const { retro = false } = Astro.props;
     border-top: 1px solid var(--line);
   }
   .comments h2 { font-size: var(--step-2); margin-bottom: 1rem; }
+  .comments-sub { color: var(--muted); margin: -0.5rem 0 1rem; }
+  .comments-more { margin-top: 1rem; }
   .r-comments { margin-top: 14px; }
+  .r-comments-sub { font-family: var(--r-serif); font-size: 14px; color: var(--r-muted); margin: 0 0 10px; }
+  .r-comments-more { margin: 12px 0 0; }
 </style>

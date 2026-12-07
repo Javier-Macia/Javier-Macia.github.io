@@ -1,0 +1,79 @@
+---
+import Icon from '../Icon.astro';
+import { ui } from '../../lib/ui';
+
+export interface PersonalPostProps {
+  title: string;
+  description: string;
+  date: Date;
+  url: string;
+  badge?: string;
+  staggerIndex?: number;
+}
+const {
+  title, description, date, url, badge = ui.tipos.diario.label, staggerIndex,
+} = Astro.props as PersonalPostProps;
+
+const fecha = date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<a
+  class:list={['personal-post', { stagger: staggerIndex !== undefined }]}
+  style={staggerIndex !== undefined ? `--si:${staggerIndex}` : undefined}
+  href={url}
+  data-section="blog"
+>
+  <article class="leaf card-link">
+    <div class="stamp-row">
+      <span class="stamp"><Icon name="personal" /> {badge}</span>
+      <time datetime={date.toISOString()}>{fecha}</time>
+    </div>
+
+    <h3>{title}</h3>
+    <p class="excerpt">“{description}”</p>
+
+    <div class="go">
+      <span>{ui.posts.personal_cta}</span>
+      <Icon name="arrow" class="arr" />
+    </div>
+  </article>
+</a>
+
+<style>
+  .personal-post { display: flex; text-decoration: none; color: var(--ink); }
+  .personal-post:hover { text-decoration: none; }
+
+  .leaf {
+    flex: 1; display: flex; flex-direction: column; gap: .65rem;
+    padding: 1.45rem 1.55rem;
+    border-radius: 10px 26px 22px 18px;
+    background: linear-gradient(145deg, var(--accent-soft), var(--surface) 62%);
+    border-style: dashed;
+  }
+  .personal-post:hover .leaf { transform: translateY(-3px) rotate(-.35deg); border-style: solid; border-color: var(--accent); }
+  .personal-post:active .leaf { transform: none; }
+
+  .stamp-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; font-size: .82rem; color: var(--muted); }
+  .stamp {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .22rem .65rem; border-radius: 99px;
+    background: var(--surface); color: var(--accent-ink);
+    border: 1px solid rgba(var(--accent-rgb), .35);
+    font-weight: 600; font-size: .78rem;
+  }
+
+  h3 { font-size: var(--step-1); line-height: 1.3; transition: color var(--fast) var(--ease); }
+  .personal-post:hover h3 { color: var(--accent-ink); }
+  .excerpt {
+    margin: 0; font-size: .95rem; font-style: italic; color: var(--muted); line-height: 1.62;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .go { margin-top: auto; padding-top: .7rem; display: inline-flex; align-items: center; gap: .4rem; font-size: .86rem; font-weight: 600; color: var(--accent-ink); }
+  .go :global(.arr) { transition: transform var(--med) var(--ease); }
+  .personal-post:hover .go :global(.arr) { transform: translateX(4px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    h3, .go :global(.arr) { transition: none; }
+    .personal-post:hover .leaf, .personal-post:hover .go :global(.arr) { transform: none; }
+  }
+</style>

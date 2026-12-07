@@ -1,8 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostList from '../../components/PostList.astro';
+import DevPostList from '../../components/posts/DevPostList.astro';
+import Icon from '../../components/Icon.astro';
 import { SPACES, getType, urlOf } from '../../config/content';
+import { ui } from '../../lib/ui';
 
 const space = SPACES.dev;
 const type = getType('dev');
@@ -20,20 +22,30 @@ const items = posts.map((p) => ({
 }));
 ---
 
-<BaseLayout title="Dev · Javier Maciá" description={space.tagline} section="dev">
-  <header class="hd">
-    <h1><i class={`bx ${space.icon}`}></i> Dev</h1>
-    <p>{space.tagline}</p>
-    <p class="count">{posts.length} {posts.length === 1 ? 'artículo' : 'artículos'}</p>
+<BaseLayout title={ui.paginas.dev.titulo} description={space.tagline} section="dev">
+  <header class="hd" data-enter>
+    <h1 class="mask-line" style="--i:0">
+      <span><Icon name={space.icon} /> {space.label}</span>
+    </h1>
+    <p class="r" style="--i:1">{space.tagline}</p>
+    <p class="count r" style="--i:2">
+      {posts.length} {posts.length === 1 ? ui.dev.contador_uno : ui.dev.contador_varios}
+    </p>
   </header>
 
-  <PostList items={items} empty="Aún no hay artículos publicados." />
+  <DevPostList items={items} empty={ui.dev.vacio} />
 
   <style>
-    .hd { margin-bottom: 2rem; }
-    h1 { font-size: 2.3rem; display: flex; align-items: center; gap: .6rem; }
-    h1 i { color: var(--accent); }
-    .hd > p { color: var(--grey); max-width: 60ch; margin-block: .5rem 0; }
-    .count { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--grey); }
+    .hd { margin-bottom: 2.5rem; }
+    h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -.035em; }
+    h1 span { display: inline-flex; align-items: center; gap: .6rem; }
+    h1 :global(.icon) { color: var(--accent); }
+    .hd > p { color: var(--muted); max-width: 60ch; margin-block: .65rem 0; font-size: 1.05rem; }
+    .count {
+      display: inline-flex; align-items: center; gap: .4rem; margin-top: .95rem;
+      font-family: var(--mono); font-size: .8rem; font-variant-numeric: tabular-nums;
+      padding: .25rem .75rem; border-radius: 99px;
+      background: var(--accent-soft); color: var(--accent-ink); font-weight: 600;
+    }
   </style>
 </BaseLayout>

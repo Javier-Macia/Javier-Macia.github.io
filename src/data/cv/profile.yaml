@@ -7,14 +7,12 @@ titular: Ingeniero informático · Backend e IA aplicada
 intro:
   - "¡Hola!"
   - >-
-    Soy ingeniero informático, con clara inclinación al back end. Priorizo construir
-    sistemas bien pensados, claros y sostenibles a largo plazo.
+    Soy ingeniero informático, con inclinación al back end. Priorizo siempre construir
+    sistemas bien pensados, claros, sostenibles y sólidos a largo plazo.
   - >-
-    Mi día a día se centra en Drupal y PHP, y ahora enfoco mi carrera hacia la
-    inteligencia artificial aplicada: implantarla en empresas y enseñar a usarla.
-    Disfruto construyendo software con Next.js, TypeScript y Python, y probando las
-    tecnologías nuevas que van saliendo. Mi filosofía es clara: buscar siempre la
-    eficiencia y no dejar de aprender.
+    Mi día a día se centra en Drupal y PHP, aunque desde hace un tiempo estoy reenfocando mi carrera hacia la
+    inteligencia artificial; la implemento en empresas, enseño a usarla y la aprendo yo mismo también.
+    A pesar de ser "drupalero", disfruto también construyendo software con las tecnologías nuevas que van saliendo.
 
 # icon = a key from src/config/icons.ts.
 # primary: true -> large button; the rest show as icon links with their label as name.

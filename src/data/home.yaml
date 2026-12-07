@@ -7,7 +7,7 @@ presentacion:
   lead: >-
     Construyo tu intranet o web pública. Te implemento la inteligencia artificial y te enseño a usarla en tu día a día.
   datos:
-    - { icon: brain, texto: Reenfocando carrera hacia la IA }
+    - { icon: bolt, texto: Automatización e IA }
     - { icon: drupal, texto: Drupal desde 2021 }
     - { icon: cv, texto: The Blue DropSense }
     - { icon: place, texto: "Alicante, España" }

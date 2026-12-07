@@ -1,0 +1,36 @@
+---
+import Icon from '../Icon.astro';
+import type { IconName } from '../../config/icons';
+
+interface Props {
+  href: string;
+  label: string;
+  icon: IconName;
+  primary?: boolean;
+  size?: 'md' | 'sm';
+  external?: boolean;
+}
+const { href, label, icon, primary = false, size = 'md', external = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['btn', { primary, sm: size === 'sm' }]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  <span class="ic-wrap"><Icon name={icon} /></span>
+  <span class="lbl">{label}</span>
+</a>
+
+<style>
+  .sm { min-height: 44px; padding: .45rem .95rem; font-size: .88rem; border-radius: 10px; }
+  .ic-wrap { display: inline-grid; place-items: center; }
+  .btn:not(.primary) .ic-wrap :global(.icon) { color: var(--accent); transition: color var(--fast) var(--ease); }
+  .btn:not(.primary):hover .ic-wrap :global(.icon) { color: var(--accent-ink); }
+  .btn.primary .ic-wrap :global(.icon) { color: var(--accent-on-fill); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:not(.primary) .ic-wrap :global(.icon) { transition: none; }
+  }
+</style>

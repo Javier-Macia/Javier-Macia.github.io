@@ -1,0 +1,30 @@
+---
+---
+<div class="ambient" aria-hidden="true">
+  <span class="wash"></span>
+</div>
+
+<style>
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  :global(body:not([data-section="dev"])) .ambient { display: none; }
+
+  .wash {
+    position: absolute;
+    width: min(760px, 95vw);
+    height: 420px;
+    top: -160px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at 50% 30%, rgba(var(--accent-rgb, 68, 147, 201), .09), transparent 72%);
+    filter: blur(40px);
+  }
+  :global([data-theme="dark"]) .wash {
+    background: radial-gradient(ellipse at 50% 30%, rgba(var(--accent-rgb, 68, 147, 201), .13), transparent 72%);
+  }
+</style>

@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
+import Comments from '../components/Comments.astro';
 import type { SpaceId } from '../config/content';
 
 interface Props {
@@ -34,40 +36,41 @@ const fecha = date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', 
       {tags.length > 0 && <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>}
     </header>
 
-    {banner && <img class="banner" src={banner} alt="" width="1200" height="520" />}
+    {banner && <Image class="banner" src={banner} alt="" width={1200} height={520} loading="eager" decoding="async" />}
 
     <div class="prose"><slot /></div>
+    <Comments />
   </article>
 
   <style>
-    .back { font-size: .9rem; color: var(--grey); display: inline-flex; gap: .35rem; align-items: center; }
-    .back:hover { color: var(--accent); }
+    .back { font-size: .9rem; color: var(--muted); display: inline-flex; gap: .35rem; align-items: center; }
+    .back:hover { color: var(--accent-ink); }
     header { margin-block: 1.5rem 2rem; }
     .badge {
       display: inline-block; margin-bottom: .6rem;
       padding: .15rem .6rem; border-radius: 99px; font-size: .75rem;
-      background: var(--accent-soft); color: var(--accent); font-weight: 500;
+      background: var(--accent-soft); color: var(--accent-ink); font-weight: 500;
     }
-    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
-    .meta { margin: .5rem 0 0; display: flex; gap: .5rem; color: var(--grey); font-size: .9rem; }
+    h1 { font-size: var(--step-4); }
+    .meta { margin: .5rem 0 0; display: flex; gap: .5rem; color: var(--muted); font-size: .9rem; }
     .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
     .tags li { font-size: .75rem; padding: .15rem .55rem; border-radius: 4px; background: var(--accent-soft); }
-    .banner { width: 100%; aspect-ratio: 16/7; object-fit: cover; border-radius: 12px; margin-bottom: 2rem; }
+    .banner { width: 100%; aspect-ratio: 16/7; object-fit: cover; border-radius: var(--radius); margin-bottom: 2rem; }
 
-    /* Estilos del contenido Markdown. Equivalente a tu _post.scss */
     .prose :global(h1), .prose :global(h2), .prose :global(h3) { margin-block: 2rem .75rem; }
-    .prose :global(h2) { font-size: 1.5rem; padding-bottom: .35rem; border-bottom: 2px solid var(--accent-soft); }
-    .prose :global(h3) { font-size: 1.2rem; }
+    .prose :global(h2) { font-size: var(--step-2); padding-bottom: .35rem; border-bottom: 2px solid var(--accent-soft); }
+    .prose :global(h3) { font-size: var(--step-1); }
     .prose :global(p), .prose :global(li) { line-height: 1.75; }
     .prose :global(ul), .prose :global(ol) { padding-left: 1.5rem; margin-block: 1rem; }
     .prose :global(li) { margin-block: .35rem; }
-    .prose :global(a) { color: var(--accent); }
+    .prose :global(a) { color: var(--accent-ink); }
     .prose :global(blockquote) {
       margin-block: 1.25rem; padding: .25rem 0 .25rem 1rem;
-      border-left: 3px solid var(--accent); font-style: italic; color: var(--grey);
+      border-left: 3px solid var(--accent); font-style: italic; color: var(--muted);
     }
     .prose :global(pre) {
-      background: var(--secondary); padding: 1rem; border-radius: 8px;
+      border: 1px solid var(--line);
+      padding: 1rem; border-radius: var(--radius-sm);
       overflow-x: auto; margin-block: 1.25rem; font-size: .88rem;
     }
     .prose :global(:not(pre) > code) {
@@ -75,8 +78,8 @@ const fecha = date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', 
       border-radius: 4px; font-size: .9em;
     }
     .prose :global(table) { width: 100%; border-collapse: collapse; margin-block: 1.25rem; font-size: .92rem; display: block; overflow-x: auto; }
-    .prose :global(th), .prose :global(td) { padding: .5rem .7rem; border: 1px solid var(--light-grey-border); text-align: left; }
-    .prose :global(tr:nth-child(even)) { background: var(--light-grey); }
+    .prose :global(th), .prose :global(td) { padding: .5rem .7rem; border: 1px solid var(--line); text-align: left; }
+    .prose :global(tr:nth-child(even)) { background: var(--subtle); }
     .prose :global(img) { border-radius: 8px; }
   </style>
 </BaseLayout>

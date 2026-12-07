@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ActionButton from '../components/ui/ActionButton.astro';
+import { ui } from '../lib/ui';
+---
+
+<BaseLayout
+  title={ui.paginas.no_encontrada.titulo}
+  description={ui.paginas.no_encontrada.descripcion}
+  section="dev"
+  noindex
+>
+  <section class="not-found" data-enter>
+    <p class="code r" style="--i:0">{ui.no_encontrada.codigo}</p>
+    <h1 class="r" style="--i:1">{ui.no_encontrada.titulo}</h1>
+    <p class="desc r" style="--i:2">{ui.no_encontrada.texto}</p>
+    <div class="actions r" style="--i:3">
+      <ActionButton href="/" label={ui.no_encontrada.inicio} icon="home" primary />
+      <ActionButton href="/dev/" label={ui.no_encontrada.dev} icon="dev" />
+    </div>
+  </section>
+
+  <style>
+    .not-found {
+      padding-block: 4rem; display: flex; flex-direction: column;
+      align-items: center; text-align: center; gap: .85rem;
+    }
+    .code {
+      margin: 0; font-family: var(--mono); font-size: clamp(3.5rem, 12vw, 5.5rem);
+      font-weight: 800; line-height: 1; color: var(--accent);
+    }
+    h1 { font-size: var(--step-3); }
+    .desc { max-width: 44ch; color: var(--muted); margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1rem; }
+  </style>
+</BaseLayout>

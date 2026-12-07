@@ -1,11 +1,10 @@
 ---
-/* Reescritura de public/assets/js/scrolltop.js como componente.
-   El original dependía de un #scrolltop-btn que vivía en el default.html de
-   Jekyll; ahora el botón y su lógica viajan juntos. */
+import Icon from './Icon.astro';
+import { ui } from '../lib/ui';
 ---
 
-<button id="scrolltop-btn" type="button" aria-label="Volver arriba" hidden>
-  <i class="bx bxs-chevron-up" aria-hidden="true"></i>
+<button id="scrolltop-btn" type="button" aria-label={ui.comun.volver_arriba} hidden>
+  <Icon name="up" />
 </button>
 
 <script is:inline>
@@ -22,7 +21,6 @@
       btn.hidden = !should;
     }
 
-    // passive: no bloquea el scroll
     window.addEventListener('scroll', sync, { passive: true });
     sync();
 
@@ -43,19 +41,19 @@
     height: 44px;
     display: grid;
     place-items: center;
-    border: 1px solid var(--light-grey-border);
+    border: 1px solid var(--line);
     border-radius: 50%;
-    background: var(--white);
-    color: var(--accent);
+    background: var(--surface);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow-card);
     font-size: 1.4rem;
     cursor: pointer;
     opacity: 0;
     transform: translateY(8px);
-    transition: opacity .18s, transform .18s, border-color .18s;
+    transition: opacity .18s, transform .18s, border-color .18s, background .18s, color .18s;
   }
   #scrolltop-btn.active { opacity: 1; transform: none; }
-  #scrolltop-btn:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
-  #scrolltop-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #scrolltop-btn:hover { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--accent-on-fill); }
 
   @media (prefers-reduced-motion: reduce) {
     #scrolltop-btn { transition: none; transform: none; }

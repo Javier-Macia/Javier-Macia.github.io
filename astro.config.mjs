@@ -1,5 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { satteri } from '@astrojs/markdown-satteri';
+import { y2kEmojiPlugin } from './src/lib/y2k-emoji-plugin.mjs';
 
 export default defineConfig({
   site: 'https://javierms.dev',
@@ -35,6 +37,10 @@ export default defineConfig({
   },
 
   markdown: {
+    processor: satteri({
+      // Y2K pixel-art emojis in Markdown.
+      mdastPlugins: [y2kEmojiPlugin],
+    }),
     shikiConfig: {
       // Dos temas: Shiki emite variables CSS y el tema sigue al del sitio.
       themes: { light: 'github-light', dark: 'github-dark' },

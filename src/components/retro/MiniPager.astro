@@ -1,0 +1,49 @@
+---
+/* Reusable mini-paginator for /blog/ listings.
+   Related: @src/styles/retro-archive.css */
+import { ui } from '../../lib/ui';
+
+interface Props {
+  cur: number;
+  last: number;
+  prevUrl?: string;
+  nextUrl?: string;
+  basePath: string;
+}
+const { cur, last, prevUrl, nextUrl, basePath } = Astro.props;
+const p = ui.blog.paginacion;
+
+let winStart = Math.max(1, cur - 3);
+const winEnd = Math.min(last, winStart + 6);
+if (winEnd - winStart < 6) winStart = Math.max(1, winEnd - 6);
+const pageNums = Array.from({ length: winEnd - winStart + 1 }, (_, i) => winStart + i);
+const pageHref = (n: number) => (n === 1 ? `${basePath}/` : `${basePath}/${n}/`);
+---
+
+{last > 1 && (
+  <nav class="r-pager" aria-label={p.aria}>
+    {prevUrl ? (
+      <a class="r-page-nav" href={prevUrl} aria-label={p.anterior}>&laquo;</a>
+    ) : (
+      <span class="r-page-nav is-disabled" aria-hidden="true">&laquo;</span>
+    )}
+
+    {winStart > 1 && <span class="r-page-ellipsis" aria-hidden="true">…</span>}
+
+    {pageNums.map((n) => (
+      n === cur ? (
+        <span class="r-page-num is-active" aria-current="page">{n}</span>
+      ) : (
+        <a class="r-page-num" href={pageHref(n)}>{n}</a>
+      )
+    ))}
+
+    {winEnd < last && <span class="r-page-ellipsis" aria-hidden="true">…</span>}
+
+    {nextUrl ? (
+      <a class="r-page-nav" href={nextUrl} aria-label={p.siguiente}>&raquo;</a>
+    ) : (
+      <span class="r-page-nav is-disabled" aria-hidden="true">&raquo;</span>
+    )}
+  </nav>
+)}

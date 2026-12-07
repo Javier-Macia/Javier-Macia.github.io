@@ -1,0 +1,65 @@
+---
+/* Modular sidebar for /blog/ with author card, sections, contact and visit counter. */
+import { baseOf, type ContentType } from '../../config/content';
+import { PERSON } from '../../config/site';
+import { ui } from '../../lib/ui';
+
+interface Props {
+  types: ContentType[];
+}
+const { types } = Astro.props;
+const s = ui.blog.sidebar;
+---
+
+<aside class="r-side">
+  <div class="r-box">
+    <h2>{s.autor_titulo}</h2>
+    <div class="r-box-body" style="text-align:center">
+      <img class="r-avatar" src="/assets/img/jms.webp" alt={s.autor_nombre} width="120" height="154" />
+      <p style="margin:6px 0 0">
+        {s.autor_nombre}<br />{s.autor_ubicacion}
+      </p>
+    </div>
+  </div>
+
+  <div class="r-box">
+    <h2>{s.secciones}</h2>
+    <div class="r-box-body">
+      <ul>
+        {types.map((t) => (
+          <li><a href={`${baseOf(t)}/`}>{t.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="r-box">
+    <h2>{s.contacto}</h2>
+    <div class="r-box-body">
+      <p style="margin:0">
+        <a href={`mailto:${PERSON.email}`}>{s.enviar_correo}</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="r-box">
+    <h2>{s.visitas}</h2>
+    <div class="r-box-body" style="text-align:center">
+      <span class="r-counter" id="r-visits">------</span>
+    </div>
+  </div>
+</aside>
+
+<script is:inline>
+  (function () {
+    var el = document.getElementById('r-visits');
+    if (!el || !window.fetch) return;
+    fetch('https://javierms.goatcounter.com/counter/TOTAL.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.count) return;
+        el.textContent = String(data.count).replace(/\D/g, '').padStart(6, '0').slice(-6);
+      })
+      .catch(function () {});
+  })();
+</script>

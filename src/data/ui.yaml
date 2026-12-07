@@ -156,10 +156,9 @@ blog:
     enviar_correo: Enviar correo
     visitas: Visitas
   inicio:
-    bienvenida_lead: Bienvenido a mi página personal.
+    bienvenida_lead: Bienvenido/a a mi página personal.
     bienvenida_texto: >-
-      Aquí guardo textos personales, apuntes sueltos y cosas que no tienen
-      sitio en el trabajo. Mi currículum y los artículos técnicos están en
+      Este es un espacio más informal y personal. Si buscas mi CV o artículos de código, pásate por
     bienvenida_link: el blog técnico
     canales: Canales
     entrada_una: entrada

@@ -29,7 +29,7 @@ Bueno, algo de eso de lo último me pasó a mí hace un par de semanas y me repl
 
 ## El concepto de esta (increíble) web
 
-La web quiero que sea algo así como un mix entre ""red social"", blog personal, zona de CV (porque hay que comer) y zona de proyectos. Todo mezclado, pero separado. Y con un diseño bonito, claro.
+La web quiero que sea algo así como un mix en "red social", blog personal, zona de CV (porque hay que comer) y zona de proyectos. Todo mezclado, pero separado. Y con un diseño bonito, claro.
 
 **SOBRE EL CONCEPTO DE RED SOCIAL!!** si tienes una web y me gusta lo que haces y tal, abriré como una sección de "amigos" o algo así donde enlace a tu web. Así que si quieres que te enlace, mándame un mensaje y me lo dices. No hace falta que sea una web profesional ni nada, puede ser un blog personal, una web de proyectos, lo que sea.
 

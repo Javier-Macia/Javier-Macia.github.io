@@ -69,6 +69,7 @@ inicio:
   escrito_vacio: Todavía no he publicado nada. Pronto.
   ver_todo: "Todo en {label}"
   seguir_titulo: Por dónde seguir
+  experiencia_tiempo: "{duracion} de experiencia"
 
 posts:
   dev_tipo: Desarrollo

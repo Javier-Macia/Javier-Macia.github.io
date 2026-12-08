@@ -1,6 +1,21 @@
 # Certificates, grouped. Groups show in this order; items inside a group sort by
 # fecha (newest first). Optional fields: subtitulo, fecha, emisor, descripcion.
 
+- grupo: Claude Academy
+  icon: brain
+  layout: badges
+  items:
+    - titulo: Claude 101
+      fecha: 2026-12
+      emisor: Claude Academy
+      tema: coral
+      imagen: /assets/img/certificates/claude-101.svg
+      ancho: 240
+      alto: 240
+      enlace:
+        url: "https://academy.claude.com/verify/ca434a0a15f8853e43d454149c9b2992"
+        label: Verificar insignia
+
 - grupo: Inteligencia Artificial y Deep Learning
   icon: brain
   items:
@@ -8,6 +23,7 @@
       subtitulo: Curso de Inteligencia Artificial y Deep Learning
       fecha: 2024-05
       emisor: Saturday AI
+      tema: amber
       imagen: /assets/img/certificates/saturday-ai-badge.png
       ancho: 440
       alto: 369
@@ -26,6 +42,7 @@
       subtitulo: Curso de Forcontu para el desarrollo de páginas web profesionales
       fecha: 2025-04
       emisor: Forcontu
+      tema: emerald
       imagen: /assets/img/certificates/forcontu.png
       ancho: 225
       alto: 225
@@ -42,6 +59,7 @@
         web robustas y escalables
       fecha: 2025-08
       emisor: Forcontu
+      tema: crimson
       imagen: /assets/img/certificates/forcontu_badge_d10_en_be.png
       ancho: 220
       alto: 206
@@ -56,6 +74,9 @@
   icon: shield
   items:
     - titulo: Introduction to Cybersecurity
+      fecha: "2023"
+      emisor: Cisco
+      tema: green
       imagen: /assets/img/certificates/cisco-badge-1.png
       ancho: 300
       alto: 300
@@ -64,6 +85,9 @@
         label: Ver en Credly
 
     - titulo: Networking Academy Learn-A-Thon 2023
+      fecha: "2023"
+      emisor: Cisco
+      tema: navy
       imagen: /assets/img/certificates/cisco-badge-2.png
       ancho: 300
       alto: 300

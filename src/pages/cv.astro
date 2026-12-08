@@ -46,27 +46,27 @@ const currentJob = jobs.find((j) => j.periods.some((p) => p.end === null));
     certsCount={totalCerts}
   />
 
-  <SectionHeading icon="cv" title={ui.cv.experiencia} count={jobs.length} />
+  <SectionHeading id="experiencia" icon="cv" title={ui.cv.experiencia} count={jobs.length} />
   <div class="timeline">
     {jobs.map((job) => <ExperienceItem job={job} />)}
   </div>
 
-  <SectionHeading icon="institution" title={ui.cv.formacion ?? 'Formación'} />
+  <SectionHeading id="formacion" icon="institution" title={ui.cv.formacion ?? 'Formación'} />
   <div class="education">
     {education.map((item) => <EducationCard item={item} />)}
   </div>
 
-  <SectionHeading icon="dev" title={ui.cv.proyectos ?? 'Proyectos'} count={projects.length} />
+  <SectionHeading id="proyectos" icon="dev" title={ui.cv.proyectos ?? 'Proyectos'} count={projects.length} />
   <div class="projects">
     {projects.map((project) => <ProjectCard project={project} />)}
   </div>
 
-  <SectionHeading icon="school" title={ui.cv.conocimientos} />
+  <SectionHeading id="conocimientos" icon="school" title={ui.cv.conocimientos} />
   <div class="knowledge" data-reveal>
     {knowledge.map((group) => <KnowledgeGroup group={group} />)}
   </div>
 
-  <SectionHeading icon="cert" title={ui.cv.certificados} count={totalCerts} />
+  <SectionHeading id="certificados" icon="cert" title={ui.cv.certificados} count={totalCerts} />
   {certGroups.map((g) => <CertGroupSection group={g} />)}
 
   <style>

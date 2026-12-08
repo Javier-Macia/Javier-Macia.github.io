@@ -33,7 +33,7 @@
   role: Programador informático
   icon: dev
   periods:
-    - { start: 2024-04, end: 2024-11 }
+    - { start: 2024-04, end: 2025-02 }
   skills: [WordPress, PHP, JavaScript, HTML, CSS, MySQL]
   achievements:
     - { icon: voice,  text: "Único informático en la empresa, liderando el desarrollo técnico." }
@@ -47,7 +47,7 @@
   role: Becario
   logo: parquecientifico.png
   periods:
-    - { start: 2021-05, end: 2022-10 }
+    - { start: 2021-05, end: 2021-10 }
     - { start: 2023-06, end: 2023-10 }
   skills: [Drupal 7, HTML, CSS]
   achievements:

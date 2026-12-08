@@ -16,7 +16,7 @@ export interface Ui {
     ano: string; anos: string; mes: string; meses_n: string; y: string;
   };
   paginas: Record<'inicio' | 'cv' | 'dev' | 'no_encontrada', { titulo: string; descripcion?: string }>;
-  inicio: Record<'stack_titulo' | 'escrito_titulo' | 'escrito_vacio' | 'ver_todo' | 'seguir_titulo', string>;
+  inicio: Record<'stack_titulo' | 'escrito_titulo' | 'escrito_vacio' | 'ver_todo' | 'seguir_titulo' | 'experiencia_tiempo', string>;
   posts: Record<'dev_tipo' | 'dev_cta' | 'personal_cta', string>;
   espacios: Record<string, { label: string; tagline: string }>;
   tipos: Record<string, { label: string; tagline: string }>;

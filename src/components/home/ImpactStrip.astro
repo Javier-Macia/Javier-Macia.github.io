@@ -1,0 +1,78 @@
+---
+import Icon from '../Icon.astro';
+import type { IconName } from '../../config/icons';
+
+export interface Hito {
+  icon: IconName;
+  kicker: string;
+  titulo: string;
+  detalle: string;
+  href: string;
+}
+
+interface Props { items: Hito[] }
+const { items } = Astro.props;
+---
+
+<section class="impact" aria-label="Hitos destacados" data-reveal>
+  <div class="grid">
+    {items.map((item, i) => (
+      <a class="hito doc-card u-card stagger" href={item.href} style={`--i:${i}`}>
+        <div class="top">
+          <span class="ic"><Icon name={item.icon} /></span>
+          <span class="kicker">{item.kicker}</span>
+          <span class="go" aria-hidden="true"><Icon name="arrow" /></span>
+        </div>
+        <h2>{item.titulo}</h2>
+        <p>{item.detalle}</p>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .impact { margin-block: .25rem 2.5rem; }
+  .grid { display: grid; gap: .85rem; grid-template-columns: 1fr; }
+
+  .hito {
+    display: flex; flex-direction: column; gap: .45rem;
+    padding: 1rem 1.05rem; border-radius: var(--radius);
+    color: var(--ink); text-decoration: none;
+    transition: transform var(--fast) var(--ease), border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+  }
+  .hito:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    box-shadow: var(--shadow-card);
+  }
+
+  .top { display: flex; align-items: center; gap: .5rem; }
+  .ic {
+    flex: 0 0 32px; height: 32px; border-radius: 9px;
+    display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent-ink); font-size: 1.05rem;
+  }
+  .kicker {
+    font-size: .72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--accent-ink);
+  }
+  .go {
+    margin-left: auto; color: var(--muted); font-size: .95rem;
+    transition: transform var(--fast) var(--ease), color var(--fast) var(--ease);
+  }
+  .hito:hover .go { transform: translateX(3px); color: var(--accent-ink); }
+
+  h2 { margin: .15rem 0 0; font-size: 1rem; font-weight: 720; line-height: 1.25; text-wrap: balance; }
+  p { margin: 0; font-size: .85rem; line-height: 1.48; color: var(--muted); }
+
+  @media (min-width: 560px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 980px) {
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hito, .go { transition: none; }
+    .hito:hover, .hito:hover .go { transform: none; }
+  }
+</style>

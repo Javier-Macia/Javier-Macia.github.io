@@ -6,11 +6,12 @@ interface Props {
   icon: IconName;
   title: string;
   count?: number;
+  id?: string;
 }
-const { icon, title, count } = Astro.props;
+const { icon, title, count, id } = Astro.props;
 ---
 
-<div class="sec-head" data-reveal>
+<div class="sec-head" id={id} data-reveal>
   <h2 class="sec-title">
     <span class="ic-box"><Icon name={icon} /></span>
     <span>{title}</span>
@@ -25,6 +26,7 @@ const { icon, title, count } = Astro.props;
     align-items: center;
     gap: .85rem;
     margin-block: 3.25rem 1.5rem;
+    scroll-margin-top: 6rem;
   }
   .sec-title {
     display: inline-flex;

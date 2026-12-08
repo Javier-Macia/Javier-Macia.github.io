@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
+import ImpactStrip from '../components/home/ImpactStrip.astro';
 import StackList from '../components/home/StackList.astro';
 import LatestPosts from '../components/home/LatestPosts.astro';
 import PlaceCards from '../components/home/PlaceCards.astro';
@@ -8,11 +9,15 @@ import { loadData } from '../lib/data';
 import { ui } from '../lib/ui';
 
 import type { Presentacion } from '../components/home/Hero.astro';
+import type { Hito } from '../components/home/ImpactStrip.astro';
 import type { Stack } from '../components/home/StackList.astro';
 import type { Sitio, Cierre } from '../components/home/PlaceCards.astro';
+import type { Period } from '../lib/experience-duration';
 
-interface Home { presentacion: Presentacion; stack: Stack; sitios: Sitio[]; cierre?: Cierre }
+interface Home { presentacion: Presentacion; hitos?: Hito[]; stack: Stack; sitios: Sitio[]; cierre?: Cierre }
 const home = loadData<Home>('home.yaml');
+const experience = loadData<{ periods: Period[] }[]>('cv/experience.yaml');
+const experiencePeriods = experience.flatMap((job) => job.periods ?? []);
 ---
 
 <BaseLayout
@@ -20,7 +25,8 @@ const home = loadData<Home>('home.yaml');
   description={ui.paginas.inicio.descripcion}
   section="dev"
 >
-  <Hero data={home.presentacion} />
+  <Hero data={home.presentacion} experiencePeriods={experiencePeriods} />
+  {home.hitos && home.hitos.length > 0 && <ImpactStrip items={home.hitos} />}
   <StackList data={home.stack} />
   <LatestPosts />
   <PlaceCards items={home.sitios} cierre={home.cierre} />

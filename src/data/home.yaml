@@ -8,12 +8,34 @@ presentacion:
     Construyo tu intranet o web pública. Te implemento la inteligencia artificial y te enseño a usarla en tu día a día.
   datos:
     - { icon: bolt, texto: Automatización e IA }
-    - { icon: drupal, texto: Drupal desde 2021 }
     - { icon: cv, texto: The Blue DropSense }
+    - { icon: school, texto: Ing. Informática · UMH }
     - { icon: place, texto: "Alicante, España" }
   acciones:
     - { label: Ver mi CV, url: /cv/, icon: cv, primary: true }
     - { label: Escríbeme, url: "mailto:javierms.dev@gmail.com", icon: mail }
+
+hitos:
+  - icon: cert
+    kicker: Premio PCUMH
+    titulo: FocusAI · TFG galardonado
+    detalle: App web con IA para analizar la atención en clase en tiempo real.
+    href: /cv/#formacion
+  - icon: packagist
+    kicker: Open Source
+    titulo: 3 módulos en Packagist
+    detalle: Ticket Relay, Subadmin Toolbar y Subroles para Drupal 10 y 11.
+    href: /cv/#proyectos
+  - icon: drupal
+    kicker: Trayectoria
+    titulo: 4 etapas desde 2021
+    detalle: Parque Científico UMH, GIOS, Aire Networks (FTTH) y DropSense.
+    href: /cv/#experiencia
+  - icon: brain
+    kicker: Acreditación
+    titulo: Experto Drupal 10 e IA
+    detalle: Forcontu Back End, Saturdays.AI, Claude Academy y Cisco.
+    href: /cv/#certificados
 
 stack:
   grupos:

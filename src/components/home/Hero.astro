@@ -5,6 +5,7 @@ import HeroHighlights from './HeroHighlights.astro';
 import PixelPrompt from './PixelPrompt.astro';
 import type { Dato } from './HeroHighlights.astro';
 import type { IconName } from '../../config/icons';
+import type { Period } from '../../lib/experience-duration';
 
 export type { Dato };
 export interface Accion { label: string; url: string; icon: IconName; primary?: boolean }
@@ -16,8 +17,8 @@ export interface Presentacion {
   acciones: Accion[];
 }
 
-interface Props { data: Presentacion }
-const { data } = Astro.props;
+interface Props { data: Presentacion; experiencePeriods?: Period[] }
+const { data, experiencePeriods = [] } = Astro.props;
 ---
 
 <section class="hero" data-enter>
@@ -27,7 +28,7 @@ const { data } = Astro.props;
     <p class="lead r" style="--i:2">{data.lead}</p>
 
     <div class="r" style="--i:3">
-      <HeroHighlights items={data.datos} />
+      <HeroHighlights items={data.datos} experiencePeriods={experiencePeriods} />
     </div>
 
     <div class="acciones r" style="--i:4">

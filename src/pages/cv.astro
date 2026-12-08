@@ -4,6 +4,7 @@ import CvHero from '../components/cv/CvHero.astro';
 import CvAbout from '../components/cv/CvAbout.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import ExperienceItem from '../components/cv/ExperienceItem.astro';
+import EducationCard from '../components/cv/EducationCard.astro';
 import ProjectCard from '../components/cv/ProjectCard.astro';
 import CertGroupSection from '../components/cv/CertGroupSection.astro';
 import KnowledgeGroup from '../components/cv/KnowledgeGroup.astro';
@@ -11,6 +12,7 @@ import { loadData } from '../lib/data';
 import { ui } from '../lib/ui';
 
 import type { Job } from '../components/cv/ExperienceItem.astro';
+import type { Education } from '../components/cv/EducationCard.astro';
 import type { Project } from '../components/cv/ProjectCard.astro';
 import type { CertGroup } from '../components/cv/CertGroupSection.astro';
 import type { Group } from '../components/cv/KnowledgeGroup.astro';
@@ -20,6 +22,7 @@ interface Profile { nombre: string; titular: string; intro: string[]; contacto: 
 
 const profile = loadData<Profile>('cv/profile.yaml');
 const jobs = loadData<Job[]>('cv/experience.yaml');
+const education = loadData<Education[]>('cv/education.yaml');
 const projects = loadData<Project[]>('cv/projects.yaml');
 const certGroups = loadData<CertGroup[]>('cv/certificates.yaml');
 const knowledge = loadData<Group[]>('cv/knowledge.yaml');
@@ -48,6 +51,11 @@ const currentJob = jobs.find((j) => j.periods.some((p) => p.end === null));
     {jobs.map((job) => <ExperienceItem job={job} />)}
   </div>
 
+  <SectionHeading icon="institution" title={ui.cv.formacion ?? 'Formación'} />
+  <div class="education">
+    {education.map((item) => <EducationCard item={item} />)}
+  </div>
+
   <SectionHeading icon="dev" title={ui.cv.proyectos ?? 'Proyectos'} count={projects.length} />
   <div class="projects">
     {projects.map((project) => <ProjectCard project={project} />)}
@@ -63,6 +71,7 @@ const currentJob = jobs.find((j) => j.periods.some((p) => p.end === null));
 
   <style>
     .timeline { margin-top: 1.5rem; }
+    .education { display: grid; gap: 1.25rem; }
     .projects { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
     .knowledge { display: grid; gap: 1.75rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 

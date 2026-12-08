@@ -1,6 +1,7 @@
 ---
 import Icon from '../Icon.astro';
 import CertificateCard from './CertificateCard.astro';
+import BadgeTile from './BadgeTile.astro';
 import { fechaOrden } from '../../lib/dates';
 import type { Certificate } from './CertificateCard.astro';
 import type { IconName } from '../../config/icons';
@@ -8,12 +9,14 @@ import type { IconName } from '../../config/icons';
 export interface CertGroup {
   grupo: string;
   icon: IconName;
+  layout?: 'cards' | 'badges';
   items: Certificate[];
 }
 interface Props { group: CertGroup }
 const { group } = Astro.props;
 const sorted = [...group.items].sort((a, b) => fechaOrden(b.fecha) - fechaOrden(a.fecha));
-const allCompact = sorted.every((c) => !c.descripcion);
+const isBadges = group.layout === 'badges';
+const allCompact = !isBadges && sorted.every((c) => !c.descripcion);
 ---
 
 <section class="certgroup" data-reveal>
@@ -22,8 +25,8 @@ const allCompact = sorted.every((c) => !c.descripcion);
     <span class="gcount">{sorted.length}</span>
   </header>
 
-  <div class:list={['certs', { grid2: allCompact }]}>
-    {sorted.map((cert) => <CertificateCard cert={cert} />)}
+  <div class:list={['certs', { grid2: allCompact, badges: isBadges }]}>
+    {sorted.map((cert) => isBadges ? <BadgeTile cert={cert} /> : <CertificateCard cert={cert} />)}
   </div>
 </section>
 
@@ -37,7 +40,14 @@ const allCompact = sorted.every((c) => !c.descripcion);
     padding: .1rem .5rem; border-radius: 99px; background: var(--accent-soft); color: var(--accent-ink);
   }
   .certs { display: grid; gap: 1rem; }
+  .certs.badges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+  @media (min-width: 640px) {
+    .certs.badges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   @media (min-width: 720px) {
     .certs.grid2 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 920px) {
+    .certs.badges { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 </style>

@@ -8,6 +8,7 @@ export interface Spin3DOptions {
   stage?: HTMLElement;
   interactive?: boolean;
   hoverTilt?: boolean;
+  introSpin?: boolean;
   baseSpeed?: number;
   boost?: number;
   maxSpeed?: number;
@@ -177,6 +178,17 @@ export function mountSpin3D(target: HTMLElement, opts: Spin3DOptions = {}): void
     keyDir *= -1;
     opts.onHit?.();
   });
+
+  if (opts.introSpin && !reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      if (grabbed || speed > 0) return;
+      startSpin(0, 1, 270);
+      window.setTimeout(() => { if (!grabbed && speed > 0) beginHoming(); }, 850);
+    }, { threshold: 0.35 });
+    io.observe(stage);
+  }
 }
 
 export function mountAllSpin3D(root: ParentNode = document): void {

@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import { ui, t } from '../../lib/ui';
+import Icon from '../Icon.astro';
+import ActionButton from '../ui/ActionButton.astro';
+
+export interface TfgAward { title: string; url: string }
+export interface Tfg {
+  title: string;
+  description?: string;
+  url: string;
+  image?: string;
+  awards?: TfgAward[];
+}
+export interface Education {
+  degree: string;
+  institution: string;
+  logo?: string;
+  period: string;
+  tfg?: Tfg;
+}
+
+interface Props { item: Education }
+const { item } = Astro.props;
+---
+
+<article class="edu doc-card" data-reveal>
+  <header class="edu-head">
+    <div class="edu-id">
+      <div class="edu-logo">
+        {item.logo
+          ? <Image src={`/assets/img/logos/${item.logo}`} alt={t(ui.cv.logo_alt, { label: item.institution })} width={46} height={46} loading="eager" decoding="async" />
+          : <Icon name="institution" />}
+      </div>
+      <div>
+        <h3>{item.degree}</h3>
+        <p class="inst">{item.institution}</p>
+      </div>
+    </div>
+    <span class="period">{item.period}</span>
+  </header>
+
+  {item.tfg && (
+    <div class="tfg">
+      {item.tfg.image && (
+        <a class="tfg-media" href={item.tfg.url} target="_blank" rel="noopener noreferrer" aria-label={`Ver mi TFG completo en DSpace UMH: ${item.tfg.title}`}>
+          <img
+            src={item.tfg.image}
+            alt={`Captura real de FocusAI, la aplicación de mi TFG`}
+            width="640"
+            height="360"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      )}
+      <div class="tfg-body">
+        <span class="tfg-tag">Mi Trabajo de Fin de Grado</span>
+        <h4>{item.tfg.title}</h4>
+        {item.tfg.description && <p class="tfg-desc">{item.tfg.description}</p>}
+
+        {item.tfg.awards && item.tfg.awards.length > 0 && (
+          <ul class="awards">
+            {item.tfg.awards.map((award) => (
+              <li>
+                <span class="aw-ic"><Icon name="cert" /></span>
+                <a href={award.url} target="_blank" rel="noopener noreferrer">
+                  <span>{award.title}</span>
+                  <Icon name="external" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div class="tfg-act">
+          <ActionButton href={item.tfg.url} label="Ver mi TFG en DSpace UMH" icon="doc" size="sm" external />
+        </div>
+      </div>
+    </div>
+  )}
+</article>
+
+<style>
+  .edu { border-radius: var(--radius); padding: 1.25rem 1.35rem; }
+  .edu-head { display: flex; flex-direction: column; gap: .75rem; align-items: flex-start; }
+  .edu-id { display: flex; gap: .85rem; align-items: center; }
+  .edu-logo {
+    flex: 0 0 46px; height: 46px; border-radius: 12px;
+    background: #fff; border: 1px solid var(--line);
+    display: grid; place-items: center; overflow: hidden; padding: 5px;
+  }
+  .edu-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .edu-logo :global(.icon) { font-size: 1.35rem; color: var(--accent); }
+
+  h3 { font-size: var(--step-1); letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+  .inst { margin: .2rem 0 0; font-size: .92rem; color: var(--muted); }
+  .period {
+    font-family: var(--mono); font-size: .78rem; padding: .2rem .65rem; border-radius: 99px;
+    font-weight: 600; background: var(--accent-soft); color: var(--accent-ink);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+
+  .tfg {
+    margin-top: 1.15rem; padding-top: 1.15rem; border-top: 1px solid var(--line);
+    display: grid; gap: 1rem; grid-template-columns: 1fr;
+  }
+  .tfg-media {
+    display: block; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--bg-deep);
+  }
+  .tfg-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s var(--ease); }
+  .tfg-media:hover img { transform: scale(1.03); }
+
+  .tfg-body { display: flex; flex-direction: column; gap: .6rem; }
+  .tfg-tag {
+    align-self: flex-start; font-size: .74rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--accent-ink);
+  }
+  h4 { margin: 0; font-size: 1.02rem; line-height: 1.35; text-wrap: balance; }
+  .tfg-desc { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+
+  .awards { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; gap: .45rem; }
+  .awards li { display: flex; gap: .55rem; align-items: flex-start; font-size: .88rem; line-height: 1.45; }
+  .aw-ic {
+    flex: 0 0 24px; height: 24px; border-radius: 6px; margin-top: .05rem;
+    display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); font-size: .9rem;
+  }
+  .awards a { display: inline; color: var(--ink); }
+  .awards a:hover { color: var(--accent-ink); text-decoration: underline; }
+  .awards a :global(.icon) {
+    display: inline-block; vertical-align: -0.15em; margin-left: .25rem;
+    font-size: .88rem; color: var(--accent-ink);
+  }
+
+  .tfg-act { margin-top: .35rem; }
+
+  @media (min-width: 680px) {
+    .edu-head { flex-direction: row; justify-content: space-between; align-items: center; }
+    .tfg { grid-template-columns: 260px 1fr; gap: 1.25rem; align-items: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tfg-media img { transition: none; }
+    .tfg-media:hover img { transform: none; }
+  }
+</style>

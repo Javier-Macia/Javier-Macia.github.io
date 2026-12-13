@@ -1,32 +1,23 @@
 import { ui } from './ui';
+import {
+  formatearDuracion,
+  mesesTrabajados,
+  type Period,
+} from './experience-duration';
 
-export interface Period { start: string; end: string | null }
+export type { Period };
 
 const f = ui.fechas;
 
-/** "2025-03" -> "Marzo 2025" */
+/** "2025-03" -> "Marzo 2025", "2023" -> "2023" */
 export function mesLargo(iso: string): string {
   const [y, m] = String(iso).split('-').map(Number);
-  return `${f.meses[m - 1]} ${y}`;
+  return m ? `${f.meses[m - 1]} ${y}` : String(y);
 }
 
 /** Sum of all periods in months, inclusive of start and end month. */
 export function duracion(periods: Period[]): string {
-  const hoy = new Date();
-  const meses = periods.reduce((acc, p) => {
-    const [ys, ms] = String(p.start).split('-').map(Number);
-    const [ye, me] = p.end
-      ? String(p.end).split('-').map(Number)
-      : [hoy.getFullYear(), hoy.getMonth() + 1];
-    return acc + (ye - ys) * 12 + (me - ms) + 1;
-  }, 0);
-
-  const a = Math.floor(meses / 12);
-  const m = meses % 12;
-  const partes: string[] = [];
-  if (a) partes.push(`${a} ${a > 1 ? f.anos : f.ano}`);
-  if (m) partes.push(`${m} ${m > 1 ? f.meses_n : f.mes}`);
-  return partes.join(` ${f.y} `) || `1 ${f.mes}`;
+  return formatearDuracion(mesesTrabajados(periods), f);
 }
 
 /** "Marzo 2025 - Actualidad"; several periods joined with " · ". */

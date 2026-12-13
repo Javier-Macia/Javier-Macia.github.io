@@ -1,0 +1,18 @@
+# Academic background, newest first.
+- degree: Grado en Ingeniería Informática en Tecnologías de la Información
+  institution: Universidad Miguel Hernández de Elche (UMH)
+  logo: umh.png
+  period: "2020 – 2025"
+  tfg:
+    title: Desarrollo de una aplicación para el control de la atención (FocusAI)
+    description: >-
+      Creé FocusAI, una aplicación web con inteligencia artificial para analizar
+      la atención en clase en tiempo real. Este proyecto fue premiado por el
+      Parque Científico de la UMH:
+    url: https://dspace.umh.es/entities/publication/f1e6cf72-c335-4f16-b416-7fb7940ce1f2
+    image: /assets/img/cv/tfg-focusai.png
+    awards:
+      - title: Anuncio de ganadores del programa Emprende TFG & TFM en Comunicación UMH
+        url: https://comunicacion.umh.es/2025/11/27/el-pcumh-anuncia-los-ganadores-de-la-segunda-convocatoria-del-programa-emprende-tfg-tfm/
+      - title: Crónica de la gala de premiados en la web del Parque Científico UMH
+        url: https://parquecientificoumh.es/es/noticias/gala-premiados-15a-maraton-umh-12a-santander-x-explorer-y-programa-tfg-tfm

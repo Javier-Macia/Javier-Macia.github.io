@@ -1,6 +1,7 @@
 ---
 import SectionHeading from '../ui/SectionHeading.astro';
 import StackCategory from './StackCategory.astro';
+import { ECOSYSTEMS } from '../../lib/stack-data';
 import { ui } from '../../lib/ui';
 import type { Tec } from './StackCategory.astro';
 
@@ -9,21 +10,115 @@ export interface Stack { grupos: { grupo: string; items: Tec[] }[] }
 
 interface Props { data: Stack }
 const { data } = Astro.props;
+const idleTitle = '20 tecnologías conectadas en 3 capas';
+const idleSub = 'Elige un ecosistema real arriba o pulsa cualquier tecnología para trazar su arquitectura y ver dónde la aplico en mi CV.';
 ---
 
-<section class="stack">
-  <SectionHeading icon="terminal" title={ui.inicio.stack_titulo} />
+<section class="stack" id="stack">
+  <SectionHeading icon="terminal" title={ui.inicio.stack_titulo} index="01" />
 
-  <div class="grupos" data-reveal>
-    {data.grupos.map((g, gi) => (
-      <StackCategory grupo={g.grupo} items={g.items} offset={gi * 5} />
-    ))}
+  <div class="constellation" data-constellation data-reveal>
+    <div class="lens-bar" role="toolbar" aria-label="Filtrar por ecosistema real del CV">
+      <button type="button" class="lens-btn is-on" data-lens="" aria-pressed="true">Todo el mapa</button>
+      {ECOSYSTEMS.map((eco) => (
+        <button type="button" class="lens-btn" data-lens={eco.id} aria-pressed="false">{eco.label}</button>
+      ))}
+    </div>
+
+    <div class="board">
+      <svg class="wires" data-wires aria-hidden="true"></svg>
+      <div class="grupos">
+        {data.grupos.map((g, gi) => (
+          <StackCategory grupo={g.grupo} items={g.items} offset={gi * 6} />
+        ))}
+      </div>
+    </div>
+
+    <div class="inspector" aria-live="polite">
+      <div class="ro-copy">
+        <strong data-ro-title data-idle-title={idleTitle}>{idleTitle}</strong>
+        <p data-ro-sub data-idle-sub={idleSub}>{idleSub}</p>
+      </div>
+      <div class="ro-peers" data-ro-peers></div>
+    </div>
   </div>
 </section>
 
+<script>
+  import { mountStackConstellation } from '../../lib/stack-constellation';
+  document.querySelectorAll<HTMLElement>('[data-constellation]').forEach(mountStackConstellation);
+</script>
+
 <style>
-  .grupos { display: grid; gap: 1.75rem; }
-  @media (min-width: 740px) {
-    .grupos { grid-template-columns: 1fr 1.15fr; gap: 2.5rem; align-items: start; }
+  .constellation { display: flex; flex-direction: column; gap: 1.15rem; }
+
+  .lens-bar {
+    display: flex; flex-wrap: wrap; gap: .42rem;
+  }
+  .lens-btn {
+    min-height: 36px; padding: .35rem .8rem;
+    border-radius: 99px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--muted);
+    font-family: var(--font); font-size: .82rem; font-weight: 650;
+    cursor: var(--cursor-pointer, pointer); touch-action: manipulation;
+    transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease), color var(--fast) var(--ease);
+  }
+  .lens-btn:hover { border-color: var(--accent); color: var(--ink); }
+  .lens-btn.is-on {
+    border-color: var(--accent-fill);
+    background: var(--accent-fill);
+    color: var(--accent-on-fill);
+  }
+
+  .board { position: relative; padding-bottom: 18px; }
+  .wires {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1; overflow: visible;
+  }
+  .wires :global(.wire-group) {
+    animation: wire-in .2s var(--ease) both;
+    animation-delay: calc(var(--wi, 0) * 18ms);
+  }
+  .wires :global(.wire-halo) {
+    fill: none; stroke: var(--bg); stroke-width: 5;
+    stroke-linecap: round; stroke-linejoin: round; opacity: .85;
+  }
+  .wires :global(.wire-line) {
+    fill: none; stroke: var(--accent); stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .wires :global(.wire-port) {
+    fill: var(--surface); stroke: var(--accent-fill); stroke-width: 2;
+  }
+
+  .grupos { position: relative; display: grid; gap: 1.55rem; }
+
+  .inspector {
+    position: relative; z-index: 3;
+    display: flex; flex-direction: column; gap: .6rem;
+    padding: .9rem 1.05rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .ro-copy { display: flex; flex-direction: column; gap: .2rem; }
+  .ro-copy strong { font-family: var(--font-display); font-size: .98rem; font-weight: 760; color: var(--ink); }
+  .ro-copy p { margin: 0; font-size: .86rem; line-height: 1.45; color: var(--muted); }
+
+  .ro-peers { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .ro-peers:empty { display: none; }
+  .ro-peers :global(.ro-pill) {
+    min-height: 30px; padding: .18rem .6rem;
+    border-radius: 7px; border: 1px solid var(--line);
+    background: var(--code-bg); color: var(--accent-ink);
+    font-family: var(--mono); font-size: .76rem; font-weight: 700;
+    cursor: var(--cursor-pointer, pointer); touch-action: manipulation;
+    transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease);
+  }
+  .ro-peers :global(.ro-pill:hover) { border-color: var(--accent); background: var(--accent-soft); }
+
+  @keyframes wire-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .wires :global(.wire-group), .lens-btn { animation: none; transition: none; }
   }
 </style>

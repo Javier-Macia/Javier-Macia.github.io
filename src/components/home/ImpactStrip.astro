@@ -1,0 +1,99 @@
+---
+import Icon from '../Icon.astro';
+import ImpactExhibits from './ImpactExhibits.astro';
+import type { IconName } from '../../config/icons';
+import '../../styles/impact-bento.css';
+
+export interface Hito {
+  icon: IconName;
+  kicker: string;
+  titulo: string;
+  detalle: string;
+  href: string;
+}
+
+interface Props { items: Hito[] }
+const { items } = Astro.props;
+
+const switches = [
+  { label: 'FocusAI', meta: 'TFG premiado', cta: 'Ver formación en CV', noTrans: true },
+  { label: 'Packagist', meta: '3 módulos OSS', cta: 'Ver módulos en CV', noTrans: true },
+  { label: 'Trayectoria', meta: '2021 — Hoy', cta: 'Ver experiencia en CV', noTrans: false },
+];
+---
+
+<section class="ks-section" id="hitos" aria-label="Hitos destacados" data-ks-root data-reveal>
+  <div class="ks-layout">
+    <div class="ks-console">
+      <div class="ks-pad" role="tablist" aria-label="Seleccionar hito" data-ks-pad>
+        <span class="ks-sled" data-ks-sled aria-hidden="true"></span>
+        {items.map((item, i) => {
+          const sw = switches[i];
+          return (
+            <button
+              type="button"
+              role="tab"
+              id={`ks-tab-${i}`}
+              class:list={['ks-key', i === 0 && 'is-active']}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              aria-controls={`ks-panel-${i}`}
+              tabindex={i === 0 ? 0 : -1}
+              data-ks-tab={i}
+            >
+              <span class="ks-key-ic" aria-hidden="true"><Icon name={item.icon} /></span>
+              <span class="ks-key-txt">
+                <strong translate={sw?.noTrans ? 'no' : undefined}>{sw?.label ?? item.kicker}</strong>
+                <span>{sw?.meta ?? ''}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <p class="ks-hint" aria-hidden="true">Desliza la placa o pulsa una tecla</p>
+    </div>
+
+    <div class="ks-stage">
+      <div class="ks-stack" data-ks-stack>
+        {items.map((item, i) => (
+          <article
+            role="tabpanel"
+            id={`ks-panel-${i}`}
+            aria-labelledby={`ks-tab-${i}`}
+            class:list={['ks-plate', i === 0 && 'is-active']}
+            data-ks-plate={i}
+            style={`--depth:${i};z-index:${items.length - i}`}
+            inert={i !== 0 ? true : undefined}
+          >
+            <div class="plate-head">
+              <h2>{item.titulo}</h2>
+              <p>{item.detalle}</p>
+            </div>
+
+            <ImpactExhibits index={i} />
+
+            <div class="plate-foot">
+              <a class="plate-cta" href={item.href}>
+                <span>{switches[i]?.cta ?? 'Ver en CV'}</span>
+                <span class="plate-arrow" aria-hidden="true"><Icon name="arrow" /></span>
+              </a>
+              <button
+                type="button"
+                class="plate-cycle"
+                data-ks-next
+                aria-label="Pasar a la siguiente placa"
+              >
+                <span class="plate-num" translate="no">{i + 1}/{items.length}</span>
+                <span aria-hidden="true"><Icon name="refresh" /></span>
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountBentoPhysics } from '../../lib/bento-physics';
+  document.querySelectorAll<HTMLElement>('[data-ks-root]').forEach(mountBentoPhysics);
+</script>

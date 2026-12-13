@@ -27,8 +27,7 @@ export function createPopPlayer(srcUrl: string, volume = 0.45): () => void {
     return loadPromise;
   };
 
-  // Preload and decode upfront so Web Audio plays the full 157ms sample without HTMLAudioElement clipping.
-  load();
+  // Lazy-load and decode on first pop so /blog/ visits without clicks avoid audio overhead.
 
   return () => {
     if (!AudioCtx) return;

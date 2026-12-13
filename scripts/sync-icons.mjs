@@ -58,6 +58,11 @@ for (const [alias, file, kind] of wanted) {
   written.add(`${alias}.svg`);
 }
 
+for (const [alias, file] of Object.entries(parse('CUSTOM_ICONS'))) {
+  if (!existsSync(resolve(out, `${file}.svg`))) { missing.push(`${alias} -> custom/${file}.svg`); continue; }
+  written.add(`${alias}.svg`);
+}
+
 // Borra los que ya no estén en el registro, para que src/icons/ no acumule basura.
 for (const f of await readdir(out)) {
   if (f.endsWith('.svg') && !written.has(f)) { await unlink(resolve(out, f)); console.log(`  - ${f} (fuera del registro)`); }

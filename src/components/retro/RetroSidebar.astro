@@ -54,12 +54,22 @@ const s = ui.blog.sidebar;
   (function () {
     var el = document.getElementById('r-visits');
     if (!el || !window.fetch) return;
-    fetch('https://javierms.goatcounter.com/counter/TOTAL.json')
+    var KEY = 'r-visits-cache';
+    try {
+      var cached = sessionStorage.getItem(KEY);
+      if (cached) { el.textContent = cached; return; }
+    } catch (_) {}
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 4000) : 0;
+    fetch('https://javierms.goatcounter.com/counter/TOTAL.json', ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data || !data.count) return;
-        el.textContent = String(data.count).replace(/\D/g, '').padStart(6, '0').slice(-6);
+        var val = String(data.count).replace(/\D/g, '').padStart(6, '0').slice(-6);
+        el.textContent = val;
+        try { sessionStorage.setItem(KEY, val); } catch (_) {}
       })
-      .catch(function () {});
+      .catch(function () {})
+      .finally(function () { if (tid) clearTimeout(tid); });
   })();
 </script>

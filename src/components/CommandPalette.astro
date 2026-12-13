@@ -1,0 +1,106 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div class="cmdk-overlay" data-cmdk-dialog role="dialog" aria-modal="true" aria-label="Paleta de comandos" hidden>
+  <div class="cmdk-box">
+    <div class="cmdk-head">
+      <Icon name="search" />
+      <input
+        type="text"
+        class="cmdk-input"
+        data-cmdk-input
+        placeholder="Ir a una sección o ejecutar acción…"
+        aria-label="Buscar comando o página"
+        autocomplete="off"
+      />
+      <kbd class="esc">ESC</kbd>
+    </div>
+
+    <div class="cmdk-list" role="listbox">
+      <a class="cmdk-item" data-cmdk-item data-search="inicio home portada" href="/">
+        <Icon name="home" /><span>Inicio</span><kbd>/</kbd>
+      </a>
+      <a class="cmdk-item" data-cmdk-item data-search="cv curriculum experiencia certificados" href="/cv/">
+        <Icon name="cv" /><span>Mi CV</span><kbd>/cv/</kbd>
+      </a>
+      <a class="cmdk-item" data-cmdk-item data-search="blog tecnico dev drupal php ia" href="/dev/">
+        <Icon name="dev" /><span>Blog técnico</span><kbd>/dev/</kbd>
+      </a>
+      <a class="cmdk-item" data-cmdk-item data-search="blog personal diario retro" href="/blog/">
+        <Icon name="personal" /><span>Blog personal</span><kbd>/blog/</kbd>
+      </a>
+      <a class="cmdk-item" data-cmdk-item data-search="libro firmas guestbook" href="/libro-de-firmas/">
+        <Icon name="forum" /><span>Libro de firmas</span><kbd>/libro-de-firmas/</kbd>
+      </a>
+
+      <button type="button" class="cmdk-item" data-cmdk-item data-action="theme" data-search="tema oscuro claro dark light">
+        <Icon name="moon" /><span>Cambiar tema (claro / oscuro)</span><kbd>Tema</kbd>
+      </button>
+      <button type="button" class="cmdk-item" data-cmdk-item data-action="copy-email" data-email="javierms.dev@gmail.com" data-search="email correo contacto copiar">
+        <Icon name="copy" /><span>Copiar correo electrónico</span><kbd data-cmdk-note>javierms.dev@gmail.com</kbd>
+      </button>
+    </div>
+
+    <p class="cmdk-empty" data-cmdk-empty hidden>Sin resultados.</p>
+  </div>
+</div>
+
+<script>
+  import { mountCommandPalette } from '../lib/command-palette';
+  const dlg = document.querySelector<HTMLElement>('[data-cmdk-dialog]');
+  if (dlg) mountCommandPalette(dlg);
+</script>
+
+<style>
+  .cmdk-overlay[hidden] { display: none; }
+  .cmdk-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: min(14vh, 110px) .75rem 1rem;
+    background: rgba(5, 10, 13, .45);
+    backdrop-filter: blur(4px);
+  }
+  .cmdk-box {
+    width: min(540px, 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 24px 60px -16px rgba(5, 10, 13, .38);
+    overflow: hidden;
+  }
+  .cmdk-head {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .75rem .95rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .cmdk-input {
+    flex: 1; min-width: 0; border: 0; background: transparent;
+    color: var(--ink); font-family: var(--font); font-size: .98rem;
+    outline: none;
+  }
+  .cmdk-list { display: grid; padding: .45rem; max-height: 55vh; overflow-y: auto; }
+  .cmdk-item {
+    display: flex; align-items: center; gap: .7rem;
+    width: 100%; min-height: 44px; padding: .5rem .75rem;
+    border: 0; border-radius: 9px; background: transparent;
+    color: var(--ink); font-family: var(--font); font-size: .92rem; font-weight: 520;
+    text-align: left; text-decoration: none; cursor: var(--cursor-pointer, pointer);
+  }
+  .cmdk-item :global(.icon) { color: var(--accent-ink); font-size: 1.15rem; }
+  .cmdk-item kbd, .esc {
+    margin-left: auto; padding: .15rem .45rem; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--bg);
+    font-family: var(--mono); font-size: .74rem; color: var(--muted);
+  }
+  .cmdk-item:hover, .cmdk-item.is-selected {
+    background: var(--accent-soft); color: var(--accent-ink); text-decoration: none;
+  }
+  .cmdk-empty { margin: 0; padding: 1.25rem; text-align: center; color: var(--muted); font-size: .9rem; }
+</style>

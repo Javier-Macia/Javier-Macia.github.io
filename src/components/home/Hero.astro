@@ -3,8 +3,11 @@ import ActionButton from '../ui/ActionButton.astro';
 import HeroPortrait from './HeroPortrait.astro';
 import HeroHighlights from './HeroHighlights.astro';
 import PixelPrompt from './PixelPrompt.astro';
+import KineticName from './KineticName.astro';
+import LiveStatus from './LiveStatus.astro';
 import type { Dato } from './HeroHighlights.astro';
 import type { IconName } from '../../config/icons';
+import type { Period } from '../../lib/experience-duration';
 
 export type { Dato };
 export interface Accion { label: string; url: string; icon: IconName; primary?: boolean }
@@ -16,18 +19,19 @@ export interface Presentacion {
   acciones: Accion[];
 }
 
-interface Props { data: Presentacion }
-const { data } = Astro.props;
+interface Props { data: Presentacion; experiencePeriods?: Period[] }
+const { data, experiencePeriods = [] } = Astro.props;
 ---
 
-<section class="hero" data-enter>
+<section class="hero" id="inicio" data-enter>
   <div class="texto">
-    <h1 class="mask-line" style="--i:0"><span>{data.nombre}</span></h1>
+    <LiveStatus />
+    <KineticName text={data.nombre} />
     <p class="rol r" style="--i:1">{data.rol}</p>
     <p class="lead r" style="--i:2">{data.lead}</p>
 
     <div class="r" style="--i:3">
-      <HeroHighlights items={data.datos} />
+      <HeroHighlights items={data.datos} experiencePeriods={experiencePeriods} />
     </div>
 
     <div class="acciones r" style="--i:4">
@@ -38,6 +42,7 @@ const { data } = Astro.props;
   </div>
 
   <div class="retrato" style="--i:1">
+    <span class="orbit-ring" aria-hidden="true"></span>
     <PixelPrompt />
     <HeroPortrait nombre={data.nombre} size="lg" interactive />
   </div>
@@ -74,6 +79,19 @@ const { data } = Astro.props;
 
   .acciones { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.85rem; }
   .retrato { position: relative; justify-self: center; margin-top: 2rem; }
+  .orbit-ring {
+    position: absolute; inset: -16px; z-index: -1; border-radius: 50%;
+    border: 1px dashed rgba(var(--accent-rgb), .32);
+    pointer-events: none;
+    animation: orbit-spin 26s linear infinite;
+  }
+  .orbit-ring::after {
+    content: ''; position: absolute; top: -3.5px; left: 50%;
+    width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .2);
+  }
+  @keyframes orbit-spin { to { transform: rotate(360deg); } }
 
   @keyframes rule-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes portrait-in {
@@ -86,14 +104,16 @@ const { data } = Astro.props;
     .hero {
       grid-template-columns: 1fr auto;
       gap: 3.75rem;
-      min-height: calc(100svh - var(--header-h) - 3.5rem);
       padding-block: 1.5rem 2.5rem;
     }
     .retrato { justify-self: end; order: 2; margin-top: 0; }
     .texto { order: 1; }
   }
+  @media (min-width: 960px) {
+    .hero { min-height: min(640px, calc(100svh - var(--header-h) - 3.5rem)); }
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-enter] .retrato, .rol::before { animation: none; }
+    [data-enter] .retrato, .rol::before, .orbit-ring { animation: none; }
   }
 </style>

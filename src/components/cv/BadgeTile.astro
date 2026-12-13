@@ -1,0 +1,54 @@
+---
+import { mesLargo } from '../../lib/dates';
+import Icon from '../Icon.astro';
+import Badge3D from './Badge3D.astro';
+import type { Certificate } from './CertificateCard.astro';
+
+interface Props { cert: Certificate }
+const { cert } = Astro.props;
+const year = cert.fecha?.slice(0, 4) ?? '';
+---
+
+<article class="badge-item">
+  <Badge3D
+    src={cert.imagen}
+    alt={cert.titulo}
+    backLabel={cert.emisor ?? 'VERIFICADO'}
+    backSub={year}
+    theme={cert.tema}
+    width={cert.ancho ?? 240}
+    height={cert.alto ?? 240}
+    size="md"
+  />
+
+  <div class="meta">
+    <h4>{cert.titulo}</h4>
+    {cert.fecha && <span class="date">{mesLargo(cert.fecha)}</span>}
+    <a
+      class="verify"
+      href={cert.enlace.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>{cert.enlace.label}</span>
+      <Icon name="external" />
+    </a>
+  </div>
+</article>
+
+<style>
+  .badge-item {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    gap: .95rem; padding: .75rem .5rem 1rem;
+  }
+  .meta { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+  h4 { margin: 0; font-size: .98rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+  .date { font-family: var(--mono); font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .verify {
+    margin-top: .2rem; padding: .35rem .55rem; min-height: 36px;
+    display: inline-flex; align-items: center; gap: .25rem;
+    font-size: .8rem; font-weight: 600; color: var(--accent-ink); border-radius: 8px;
+  }
+  .verify:hover { text-decoration: underline; }
+  .verify :global(.icon) { font-size: .86rem; }
+</style>

@@ -76,8 +76,8 @@ const slices = interactive ? Array.from({ length: 19 }, (_, i) => -4.5 + i * 0.5
     border-radius: 56px 18px 68px 22px; transform-style: preserve-3d;
     transition: transform .25s var(--ease); will-change: transform;
   }
-  .hit-btn { cursor: grab; touch-action: none; user-select: none; font: inherit; color: inherit; }
-  .hit-btn:active { cursor: grabbing; }
+  .hit-btn { cursor: var(--cursor-grab, grab); touch-action: none; user-select: none; font: inherit; color: inherit; }
+  .hit-btn:active { cursor: var(--cursor-grabbing, grabbing); }
   .edge-slice {
     position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
     background: linear-gradient(135deg, #cbd5e1, #64748b 45%, #94a3b8 70%, #475569);

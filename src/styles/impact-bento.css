@@ -1,0 +1,132 @@
+/* Mobile-first tactile kinetic deck and mechanical switchboard for Home highlights.
+   Single elevation per surface; zero idle motion.
+   Related: @src/components/home/ImpactStrip.astro @src/lib/bento-physics.ts */
+
+.ks-section { margin-block: .75rem 3.5rem; }
+.ks-layout { display: grid; gap: 1.15rem; grid-template-columns: minmax(0, 1fr); }
+
+/* Recessed 3-key mechanical keypad (border elevation only, no drop shadow). */
+.ks-console { display: flex; flex-direction: column; gap: .55rem; }
+.ks-pad {
+  position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35rem; padding: .35rem; border-radius: var(--radius);
+  border: 1px solid var(--line); background: var(--bg-deep);
+}
+
+/* Spring-driven physical active sled (shadow elevation only, no border). */
+.ks-sled {
+  position: absolute; top: 0; left: 0;
+  width: var(--sled-w, 0px); height: var(--sled-h, 0px);
+  border-radius: var(--radius-sm); background: var(--surface);
+  box-shadow: 0 3px 10px -2px rgba(5, 10, 13, .14), 0 1px 2px rgba(5, 10, 13, .08);
+  transform: translate3d(var(--sled-x, 0px), var(--sled-y, 0px), 0);
+  pointer-events: none; opacity: 0; will-change: transform;
+}
+.ks-pad.is-measured .ks-sled { opacity: 1; }
+[data-theme="dark"] .ks-sled {
+  background: var(--subtle);
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, .55), 0 1px 2px rgba(0, 0, 0, .35);
+}
+
+.ks-key {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .35rem;
+  min-height: 58px; padding: .5rem .35rem; border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: var(--muted); font-family: var(--font); text-align: center;
+  cursor: var(--cursor-pointer, pointer); touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: color var(--fast) var(--ease), transform .12s var(--ease);
+}
+.ks-key:hover, .ks-key.is-active { color: var(--ink); }
+.ks-key:active { transform: scale(.975); }
+.ks-pad:not(.is-measured) .ks-key.is-active { background: var(--surface); }
+
+.ks-key-ic {
+  flex: 0 0 28px; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--accent-soft) 70%, transparent);
+  color: var(--accent-ink); font-size: .96rem;
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.ks-key.is-active .ks-key-ic { background: var(--accent-fill); color: var(--accent-on-fill); }
+
+.ks-key-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.ks-key-txt strong { font-family: var(--font-display); font-size: .84rem; font-weight: 760; color: var(--ink); }
+.ks-key-txt span { display: none; font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ks-hint { margin: 0; padding-inline: .25rem; font-size: .78rem; color: var(--muted); }
+
+/* Stacked physical specimen plates (shadow elevation only, no 1px outer ghost border). */
+.ks-stage { position: relative; padding-bottom: 18px; }
+.ks-stack { display: grid; grid-template-columns: minmax(0, 1fr); perspective: 1100px; }
+
+.ks-plate {
+  grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between;
+  gap: 1.05rem; padding: 1.3rem 1.2rem 1.15rem; border-radius: var(--radius);
+  background: color-mix(in srgb, var(--subtle) calc(var(--depth, 0) * 38%), var(--surface));
+  color: var(--ink);
+  box-shadow: 0 2px 5px rgba(5, 10, 13, .08), 0 16px 32px -12px rgba(5, 10, 13, .18);
+  transform-origin: 50% 90%;
+  transform:
+    translate3d(var(--drag-x, 0px), calc(var(--depth, 0) * 9px - var(--lift, 0) * 6px), 0)
+    scale(calc(1 - var(--depth, 0) * .04 + var(--lift, 0) * .026))
+    rotate(var(--drag-rot, 0deg)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  opacity: calc(1 - var(--depth, 0) * .14);
+  touch-action: pan-y; -webkit-tap-highlight-color: transparent; will-change: transform;
+  transition: transform .38s var(--ease), opacity .28s var(--ease),
+              background-color .28s var(--ease), box-shadow .28s var(--ease);
+}
+[data-theme="dark"] .ks-plate {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .45), 0 18px 38px -12px rgba(0, 0, 0, .65);
+}
+.ks-plate.is-active { cursor: grab; opacity: 1; }
+.ks-plate.is-physics { transition: opacity .25s var(--ease), background-color .25s var(--ease); }
+.ks-plate.is-dragging {
+  cursor: grabbing; user-select: none;
+  box-shadow: 0 8px 18px rgba(5, 10, 13, .14), 0 26px 48px -12px rgba(44, 123, 176, .28);
+}
+.ks-plate:not(.is-active) { pointer-events: none; }
+.ks-plate:not(.is-active) > * { visibility: hidden; }
+
+.plate-head h2 { margin: 0 0 .35rem; font-size: clamp(1.22rem, 4.4vw, 1.48rem); font-weight: 800; }
+.plate-head p { margin: 0; font-size: .92rem; line-height: 1.55; color: var(--muted); max-width: 54ch; }
+
+.plate-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .75rem; padding-top: .85rem; border-top: 1px solid var(--line);
+}
+.plate-cta {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .45rem .9rem;
+  border-radius: var(--radius-sm); background: var(--accent-fill); color: var(--accent-on-fill);
+  font-size: .88rem; font-weight: 650; text-decoration: none;
+  transition: background var(--fast) var(--ease), transform .14s var(--ease);
+}
+.plate-cta:hover { background: var(--accent-fill-hover); color: var(--accent-on-fill); text-decoration: none; }
+.plate-cta:active { transform: scale(.97); }
+.plate-arrow { display: inline-flex; transition: transform var(--fast) var(--ease); }
+.plate-cta:hover .plate-arrow { transform: translateX(3px); }
+
+.plate-cycle {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .42rem .75rem;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink);
+  font-family: var(--mono); font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  cursor: var(--cursor-pointer, pointer); touch-action: manipulation;
+  transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), transform .12s var(--ease);
+}
+.plate-cycle:hover { border-color: var(--accent); color: var(--accent-ink); }
+.plate-cycle:active { transform: scale(.95); }
+
+@media (min-width: 560px) {
+  .ks-key { flex-direction: row; text-align: left; gap: .6rem; padding: .55rem .7rem; }
+  .ks-key-ic { flex-basis: 32px; width: 32px; height: 32px; font-size: 1rem; }
+  .ks-key-txt strong { font-size: .92rem; }
+  .ks-key-txt span { display: block; }
+}
+
+@media (min-width: 860px) {
+  .ks-layout { grid-template-columns: minmax(245px, .72fr) minmax(0, 1.28fr); gap: 1.75rem; align-items: start; }
+  .ks-pad { grid-template-columns: minmax(0, 1fr); gap: .42rem; padding: .45rem; }
+  .ks-key { min-height: 60px; padding: .65rem .85rem; }
+  .ks-plate { padding: 1.55rem 1.65rem 1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-plate, .ks-key, .plate-cta, .plate-arrow, .plate-cycle { transition: none; }
+  .ks-plate { transform: translate3d(0, calc(var(--depth, 0) * 6px), 0); }
+}

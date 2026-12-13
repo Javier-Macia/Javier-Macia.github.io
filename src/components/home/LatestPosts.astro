@@ -16,82 +16,116 @@ const todos = (
     CONTENT_TYPES.map(async (type) => {
       const entries = await getCollection(type.id as 'dev', ({ data }) => !data.draft);
       return entries.map((p) => ({
-        space: type.space,
-        title: p.data.title,
-        description: p.data.description,
-        date: p.data.date,
-        url: urlOf(type, p.id),
-        tags: p.data.tags ?? [],
-        banner: p.data.banner,
-        badge: type.label,
+        space: type.space, title: p.data.title, description: p.data.description,
+        date: p.data.date, url: urlOf(type, p.id), tags: p.data.tags ?? [],
+        banner: p.data.banner, badge: type.label,
       }));
     })
   )
-).flat();
+).flat().sort((a, b) => b.date.valueOf() - a.date.valueOf());
 
-const items = todos
-  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
-  .slice(0, limit);
+const feeds = [
+  { id: 'all', label: 'Últimas', items: todos.slice(0, limit) },
+  { id: 'dev', label: 'Desarrollo', items: todos.filter((i) => i.space === 'dev').slice(0, limit) },
+  { id: 'blog', label: 'Personal', items: todos.filter((i) => i.space === 'blog').slice(0, limit) },
+];
 
-const espacios = Object.values(SPACES).map((s) => ({
-  label: s.label,
-  href: `${s.base}/`,
-  icon: s.icon,
-}));
+const espacios = Object.values(SPACES).map((s) => ({ label: s.label, href: `${s.base}/`, icon: s.icon }));
 ---
 
-<section class="writing">
-  <SectionHeading icon="doc" title={ui.inicio.escrito_titulo} />
+<section class="writing" id="escrito">
+  <SectionHeading icon="doc" title={ui.inicio.escrito_titulo} index="03" />
 
-  {items.length === 0 ? (
-    <p class="empty">{ui.inicio.escrito_vacio}</p>
-  ) : (
-    <div class="feed" data-reveal>
-      {items.map((item, idx) =>
-        item.space === 'blog' ? (
-          <PersonalPostItem
-            title={item.title}
-            description={item.description}
-            date={item.date}
-            url={item.url}
-            badge={item.badge}
-            staggerIndex={idx}
-          />
-        ) : (
-          <DevPostItem
-            title={item.title}
-            description={item.description}
-            date={item.date}
-            url={item.url}
-            tags={item.tags}
-            banner={item.banner}
-            staggerIndex={idx}
-          />
-        )
+  <div class="seg-wrap" data-reveal>
+    <div class="segmented" role="tablist" aria-label="Filtrar publicaciones" data-post-tabs>
+      <span class="seg-pill" data-post-pill aria-hidden="true"></span>
+      {feeds.map((f, idx) => (
+        <button type="button" role="tab" class:list={['seg-btn', { 'is-selected': idx === 0 }]} data-feed-tab={f.id} aria-selected={idx === 0 ? 'true' : 'false'}>
+          {f.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  {feeds.map((f, fi) => (
+    <div class="feed-pane" data-feed-pane={f.id} hidden={fi !== 0}>
+      {f.items.length === 0 ? (
+        <p class="empty">{ui.inicio.escrito_vacio}</p>
+      ) : (
+        <div class="feed" data-reveal>
+          {f.items.map((item, idx) =>
+            item.space === 'blog' ? (
+              <PersonalPostItem title={item.title} description={item.description} date={item.date} url={item.url} badge={item.badge} staggerIndex={idx} />
+            ) : (
+              <DevPostItem title={item.title} description={item.description} date={item.date} url={item.url} tags={item.tags} banner={item.banner} staggerIndex={idx} />
+            )
+          )}
+        </div>
       )}
     </div>
-  )}
+  ))}
 
   <p class="todos" data-reveal>
     {espacios.map((e) => (
-      <a href={e.href}>
-        <Icon name={e.icon} />
-        <span>{t(ui.inicio.ver_todo, { label: e.label })}</span>
-        <Icon name="arrow" class="flecha" />
-      </a>
+      <a href={e.href}><Icon name={e.icon} /><span>{t(ui.inicio.ver_todo, { label: e.label })}</span><Icon name="arrow" class="flecha" /></a>
     ))}
   </p>
 </section>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-post-tabs]').forEach((tabs) => {
+    const pill = tabs.querySelector<HTMLElement>('[data-post-pill]');
+    const btns = Array.from(tabs.querySelectorAll<HTMLButtonElement>('[data-feed-tab]'));
+    const section = tabs.closest('.writing');
+    const panes = Array.from(section?.querySelectorAll<HTMLElement>('[data-feed-pane]') ?? []);
+
+    const move = (btn: HTMLElement) => {
+      if (!pill) return;
+      pill.style.width = `${btn.offsetWidth}px`;
+      pill.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+    };
+    const first = btns.find((b) => b.classList.contains('is-selected')) ?? btns[0];
+    if (first) move(first);
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.feedTab;
+        btns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-selected', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        move(btn);
+        panes.forEach((p) => { p.hidden = p.dataset.feedPane !== id; });
+      });
+    });
+  });
+</script>
+
 <style>
+  .seg-wrap { margin-bottom: 1.25rem; }
+  .segmented {
+    position: relative; display: inline-flex; align-items: center; gap: 2px; padding: 4px;
+    border-radius: 99px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-card);
+  }
+  .seg-pill {
+    position: absolute; top: 4px; left: 4px; height: calc(100% - 8px);
+    border-radius: 99px; background: var(--accent-fill);
+    transition: transform .32s cubic-bezier(.34, 1.56, .64, 1), width .24s var(--ease);
+  }
+  .seg-btn {
+    position: relative; z-index: 1; min-height: 36px; padding: .28rem .9rem;
+    border: 0; border-radius: 99px; background: transparent; color: var(--muted);
+    font-family: var(--mono); font-size: .78rem; font-weight: 700; cursor: var(--cursor-pointer, pointer); transition: color .18s ease;
+  }
+  .seg-btn.is-selected { color: var(--accent-on-fill); }
+  .feed-pane[hidden] { display: none; }
   .feed { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
   .empty { padding: 2rem; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
   .todos { display: flex; flex-wrap: wrap; gap: .6rem 1.75rem; margin-block: 1.5rem 0; }
   .todos a {
-    display: inline-flex; align-items: center; gap: .45rem;
-    min-height: 44px; font-size: .95rem; font-weight: 600; color: var(--accent-ink);
-    background-image: linear-gradient(currentColor, currentColor);
-    background-repeat: no-repeat; background-position: 0 100%; background-size: 0 1.5px;
+    display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-size: .95rem; font-weight: 600; color: var(--accent-ink);
+    background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 1.5px;
     transition: background-size var(--med) var(--ease);
   }
   .todos a:hover { text-decoration: none; background-size: 100% 1.5px; }
@@ -99,7 +133,7 @@ const espacios = Object.values(SPACES).map((s) => ({
   .todos a:hover :global(.flecha) { transform: translateX(4px); }
 
   @media (prefers-reduced-motion: reduce) {
-    .todos a, .todos :global(.flecha) { transition: none; }
+    .seg-pill, .seg-btn, .todos a, .todos :global(.flecha) { transition: none; }
     .todos a:hover :global(.flecha) { transform: none; }
   }
 </style>

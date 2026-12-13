@@ -1,11 +1,21 @@
 ---
 import Icon from '../Icon.astro';
 import type { IconName } from '../../config/icons';
+import { duracion } from '../../lib/dates';
+import type { DurationLabels, Period } from '../../lib/experience-duration';
+import { t, ui } from '../../lib/ui';
 
 export interface Dato { icon: IconName; texto: string }
-interface Props { items: Dato[] }
-const { items } = Astro.props;
+interface Props { items: Dato[]; experiencePeriods?: Period[] }
+const { items, experiencePeriods = [] } = Astro.props;
 const [focus, ...rest] = items;
+
+const hasExperience = experiencePeriods.length > 0;
+const { ano, anos, mes, meses_n, y } = ui.fechas;
+const durationLabels: DurationLabels = { ano, anos, mes, meses_n, y };
+const experienceText = hasExperience
+  ? t(ui.inicio.experiencia_tiempo, { duracion: duracion(experiencePeriods) })
+  : '';
 ---
 
 <div class="highlights">
@@ -17,14 +27,47 @@ const [focus, ...rest] = items;
     </div>
   )}
 
-  {rest.length > 0 && (
+  {(hasExperience || rest.length > 0) && (
     <ul class="meta-strip">
+      {hasExperience && (
+        <li>
+          <Icon name="calendar" />
+          <span
+            data-experience-duration
+            data-periods={JSON.stringify(experiencePeriods)}
+            data-labels={JSON.stringify(durationLabels)}
+            data-template={ui.inicio.experiencia_tiempo}
+          >{experienceText}</span>
+        </li>
+      )}
       {rest.map((d) => (
         <li><Icon name={d.icon} /><span>{d.texto}</span></li>
       ))}
     </ul>
   )}
 </div>
+
+<script>
+  import {
+    formatearDuracion,
+    mesesTrabajados,
+    type DurationLabels,
+    type Period,
+  } from '../../lib/experience-duration';
+
+  document.querySelectorAll<HTMLElement>('[data-experience-duration]').forEach((el) => {
+    const { periods: rawPeriods, labels: rawLabels, template } = el.dataset;
+    if (!rawPeriods || !rawLabels || !template) return;
+    try {
+      const periods = JSON.parse(rawPeriods) as Period[];
+      const labels = JSON.parse(rawLabels) as DurationLabels;
+      const next = template.replace('{duracion}', formatearDuracion(mesesTrabajados(periods), labels));
+      if (el.textContent !== next) el.textContent = next;
+    } catch {
+      // Keep build-time fallback if dataset JSON is malformed.
+    }
+  });
+</script>
 
 <style>
   .highlights { display: flex; flex-direction: column; align-items: flex-start; gap: .85rem; margin-block: 1.5rem 0; }

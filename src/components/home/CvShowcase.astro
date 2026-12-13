@@ -1,0 +1,81 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import CertCarousel3D from './CertCarousel3D.astro';
+import Icon from '../Icon.astro';
+import { loadData } from '../../lib/data';
+import type { IconName } from '../../config/icons';
+
+interface Project {
+  titulo: string;
+  subtitulo: string;
+  icon: IconName;
+  descripcion: string;
+  tecnologias: string[];
+}
+
+const projects = loadData<Project[]>('cv/projects.yaml');
+---
+
+<section class="cv-show" id="logros">
+  <SectionHeading icon="rocket" title="Proyectos y certificaciones" index="02" />
+
+  <div class="rail" data-reveal>
+    {projects.map((p, i) => (
+      <a class="cv-card doc-card card-link stagger" href="/cv/#proyectos" style={`--si:${i}`}>
+        <div class="cv-top">
+          <span class="cv-ic"><Icon name={p.icon} /></span>
+          <span class="cv-sub">{p.subtitulo}</span>
+          <span class="cv-go" aria-hidden="true"><Icon name="arrow" /></span>
+        </div>
+        <h3>{p.titulo}</h3>
+        <p>{p.descripcion}</p>
+        <ul class="cv-tech">
+          {p.tecnologias.slice(0, 3).map((tech) => (
+            <li>{tech}</li>
+          ))}
+        </ul>
+      </a>
+    ))}
+  </div>
+
+  <CertCarousel3D />
+</section>
+
+<style>
+  .rail {
+    display: flex; gap: 1rem; overflow-x: auto; padding: .25rem .15rem .85rem;
+    scroll-snap-type: x mandatory; scrollbar-width: thin;
+  }
+  .cv-card {
+    flex: 0 0 min(82vw, 310px); scroll-snap-align: start;
+    display: flex; flex-direction: column; gap: .55rem; padding: 1.15rem;
+    color: var(--ink); text-decoration: none;
+  }
+  .cv-top { display: flex; align-items: center; gap: .5rem; }
+  .cv-ic {
+    flex: 0 0 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent-ink); font-size: 1.1rem;
+  }
+  .cv-sub { font-family: var(--mono); font-size: .74rem; font-weight: 700; color: var(--accent-ink); }
+  .cv-go { margin-left: auto; color: var(--muted); transition: transform var(--fast) var(--ease); }
+  .cv-card:hover .cv-go { transform: translateX(3px); color: var(--accent-ink); }
+
+  h3 { margin: .15rem 0 0; font-size: 1.05rem; font-weight: 750; line-height: 1.25; }
+  p { margin: 0; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+
+  .cv-tech {
+    list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; margin: auto 0 0; padding-top: .35rem;
+  }
+  .cv-tech li {
+    padding: .16rem .5rem; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--bg); font-family: var(--mono); font-size: .72rem; font-weight: 600; color: var(--muted);
+  }
+
+  @media (min-width: 900px) {
+    .rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; padding: 0; }
+    .cv-card { flex: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cv-go { transition: none; }
+  }
+</style>

@@ -15,33 +15,57 @@ interface Props { items: Sitio[]; cierre?: Cierre }
 const { items, cierre } = Astro.props;
 ---
 
-<section class="places">
-  <SectionHeading icon="search" title={ui.inicio.seguir_titulo} />
+<section class="places" id="portales">
+  <SectionHeading icon="search" title={ui.inicio.seguir_titulo} index="04" />
 
   <div class="portals" data-reveal>
     {items.map((s, i) => (
-      <DestinationPortal item={s} featured={i === 0} staggerIndex={i} />
+      <DestinationPortal item={s} staggerIndex={i} />
     ))}
   </div>
 
   {cierre && (
-    <div class="closing" data-reveal>
-      <p>{cierre.texto}</p>
+    <div class="closing doc-card" data-reveal>
+      <div class="closing-copy">
+        <span class="closing-kicker">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Disponible para nuevos proyectos</span>
+        </span>
+        <p>{cierre.texto}</p>
+      </div>
       <ActionButton href={cierre.accion.url} label={cierre.accion.label} icon={cierre.accion.icon} primary />
     </div>
   )}
 </section>
 
 <style>
-  .portals { display: grid; gap: 1.15rem; }
-  .closing {
-    margin-top: 2.5rem; padding-top: 1.75rem;
-    border-top: 1px solid var(--line);
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
-  }
-  .closing p { margin: 0; font-size: 1.05rem; color: var(--muted); max-width: 52ch; }
+  .portals { display: grid; gap: 1.15rem; grid-template-columns: 1fr; }
 
-  @media (min-width: 720px) {
-    .portals { grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr; }
+  .closing {
+    margin-top: 2.25rem;
+    padding: 1.4rem 1.5rem;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-soft) 55%, var(--surface)), var(--surface) 65%);
+    border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
   }
+  .closing-copy { display: flex; flex-direction: column; gap: .35rem; }
+  .closing-kicker {
+    display: inline-flex; align-items: center; gap: .45rem;
+    font-family: var(--mono); font-size: .76rem; font-weight: 700;
+    color: var(--accent-ink); text-transform: uppercase; letter-spacing: .04em;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #10b981;
+    animation: ping 2.4s ease-out infinite;
+  }
+  .closing p { margin: 0; font-size: 1.05rem; font-weight: 550; color: var(--ink); max-width: 52ch; line-height: 1.45; }
+
+  @keyframes ping {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, .5); }
+    100% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  }
+  @media (min-width: 720px) {
+    .portals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
 </style>

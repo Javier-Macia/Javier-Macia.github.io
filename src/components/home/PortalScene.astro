@@ -1,0 +1,105 @@
+---
+interface Props {
+  motif: 'wave' | 'code' | 'warm';
+}
+const { motif } = Astro.props;
+---
+
+<div class:list={['scene', `s-${motif}`]} aria-hidden="true">
+  {motif === 'wave' && (
+    <div class="stack-cards">
+      <span class="sc sc-3">certs.yaml</span>
+      <span class="sc sc-2">experience.yaml</span>
+      <span class="sc sc-1">CV · 4 ETAPAS</span>
+    </div>
+  )}
+
+  {motif === 'code' && (
+    <div class="mini-term">
+      <div class="term-dots"><i></i><i></i><i></i></div>
+      <code>$ drush cr &amp;&amp; phpunit</code>
+      <code class="ok">[ok] 100% · Cache rebuilt<span class="cur">_</span></code>
+    </div>
+  )}
+
+  {motif === 'warm' && (
+    <div class="warm-sea">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+      <svg viewBox="0 0 220 68" preserveAspectRatio="none">
+        <path class="w1" d="M0 36 Q 55 12 110 36 T 220 36 L 220 68 L 0 68 Z" />
+        <path class="w2" d="M0 46 Q 55 62 110 46 T 220 46 L 220 68 L 0 68 Z" />
+      </svg>
+    </div>
+  )}
+</div>
+
+<style>
+  .scene {
+    position: relative;
+    height: 108px;
+    margin-top: .35rem;
+    border-radius: 12px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .stack-cards { position: relative; height: 100%; display: grid; place-items: center; }
+  .sc {
+    position: absolute;
+    padding: .38rem .8rem;
+    border-radius: 9px;
+    border: 1px solid rgba(var(--accent-rgb), .3);
+    background: var(--bg);
+    font-family: var(--mono); font-size: .76rem; font-weight: 700;
+    color: var(--accent-ink); box-shadow: var(--shadow-card);
+    transition: transform .42s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
+  }
+  .sc-3 { transform: translate(-28px, -12px) rotate(-8deg); opacity: .7; animation: float-c3 4.8s ease-in-out infinite alternate; }
+  .sc-2 { transform: translate(26px, -6px) rotate(6deg); opacity: .88; animation: float-c2 4.2s ease-in-out infinite alternate; }
+  .sc-1 { transform: translate(0, 10px); background: var(--accent-soft); animation: float-c1 3.8s ease-in-out infinite alternate; }
+  :global(.portal:hover) .sc-3, :global(.portal:focus-visible) .sc-3 { transform: translate(-46px, -16px) rotate(-11deg); opacity: .95; }
+  :global(.portal:hover) .sc-2, :global(.portal:focus-visible) .sc-2 { transform: translate(44px, -10px) rotate(9deg); opacity: 1; }
+  :global(.portal:hover) .sc-1, :global(.portal:focus-visible) .sc-1 { transform: translate(0, 4px) scale(1.06); }
+
+  .mini-term {
+    height: 100%; padding: .65rem .8rem;
+    border-radius: 12px; border: 1px solid rgba(var(--accent-rgb), .24);
+    background: color-mix(in srgb, var(--bg) 78%, var(--accent-soft));
+    font-family: var(--mono); font-size: .76rem; line-height: 1.55;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .term-dots { display: flex; gap: 5px; margin-bottom: 6px; }
+  .term-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); opacity: .65; }
+  .mini-term code { color: var(--ink); display: block; }
+  .mini-term .ok { color: var(--accent-ink); font-weight: 700; }
+  .cur { animation: blink 1.05s steps(2, start) infinite; }
+
+  .warm-sea { position: relative; height: 100%; background: rgba(var(--accent-rgb), .07); border-radius: 12px; }
+  .warm-sea svg { position: absolute; inset: auto 0 0; width: 100%; height: 60px; }
+  .w1 { fill: rgba(var(--accent-rgb), .18); transition: transform .5s var(--ease); animation: wave-drift 6s ease-in-out infinite alternate; }
+  .w2 { fill: rgba(var(--accent-rgb), .28); transition: transform .6s var(--ease); animation: wave-drift 5s ease-in-out infinite alternate-reverse; }
+  .orb {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(var(--accent-rgb), .38); background: rgba(var(--accent-rgb), .14);
+    transition: transform .5s var(--ease);
+  }
+  .orb-1 { width: 18px; height: 18px; top: 14px; left: 20%; animation: orb-bob 3.6s ease-in-out infinite alternate; }
+  .orb-2 { width: 11px; height: 11px; top: 24px; left: 54%; animation: orb-bob 2.9s ease-in-out infinite alternate-reverse; }
+  .orb-3 { width: 14px; height: 14px; top: 16px; left: 78%; animation: orb-bob 4.1s ease-in-out infinite alternate; }
+  :global(.portal:hover) .w1 { transform: translateX(-8px); }
+  :global(.portal:hover) .w2 { transform: translateX(8px); }
+  :global(.portal:hover) .orb { transform: translateY(-6px) scale(1.18); }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes float-c3 { from { transform: translate(-28px, -12px) rotate(-8deg); } to { transform: translate(-30px, -16px) rotate(-9.5deg); } }
+  @keyframes float-c2 { from { transform: translate(26px, -6px) rotate(6deg); } to { transform: translate(28px, -10px) rotate(7.5deg); } }
+  @keyframes float-c1 { from { transform: translate(0, 10px); } to { transform: translate(0, 5px); } }
+  @keyframes wave-drift { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+  @keyframes orb-bob { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .sc, .w1, .w2, .orb { transition: none; animation: none; }
+    .cur { animation: none; }
+  }
+</style>

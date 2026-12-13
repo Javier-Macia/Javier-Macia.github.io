@@ -1,0 +1,116 @@
+---
+import Icon from '../Icon.astro';
+import type { IconName } from '../../config/icons';
+
+interface DockLink { href: string; label: string; icon: IconName }
+const links: DockLink[] = [
+  { href: '#inicio', label: 'Inicio', icon: 'home' },
+  { href: '#hitos', label: 'Hitos', icon: 'cert' },
+  { href: '#stack', label: 'Stack', icon: 'terminal' },
+  { href: '#logros', label: 'Logros', icon: 'rocket' },
+  { href: '#escrito', label: 'Posts', icon: 'doc' },
+  { href: '#portales', label: 'Explorar', icon: 'cv' },
+];
+---
+
+<nav class="craft-dock" data-craft-dock aria-label="Navegación rápida de portada">
+  {links.map((item) => (
+    <a class="dock-item" href={item.href} aria-label={item.label}>
+      <Icon name={item.icon} />
+      <span class="tip" aria-hidden="true">{item.label}</span>
+    </a>
+  ))}
+  <span class="dock-sep" aria-hidden="true"></span>
+  <button type="button" class="dock-item" data-cmdk-open aria-label="Buscar">
+    <Icon name="search" />
+    <span class="tip" aria-hidden="true">Buscar</span>
+  </button>
+</nav>
+
+<script>
+  import { mountCraftDock } from '../../lib/craft-dock';
+  document.querySelectorAll<HTMLElement>('[data-craft-dock]').forEach(mountCraftDock);
+</script>
+
+<style>
+  .craft-dock {
+    position: fixed;
+    left: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 25;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: calc(100vw - 1.5rem);
+    padding: 5px 7px;
+    border-radius: 99px;
+    border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px -10px rgba(5, 10, 13, .26), 0 1px 3px rgba(5, 10, 13, .08);
+  }
+
+  .dock-item {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font-size: 1.15rem;
+    text-decoration: none;
+    cursor: var(--cursor-pointer, pointer);
+    transition: transform .18s var(--ease), color .15s ease, background .15s ease;
+  }
+  .dock-item:hover,
+  .dock-item.is-current {
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    text-decoration: none;
+  }
+  .dock-item:active { transform: scale(.92); }
+
+  .dock-sep {
+    width: 1px;
+    height: 20px;
+    margin-inline: 2px;
+    background: var(--line);
+  }
+
+  .tip {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    padding: 3px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: .72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: var(--shadow-card);
+    transition: opacity .15s ease, transform .15s var(--ease);
+  }
+  .dock-item:hover .tip,
+  .dock-item:focus-visible .tip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (min-width: 720px) {
+    .dock-item { width: 42px; height: 42px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dock-item, .tip { transition: none; }
+    .dock-item:active { transform: none; }
+  }
+</style>

@@ -12,6 +12,7 @@ interface Props {
   width?: number;
   height?: number;
   size?: 'sm' | 'md';
+  deferSpin?: boolean;
 }
 const {
   src,
@@ -22,11 +23,12 @@ const {
   width = 200,
   height = 200,
   size = 'md',
+  deferSpin = false,
 } = Astro.props;
 const slices = Array.from({ length: 13 }, (_, i) => -3 + i * 0.5);
 ---
 
-<div class:list={['badge-stage', size, `t-${theme}`]} data-tilt-badge>
+<div class:list={['badge-stage', size, `t-${theme}`]} data-tilt-badge data-spin-defer={deferSpin ? '1' : undefined}>
   <span class="soft-halo" aria-hidden="true"></span>
   <span class="floor-shadow" aria-hidden="true"></span>
 
@@ -50,7 +52,7 @@ const slices = Array.from({ length: 13 }, (_, i) => -3 + i * 0.5);
 
 <script>
   import { mountSpin3D } from '../../lib/spin-3d';
-  document.querySelectorAll<HTMLElement>('[data-tilt-badge]').forEach((stage) => {
+  document.querySelectorAll<HTMLElement>('[data-tilt-badge]:not([data-spin-defer])').forEach((stage) => {
     if (stage.dataset.bound) return;
     stage.dataset.bound = '1';
     const card = stage.querySelector<HTMLElement>('.tilt-card');
@@ -119,10 +121,11 @@ const slices = Array.from({ length: 13 }, (_, i) => -3 + i * 0.5);
   .tilt-card {
     position: relative; display: block; padding: 0; border: 0; background: transparent;
     border-radius: 22px; transform-style: preserve-3d;
-    transition: transform .25s var(--ease); will-change: transform;
+    transition: transform .25s var(--ease);
   }
-  .hit-btn { cursor: grab; touch-action: none; user-select: none; font: inherit; color: inherit; }
-  .hit-btn:active { cursor: grabbing; }
+  .tilt-card[data-spin-bound] { will-change: transform; }
+  .hit-btn { cursor: var(--cursor-grab, grab); touch-action: none; user-select: none; font: inherit; color: inherit; }
+  .hit-btn:active { cursor: var(--cursor-grabbing, grabbing); }
   .edge-slice { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: var(--edge); }
   .face {
     display: grid; place-items: center; backface-visibility: hidden; border-radius: inherit;

@@ -62,7 +62,6 @@ export const MATERIAL_ICONS = {
 export const BRAND_ICONS = {
   github: 'github',
   gitlab: 'gitlab',
-  packagist: 'packagist',
   drupal: 'drupal',
   php: 'php',
   python: 'python',
@@ -88,7 +87,12 @@ export const EXTRA_ICONS = {
   linkedin: 'linkedin',
 } as const;
 
+export const CUSTOM_ICONS = {
+  packagist: 'packagist',
+} as const;
+
 export type IconName =
   | keyof typeof MATERIAL_ICONS
   | keyof typeof BRAND_ICONS
-  | keyof typeof EXTRA_ICONS;
+  | keyof typeof EXTRA_ICONS
+  | keyof typeof CUSTOM_ICONS;

@@ -1,6 +1,7 @@
 ---
 import NavLinks from './NavLinks.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import Icon from './Icon.astro';
 import { ui } from '../lib/ui';
 ---
 
@@ -13,6 +14,9 @@ import { ui } from '../lib/ui';
   <NavLinks />
 
   <div class="actions">
+    <button type="button" class="cmdk-btn" data-cmdk-open aria-label="Buscar">
+      <Icon name="search" />
+    </button>
     <ThemeToggle />
 
     <button
@@ -53,14 +57,9 @@ import { ui } from '../lib/ui';
 
     burger.addEventListener('click', function () { setOpen(!document.body.classList.contains('nav-open')); });
     scrim.addEventListener('click', function () { setOpen(false); });
-
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
-        setOpen(false);
-        burger.focus();
-      }
+      if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setOpen(false); burger.focus(); }
     });
-
     navEl.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
     window.matchMedia('(min-width: 721px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
   })();
@@ -68,64 +67,44 @@ import { ui } from '../lib/ui';
 
 <style>
   header {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 30;
-    height: var(--header-h);
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding-inline: clamp(1rem, 4vw, 3rem);
-    background: color-mix(in srgb, var(--bg) 84%, transparent);
-    backdrop-filter: blur(14px);
+    position: fixed; inset: 0 0 auto; z-index: 30; height: var(--header-h);
+    display: flex; align-items: center; gap: 1rem; padding-inline: clamp(1rem, 4vw, 3rem);
+    background: color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: blur(14px);
     border-bottom: 1px solid transparent;
     transition: border-color var(--med) var(--ease), box-shadow var(--med) var(--ease);
   }
-  header.scrolled {
-    border-bottom-color: var(--line);
-    box-shadow: 0 4px 20px rgba(5, 10, 13, 0.05);
-  }
+  header.scrolled { border-bottom-color: var(--line); box-shadow: 0 4px 20px rgba(5, 10, 13, 0.05); }
 
   .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: .55rem;
-    min-height: 44px;
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-weight: 700;
-    white-space: nowrap;
+    display: inline-flex; align-items: center; gap: .55rem; min-height: 44px;
+    color: var(--ink); font-family: var(--font-display); font-weight: 700; white-space: nowrap;
   }
   .brand:hover { text-decoration: none; }
   .mark {
-    display: grid;
-    place-items: center;
-    width: 35px;
-    height: 35px;
-    border-radius: 10px;
-    background: var(--accent-fill);
-    color: var(--accent-on-fill);
-    font-size: .82rem;
-    font-weight: 700;
-    letter-spacing: .02em;
-    transition: transform var(--fast) var(--ease);
+    display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px;
+    background: var(--accent-fill); color: var(--accent-on-fill); font-size: .82rem; font-weight: 700;
+    letter-spacing: .02em; transition: transform var(--fast) var(--ease);
   }
   .brand:hover .mark { transform: rotate(-6deg) scale(1.05); }
   .name { display: none; font-size: 1rem; }
 
-  .actions { display: flex; align-items: center; gap: .4rem; margin-left: auto; }
+  .actions { display: flex; align-items: center; gap: .35rem; margin-left: auto; }
+
+  /* Mobile: pure icon sized optically to match theme (1.15rem) and burger (17px). */
+  .cmdk-btn {
+    display: inline-grid; place-items: center;
+    width: 42px; height: 44px; padding: 0; border: 0; border-radius: 9px;
+    background: transparent; color: var(--muted); font-size: 1.32rem;
+    cursor: var(--cursor-pointer, pointer);
+    transition: color .15s ease, border-color .15s ease, background .15s ease, transform .12s ease;
+  }
+  .cmdk-btn:hover { color: var(--accent-ink); }
+  .cmdk-btn:active { transform: scale(.93); }
 
   #burger {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--muted);
+    cursor: var(--cursor-pointer, pointer);
     transition: color .15s ease, border-color .15s ease, transform .12s ease;
   }
   #burger:hover { color: var(--accent-ink); border-color: var(--accent); }
@@ -145,10 +124,15 @@ import { ui } from '../lib/ui';
   @media (min-width: 401px) { .name { display: inline; } }
   @media (min-width: 721px) {
     #burger, #scrim { display: none; }
-    .actions { margin-left: 0; }
+    .actions { margin-left: 0; gap: .45rem; }
+    .cmdk-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--surface); font-size: 1.05rem;
+    }
+    .cmdk-btn:hover { border-color: var(--accent); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .mark, .bars b, #burger { transition: none; }
-    .brand:hover .mark, #burger:active { transform: none; }
+    .mark, .bars b, #burger, .cmdk-btn { transition: none; }
+    .brand:hover .mark, #burger:active, .cmdk-btn:active { transform: none; }
   }
 </style>

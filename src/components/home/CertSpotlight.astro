@@ -1,0 +1,145 @@
+---
+import Badge3D, { type BadgeTheme } from '../cv/Badge3D.astro';
+import Icon from '../Icon.astro';
+
+export interface CertShowcaseItem {
+  titulo: string;
+  subtitulo?: string;
+  descripcion?: string;
+  fecha?: string | number;
+  emisor?: string;
+  tema?: BadgeTheme;
+  imagen: string;
+  ancho?: number;
+  alto?: number;
+  enlace?: { url: string; label?: string };
+}
+
+interface Props { certs: CertShowcaseItem[] }
+const { certs } = Astro.props;
+---
+
+<div class="cs-spotlight doc-card" data-cert-spotlight data-glow={certs[0]?.tema ?? 'silver'} data-paused="false">
+  <div class="cs-spot-head">
+    <span class="cs-counter" data-cert-counter>01 / {String(certs.length).padStart(2, '0')}</span>
+    <div class="cs-controls">
+      <button type="button" class="cs-btn" data-cert-prev aria-label="Certificación anterior">‹</button>
+      <button type="button" class="cs-btn cs-toggle" data-cert-toggle aria-pressed="false">
+        <span data-toggle-label>Pausar</span>
+      </button>
+      <button type="button" class="cs-btn" data-cert-next aria-label="Siguiente certificación">›</button>
+    </div>
+  </div>
+
+  <div class="cs-timer" aria-hidden="true">
+    <span class="cs-timer-bar" data-cert-bar></span>
+  </div>
+
+  <div class="cs-spot-stage">
+    {certs.map((c, i) => (
+      <article
+        class:list={['cs-panel', { 'is-active': i === 0 }]}
+        data-cert-panel
+        data-theme={c.tema ?? 'silver'}
+        aria-hidden={i === 0 ? 'false' : 'true'}
+        inert={i !== 0}
+      >
+        <div class="cs-badge-wrap">
+          <Badge3D
+            src={c.imagen}
+            alt={c.titulo}
+            backLabel={(c.emisor ?? 'VERIFICADO').toUpperCase()}
+            backSub={c.fecha ? String(c.fecha) : ''}
+            theme={c.tema ?? 'silver'}
+            width={c.ancho ?? 200}
+            height={c.alto ?? 200}
+            size="md"
+            deferSpin
+          />
+        </div>
+        <div class="cs-meta">
+          <span class="cs-issuer">{c.emisor ?? 'Certificado'}{c.fecha ? ` · ${c.fecha}` : ''}</span>
+          <h4>{c.titulo}</h4>
+          {(c.subtitulo || c.descripcion) && <p>{c.subtitulo ?? c.descripcion}</p>}
+          <div class="cs-actions">
+            {c.enlace?.url && (
+              <a
+                class="cs-verify"
+                href={c.enlace.url}
+                target={c.enlace.url.startsWith('http') ? '_blank' : undefined}
+                rel={c.enlace.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                <span>{c.enlace.label ?? 'Verificar'}</span>
+                <Icon name="external" />
+              </a>
+            )}
+            <a class="cs-cv-link" href="/cv/#certificados">
+              <span>Ver en el CV</span>
+              <Icon name="arrow" />
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .cs-spotlight {
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    padding: 1.1rem; gap: .65rem; --spot-rgb: var(--accent-rgb);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 28%), rgba(var(--spot-rgb), .12), transparent 68%), var(--surface);
+    transition: border-color var(--med) var(--ease);
+  }
+  .cs-spotlight[data-glow="coral"] { --spot-rgb: 217, 119, 87; }
+  .cs-spotlight[data-glow="amber"] { --spot-rgb: 245, 158, 11; }
+  .cs-spotlight[data-glow="crimson"] { --spot-rgb: 185, 28, 28; }
+  .cs-spotlight[data-glow="emerald"] { --spot-rgb: 16, 185, 129; }
+  .cs-spotlight[data-glow="green"] { --spot-rgb: 106, 191, 75; }
+  .cs-spotlight[data-glow="navy"] { --spot-rgb: 2, 132, 199; }
+
+  .cs-spot-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .cs-counter { font-family: var(--mono); font-size: .78rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cs-controls { display: inline-flex; align-items: center; gap: .35rem; }
+  .cs-btn {
+    min-width: 34px; height: 32px; padding: 0 .6rem; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: .78rem; font-weight: 700;
+    cursor: pointer; transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), background var(--fast) var(--ease);
+  }
+  .cs-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+  .cs-toggle[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-on-fill); }
+
+  .cs-timer { height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--line) 55%, transparent); overflow: hidden; }
+  .cs-timer-bar { display: block; width: 100%; height: 100%; background: rgb(var(--spot-rgb)); transform-origin: left; transform: scaleX(0); }
+  .cs-timer-bar.is-ticking { animation: cs-tick 3.8s linear forwards; }
+  .cs-spotlight[data-paused="true"] .cs-timer-bar { animation: none; transform: scaleX(0); opacity: .3; }
+  @keyframes cs-tick { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .cs-spot-stage { position: relative; display: grid; flex: 1; align-items: center; }
+  .cs-panel {
+    grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .95rem;
+    padding: .5rem 0 .25rem; opacity: 0; pointer-events: none; transform: translateY(10px) scale(.97);
+    transition: opacity .38s var(--ease), transform .45s var(--ease);
+  }
+  .cs-panel.is-active { opacity: 1; pointer-events: auto; transform: none; z-index: 2; }
+  .cs-badge-wrap { padding: .35rem 0; transform: scale(1.12); }
+
+  .cs-meta { display: flex; flex-direction: column; align-items: center; gap: .35rem; }
+  .cs-issuer { font-family: var(--mono); font-size: .76rem; font-weight: 700; color: var(--accent-ink); }
+  h4 { margin: 0; font-family: var(--font-display); font-size: 1.28rem; font-weight: 750; line-height: 1.2; text-wrap: balance; }
+  p { margin: 0; font-size: .88rem; line-height: 1.5; color: var(--muted); max-width: 40ch; }
+  .cs-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1rem; margin-top: .35rem; }
+  .cs-verify, .cs-cv-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .86rem; font-weight: 600; text-decoration: none; }
+  .cs-verify { padding: .4rem .8rem; border-radius: 8px; background: var(--accent-fill); color: var(--accent-on-fill); transition: background var(--fast) var(--ease); }
+  .cs-verify:hover { background: var(--accent-fill-hover); color: var(--accent-on-fill); }
+  .cs-cv-link { color: var(--accent-ink); }
+  .cs-cv-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (min-width: 900px) {
+    .cs-spotlight { padding: 1.35rem 1.4rem; }
+    .cs-badge-wrap { transform: scale(1.24); padding: .6rem 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-panel, .cs-btn, .cs-verify { transition: none; }
+  }
+</style>

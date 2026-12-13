@@ -1,0 +1,126 @@
+---
+import Icon from '../Icon.astro';
+import '../../styles/impact-exhibits.css';
+
+interface Props { index: number }
+const { index } = Astro.props;
+
+const packages = [
+  { slug: 'ticket_relay', tag: 'REST · D11', cmd: 'composer require javierms/ticket_relay', desc: 'Envío de incidencias entre sitios Drupal con clave por origen y adjuntos privados.' },
+  { slug: 'subadmin_toolbar', tag: 'UI · D10/11', cmd: 'composer require javierms/subadmin_toolbar', desc: 'Barra horizontal drag-and-drop con permisos granulares por rol secundario.' },
+  { slug: 'subroles', tag: 'Roles · D11', cmd: 'composer require javierms/subroles', desc: 'Conjuntos extra de permisos sobre un rol padre mediante entidad de configuración.' },
+];
+
+const stops = [
+  {
+    year: '2021', short: 'PCUMH', company: 'Parque Científico UMH',
+    role: 'Becario · 2 etapas (2021 y 2023)',
+    note: 'Desarrollo de ejercicios web interactivos a medida sobre Drupal 7.',
+    tags: ['Drupal 7', 'HTML', 'CSS'],
+    logo: '/assets/img/logos/parquecientifico.png', w: 120, h: 120,
+  },
+  {
+    year: '2024', short: 'GIOS', company: 'GIOS Brand Distribution',
+    role: 'Programador informático · 2024 – 2025',
+    note: 'Único informático: desarrollo WordPress a medida, UX accesible y SEO.',
+    tags: ['WordPress', 'PHP', 'MySQL', 'SEO'],
+    logo: '', w: 0, h: 0,
+  },
+  {
+    year: '2024', short: 'Aire', company: 'Aire Networks',
+    role: 'Becario FTTH · 2024 – 2025',
+    note: 'Configuración de routers y ONTs, gestión de VLANs/IPs y viabilidad de fibra.',
+    tags: ['Redes FTTH', 'VLANs & IP', 'Routers / ONT'],
+    logo: '/assets/img/logos/aire.png', w: 120, h: 120,
+  },
+  {
+    year: '2025', short: 'DropSense', company: 'The Blue DropSense',
+    role: 'Ingeniero informático · 2025 – Actualidad',
+    note: 'Arquitectura UX, módulos y APIs para Drupal 9–11, seguridad y servidores Linux.',
+    tags: ['Drupal 9–11', 'PHP', 'Docker', 'Linux'],
+    logo: '/assets/img/logos/dropsense.png', w: 120, h: 88,
+  },
+];
+---
+
+<div class="inst-bay">
+  {index === 0 && (
+    <div class="focus-stage">
+      <img
+        class="focus-img"
+        src="/assets/img/cv/premio-pcumh-tfg.webp"
+        alt="Entrega del premio Emprende TFG en el Parque Científico UMH"
+        width="576"
+        height="360"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  )}
+
+  {index === 1 && (
+    <div class="inst-pkg" data-pkg-box>
+      <div class="pkg-keys" role="group" aria-label="Módulos publicados">
+        {packages.map((pkg, k) => (
+          <button
+            type="button"
+            class:list={['pkg-btn', k === 0 && 'is-on']}
+            data-pkg-btn={k}
+            data-cmd={pkg.cmd}
+            data-desc={pkg.desc}
+            aria-pressed={k === 0 ? 'true' : 'false'}
+          >
+            <strong translate="no">{pkg.slug}</strong>
+            <span translate="no">{pkg.tag}</span>
+          </button>
+        ))}
+      </div>
+      <div class="pkg-bar">
+        <code class="pkg-code" data-pkg-code translate="no">{packages[0].cmd}</code>
+        <button type="button" class="pkg-copy" data-pkg-copy aria-label="Copiar comando Composer">
+          <Icon name="copy" />
+          <span data-copy-txt>Copiar</span>
+        </button>
+      </div>
+      <p class="pkg-desc" data-pkg-desc aria-live="polite">{packages[0].desc}</p>
+    </div>
+  )}
+
+  {index === 2 && (
+    <div class="inst-trk" data-trk-box style="--stop-idx:3">
+      <div class="trk-rail" role="group" aria-label="Etapas profesionales">
+        <span class="trk-groove" aria-hidden="true"><span class="trk-thumb"></span></span>
+        {stops.map((s, k) => (
+          <button
+            type="button"
+            class:list={['trk-stop', k === 3 && 'is-on']}
+            data-stop-btn={k}
+            aria-pressed={k === 3 ? 'true' : 'false'}
+          >
+            <em translate="no">{s.year}</em>
+            <span translate="no">{s.short}</span>
+          </button>
+        ))}
+      </div>
+      <div class="trk-stages">
+        {stops.map((s, k) => (
+          <div class:list={['trk-card', k === 3 && 'is-on']} data-stop-panel={k}>
+            <div class="trk-head">
+              <span class="trk-logo" aria-hidden="true">
+                {s.logo ? <img src={s.logo} alt="" width={s.w} height={s.h} loading="lazy" decoding="async" /> : <Icon name="dev" />}
+              </span>
+              <div class="trk-info">
+                <strong translate="no">{s.company}</strong>
+                <span>{s.role}</span>
+              </div>
+            </div>
+            <p class="trk-note">{s.note}</p>
+            <ul class="trk-tags" aria-label="Tecnologías principales">
+              {s.tags.map((tag) => <li translate="no">{tag}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+</div>

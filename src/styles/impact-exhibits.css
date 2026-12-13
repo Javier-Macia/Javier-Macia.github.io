@@ -1,0 +1,102 @@
+/* Tactile in-plate instruments for the Home kinetic deck (mobile-first, zero idle motion).
+   Related: @src/components/home/ImpactExhibits.astro @src/lib/impact-instruments.ts */
+
+.inst-bay { padding-top: .9rem; border-top: 1px solid var(--line); min-width: 0; }
+
+/* 0: FocusAI award photo */
+.focus-stage {
+  border-radius: var(--radius-sm); overflow: hidden;
+  border: 1px solid var(--line); background: var(--bg-deep); height: 196px;
+}
+.focus-img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 24%;
+}
+
+/* 1: Packagist mechanical keys & live Composer readout */
+.inst-pkg { display: flex; flex-direction: column; gap: .6rem; }
+.pkg-keys { display: grid; grid-template-columns: minmax(0, 1fr); gap: .38rem; }
+.pkg-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  min-height: 44px; padding: .42rem .7rem; border-radius: 9px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-align: left;
+  cursor: var(--cursor-pointer, pointer); touch-action: manipulation;
+  transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease), transform .12s var(--ease);
+}
+.pkg-btn:hover { border-color: var(--accent); }
+.pkg-btn:active { transform: translateY(2px); }
+.pkg-btn.is-on { border-color: var(--accent-fill); background: var(--accent-soft); }
+.pkg-btn strong { font-family: var(--mono); font-size: .8rem; font-weight: 700; color: var(--ink); }
+.pkg-btn span { font-family: var(--mono); font-size: .7rem; color: var(--accent-ink); font-weight: 700; white-space: nowrap; }
+
+.pkg-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .42rem .5rem .42rem .7rem; border-radius: 9px; background: var(--code-bg); border: 1px solid var(--line);
+}
+.pkg-code { font-size: .74rem; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pkg-copy {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: .32rem; min-height: 34px; padding: .25rem .6rem;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink);
+  font-family: var(--font); font-size: .76rem; font-weight: 650;
+  cursor: var(--cursor-pointer, pointer); touch-action: manipulation;
+  transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), transform .12s var(--ease);
+}
+.pkg-copy:hover { border-color: var(--accent); color: var(--accent-ink); }
+.pkg-copy:active { transform: scale(.95); }
+.pkg-desc { margin: 0; font-size: .83rem; line-height: 1.45; color: var(--muted); min-height: 2.4em; }
+
+/* 2: 4-stop career detent rail & company summary */
+.inst-trk { display: flex; flex-direction: column; gap: .75rem; }
+.trk-rail { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; }
+.trk-groove { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.trk-thumb {
+  display: block; width: 25%; height: 100%; border-radius: 3px; background: var(--accent-fill);
+  transform: translate3d(calc(var(--stop-idx, 3) * 100%), 0, 0);
+  transition: transform .34s var(--ease);
+}
+.trk-stop {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .1rem;
+  min-height: 48px; padding: .35rem .35rem .6rem; border: 0; border-radius: 8px;
+  background: transparent; color: var(--muted); text-align: left;
+  cursor: var(--cursor-pointer, pointer); touch-action: manipulation;
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform .12s var(--ease);
+}
+.trk-stop:hover { background: var(--accent-soft); color: var(--ink); }
+.trk-stop:active { transform: scale(.96); }
+.trk-stop.is-on { color: var(--ink); }
+.trk-stop em { font-style: normal; font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.trk-stop span { width: 100%; font-family: var(--font-display); font-size: .8rem; font-weight: 760; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.trk-stages { display: grid; }
+.trk-card {
+  grid-area: 1 / 1; display: flex; flex-direction: column; gap: .55rem; padding-top: .1rem;
+  opacity: 0; transform: translateY(5px); pointer-events: none;
+  transition: opacity .22s var(--ease), transform .28s var(--ease);
+}
+.trk-card.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.trk-head { display: flex; align-items: center; gap: .7rem; }
+.trk-logo {
+  flex: 0 0 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface); display: grid; place-items: center; padding: 5px; color: var(--accent-ink); font-size: 1.15rem;
+}
+.trk-logo img { max-height: 28px; width: auto; object-fit: contain; }
+.trk-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.trk-info strong { font-family: var(--font-display); font-size: .95rem; font-weight: 760; color: var(--ink); }
+.trk-info span { font-size: .79rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.trk-note { margin: 0; font-size: .85rem; line-height: 1.45; color: var(--ink); }
+.trk-tags { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; }
+.trk-tags li {
+  padding: .16rem .5rem; border-radius: 6px; background: var(--code-bg);
+  color: var(--accent-ink); font-family: var(--mono); font-size: .73rem; font-weight: 700;
+}
+
+@media (min-width: 560px) {
+  .focus-stage { height: 226px; }
+  .pkg-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pkg-btn { flex-direction: column; align-items: flex-start; min-height: 52px; padding: .48rem .6rem; gap: .15rem; }
+  .pkg-code { font-size: .79rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trk-thumb, .trk-card, .pkg-btn { transition: none; }
+}

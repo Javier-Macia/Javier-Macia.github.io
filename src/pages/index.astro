@@ -3,8 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
 import ImpactStrip from '../components/home/ImpactStrip.astro';
 import StackList from '../components/home/StackList.astro';
+import CvShowcase from '../components/home/CvShowcase.astro';
 import LatestPosts from '../components/home/LatestPosts.astro';
 import PlaceCards from '../components/home/PlaceCards.astro';
+import CraftDock from '../components/home/CraftDock.astro';
 import { loadData } from '../lib/data';
 import { ui } from '../lib/ui';
 
@@ -28,6 +30,8 @@ const experiencePeriods = experience.flatMap((job) => job.periods ?? []);
   <Hero data={home.presentacion} experiencePeriods={experiencePeriods} />
   {home.hitos && home.hitos.length > 0 && <ImpactStrip items={home.hitos} />}
   <StackList data={home.stack} />
+  <CvShowcase />
   <LatestPosts />
   <PlaceCards items={home.sitios} cierre={home.cierre} />
+  <CraftDock />
 </BaseLayout>

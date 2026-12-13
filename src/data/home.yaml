@@ -10,7 +10,6 @@ presentacion:
     - { icon: bolt, texto: Automatización e IA }
     - { icon: cv, texto: The Blue DropSense }
     - { icon: school, texto: Ing. Informática · UMH }
-    - { icon: place, texto: "Alicante, España" }
   acciones:
     - { label: Ver mi CV, url: /cv/, icon: cv, primary: true }
     - { label: Escríbeme, url: "mailto:javierms.dev@gmail.com", icon: mail }
@@ -31,31 +30,35 @@ hitos:
     titulo: 4 etapas desde 2021
     detalle: Parque Científico UMH, GIOS, Aire Networks (FTTH) y DropSense.
     href: /cv/#experiencia
-  - icon: brain
-    kicker: Acreditación
-    titulo: Experto Drupal 10 e IA
-    detalle: Forcontu Back End, Saturdays.AI, Claude Academy y Cisco.
-    href: /cv/#certificados
 
 stack:
   grupos:
-    - grupo: Ingeniería & Backend
+    - grupo: Backend, CMS & Datos
       items:
         - { nombre: Drupal, icon: drupal }
         - { nombre: PHP, icon: php }
+        - { nombre: WordPress, icon: wordpress }
         - { nombre: MySQL, icon: mysql }
-        - { nombre: Docker, icon: docker }
+        - { nombre: Python, icon: python }
+        - { nombre: Node.js, icon: node }
+        - { nombre: Java, icon: java }
+        - { nombre: "C / C++", icon: cpp }
+    - grupo: Frontend & Web Moderna
+      items:
+        - { nombre: TypeScript, icon: ts }
+        - { nombre: JavaScript, icon: js }
+        - { nombre: React, icon: react }
+        - { nombre: Next.js, icon: next }
+        - { nombre: Astro, icon: astro }
+        - { nombre: HTML, icon: html }
+        - { nombre: CSS, icon: css }
+    - grupo: IA, Sistemas & Redes
+      items:
+        - { nombre: "Claude & IA", icon: brain }
+        - { nombre: "Docker · DDEV", icon: docker }
         - { nombre: Linux, icon: linux }
         - { nombre: Git, icon: git }
-    - grupo: IA, Web & Exploración
-      items:
-        - { nombre: Python, icon: python }
-        - { nombre: TypeScript, icon: ts }
-        - { nombre: Next.js, icon: next }
-        - { nombre: React, icon: react }
-        - { nombre: Node.js, icon: node }
-        - { nombre: Astro, icon: astro }
-        - { nombre: JavaScript, icon: js }
+        - { nombre: "Redes & FTTH", icon: hub }
 
 sitios:
   - label: Mi CV

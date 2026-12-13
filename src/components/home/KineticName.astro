@@ -1,0 +1,50 @@
+---
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+const chars = Array.from(text);
+---
+
+<h1 class="mask-line" style="--i:0" aria-label={text}>
+  <span class="kinetic-wrap" data-kinetic-name>
+    {chars.map((ch) =>
+      ch === ' ' ? (
+        <span class="k-space" aria-hidden="true"> </span>
+      ) : (
+        <span class="k-glyph" aria-hidden="true">{ch}</span>
+      )
+    )}
+  </span>
+</h1>
+
+<script>
+  import { mountKineticName } from '../../lib/kinetic-text';
+  document.querySelectorAll<HTMLElement>('[data-kinetic-name]').forEach(mountKineticName);
+</script>
+
+<style>
+  h1 {
+    font-size: var(--step-5);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.04;
+    margin-bottom: .55rem;
+  }
+  .kinetic-wrap {
+    display: inline-block;
+    cursor: var(--cursor-default, default);
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .k-glyph {
+    display: inline-block;
+    will-change: transform;
+    transition: color .18s var(--ease);
+  }
+  .k-space { display: inline-block; width: .24em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k-glyph { will-change: auto; transition: none; }
+  }
+</style>

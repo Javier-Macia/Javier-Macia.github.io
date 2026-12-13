@@ -2,7 +2,35 @@
 ---
 <div class="ambient" aria-hidden="true">
   <span class="wash"></span>
+  <span class="grain"></span>
+  <span class="scroll-rail"><span class="scroll-fill" data-scroll-fill></span></span>
 </div>
+
+<script>
+  const fill = document.querySelector<HTMLElement>('[data-scroll-fill]');
+  if (fill) {
+    let raf = 0;
+    let max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const updateMax = () => {
+      max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    };
+    const update = () => {
+      raf = 0;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      fill.style.transform = `scaleY(${p.toFixed(4)})`;
+    };
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => {
+        updateMax();
+        if (!raf) raf = requestAnimationFrame(update);
+      }).observe(document.documentElement);
+    } else {
+      window.addEventListener('resize', updateMax, { passive: true });
+    }
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    update();
+  }
+</script>
 
 <style>
   .ambient {
@@ -16,15 +44,50 @@
 
   .wash {
     position: absolute;
-    width: min(760px, 95vw);
-    height: 420px;
-    top: -160px;
+    width: min(820px, 95vw);
+    height: 440px;
+    top: -170px;
     left: 50%;
     transform: translateX(-50%);
-    background: radial-gradient(ellipse at 50% 30%, rgba(var(--accent-rgb, 68, 147, 201), .09), transparent 72%);
-    filter: blur(40px);
+    background: radial-gradient(ellipse at 50% 30%, rgba(var(--accent-rgb, 68, 147, 201), .11), transparent 72%);
+    filter: blur(42px);
+    animation: wash-breathe 9s ease-in-out infinite alternate;
   }
+
+  .grain {
+    position: absolute;
+    inset: 0;
+    opacity: .028;
+    background-image: radial-gradient(var(--ink) 0.75px, transparent 0.75px);
+    background-size: 4px 4px;
+  }
+
+  .scroll-rail {
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(var(--accent-rgb, 68, 147, 201), .1);
+  }
+  .scroll-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: top;
+    transform: scaleY(0);
+  }
+
   :global([data-theme="dark"]) .wash {
-    background: radial-gradient(ellipse at 50% 30%, rgba(var(--accent-rgb, 68, 147, 201), .13), transparent 72%);
+    background: radial-gradient(ellipse at 50% 30%, rgba(var(--accent-rgb, 68, 147, 201), .16), transparent 72%);
+  }
+
+  @keyframes wash-breathe {
+    from { transform: translateX(-50%) scale(1); }
+    to { transform: translateX(-50%) scale(1.08); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wash { animation: none; }
   }
 </style>

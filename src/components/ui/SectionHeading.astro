@@ -7,11 +7,13 @@ interface Props {
   title: string;
   count?: number;
   id?: string;
+  index?: string;
 }
-const { icon, title, count, id } = Astro.props;
+const { icon, title, count, id, index } = Astro.props;
 ---
 
 <div class="sec-head" id={id} data-reveal>
+  {index && <span class="sec-idx" aria-hidden="true">{index}</span>}
   <h2 class="sec-title">
     <span class="ic-box"><Icon name={icon} /></span>
     <span>{title}</span>
@@ -27,6 +29,14 @@ const { icon, title, count, id } = Astro.props;
     gap: .85rem;
     margin-block: 3.25rem 1.5rem;
     scroll-margin-top: 6rem;
+  }
+  .sec-idx {
+    font-family: var(--mono);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--accent-ink);
+    opacity: .85;
   }
   .sec-title {
     display: inline-flex;
@@ -69,7 +79,15 @@ const { icon, title, count, id } = Astro.props;
   }
 
   @media (min-width: 520px) {
-    .sec-title { white-space: nowrap; }
+    .sec-idx {
+    font-family: var(--mono);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--accent-ink);
+    opacity: .85;
+  }
+  .sec-title { white-space: nowrap; }
   }
   @media (prefers-reduced-motion: reduce) {
     .rule { transition: none; transform: none !important; }

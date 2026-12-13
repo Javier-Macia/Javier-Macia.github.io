@@ -8,6 +8,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ScrollTop from '../components/ScrollTop.astro';
 import CopyCode from '../components/CopyCode.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import CustomCursor from '../components/CustomCursor.astro';
 import AmbientCanvas from '../components/ui/AmbientCanvas.astro';
 import { SITE, FEEDS } from '../config/site';
 import { ui } from '../lib/ui';
@@ -90,6 +92,8 @@ const {
   <Footer />
   <ScrollTop />
   <CopyCode />
+  <CommandPalette />
+  <CustomCursor />
   <script is:inline>
     (function () {
       var els = document.querySelectorAll('[data-reveal]');
@@ -120,20 +124,23 @@ const {
         card.style.setProperty('--mx', (x - rect.left).toFixed(0) + 'px');
         card.style.setProperty('--my', (y - rect.top).toFixed(0) + 'px');
       }
+      var SEL = '.u-card, .card-link';
       document.addEventListener('pointerover', function (e) {
-        var c = e.target.closest && e.target.closest('.u-card');
+        var c = e.target.closest && e.target.closest(SEL);
         if (c !== card) { card = c; rect = c ? c.getBoundingClientRect() : null; }
       }, { passive: true });
       document.addEventListener('scroll', function () { card = null; rect = null; }, { passive: true });
       document.addEventListener('pointermove', function (e) {
-        var c = e.target.closest && e.target.closest('.card-link');
-        if (c !== card) { card = c; rect = c ? c.getBoundingClientRect() : null; }
-        if (!card) return;
+        if (!card) {
+          var c = e.target.closest && e.target.closest(SEL);
+          if (!c) return;
+          card = c; rect = c.getBoundingClientRect();
+        }
         x = e.clientX; y = e.clientY;
         if (!queued) { queued = true; requestAnimationFrame(paint); }
       }, { passive: true });
     })();
   </script>
-  <script src="https://disfora.com/public/disfora.js" async></script>
+  <script src="https://disfora.com/public/disfora.js" data-floating-button="false" async></script>
 </body>
 </html>

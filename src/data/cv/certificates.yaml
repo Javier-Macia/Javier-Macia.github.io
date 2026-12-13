@@ -5,6 +5,28 @@
   icon: brain
   layout: badges
   items:
+    - titulo: Introduction to Claude Cowork
+      fecha: 2026-12
+      emisor: Claude Academy
+      tema: emerald
+      imagen: /assets/img/certificates/claude-cowork.svg
+      ancho: 240
+      alto: 240
+      enlace:
+        url: "https://academy.claude.com/verify/ced499a85817b491a42e554666144b9b"
+        label: Verificar insignia
+
+    - titulo: Claude Code 101
+      fecha: 2026-12
+      emisor: Claude Academy
+      tema: coral
+      imagen: /assets/img/certificates/claude-code-101.svg
+      ancho: 240
+      alto: 240
+      enlace:
+        url: "https://academy.claude.com/verify/0eefea10752b717ee36ec8fcf43e9904"
+        label: Verificar insignia
+
     - titulo: Claude 101
       fecha: 2026-12
       emisor: Claude Academy

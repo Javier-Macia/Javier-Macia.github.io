@@ -21,9 +21,11 @@ export interface Spin3DOptions {
 const HOLD_MS = 300;
 const DRAG_PX = 14;
 
-export function mountSpin3D(target: HTMLElement, opts: Spin3DOptions = {}): void {
-  if (target.dataset.spinBound) return;
+export function mountSpin3D(target: HTMLElement, opts: Spin3DOptions = {}): () => void {
+  if (target.dataset.spinBound) return () => {};
   target.dataset.spinBound = '1';
+  const ac = new AbortController();
+  const { signal } = ac;
 
   const stage = opts.stage ?? target;
   const interactive = opts.interactive ?? (target.dataset.spin3d !== 'hover');
@@ -41,8 +43,22 @@ export function mountSpin3D(target: HTMLElement, opts: Spin3DOptions = {}): void
   let downX = 0, downY = 0, lastX = 0, lastY = 0, lastMove = 0, flickVx = 0, flickVy = 0;
   let shakeX = 0, shakeY = 0, prevSdx = 0, prevSdy = 0, lastShake = 0, shakeEnergy = 0;
   let lastTime = 0, raf = 0, holdTimer: number | undefined;
+  let io: IntersectionObserver | undefined;
+  let introTimer: number | undefined;
+  let spin360Timer: number | undefined;
 
   const stopLoop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } lastTime = 0; };
+  const cleanup = () => {
+    ac.abort();
+    io?.disconnect();
+    stopLoop();
+    clearTimeout(holdTimer);
+    clearTimeout(introTimer);
+    clearTimeout(spin360Timer);
+    target.style.transform = '';
+    target.style.transition = '';
+    delete target.dataset.spinBound;
+  };
   const startLoop = () => { if (!raf) { lastTime = 0; raf = requestAnimationFrame(tick); } };
 
   const beginHoming = () => {
@@ -93,20 +109,20 @@ export function mountSpin3D(target: HTMLElement, opts: Spin3DOptions = {}): void
 
   if (hoverTilt && hover && !reduce) {
     let rect: DOMRect | null = null;
-    stage.addEventListener('pointerenter', () => { rect = stage.getBoundingClientRect(); }, { passive: true });
+    stage.addEventListener('pointerenter', () => { rect = stage.getBoundingClientRect(); }, { passive: true, signal });
     stage.addEventListener('pointermove', (e) => {
       if (grabbed || speed > 0 || homing) return;
       if (!rect) rect = stage.getBoundingClientRect();
       const px = (e.clientX - rect.left) / rect.width - 0.5, py = (e.clientY - rect.top) / rect.height - 0.5;
       target.style.transform = `perspective(900px) rotateX(${(-py * 4.5).toFixed(2)}deg) rotateY(${(px * 4.5).toFixed(2)}deg) scale3d(1.01,1.01,1.01)`;
-    }, { passive: true });
+    }, { passive: true, signal });
     stage.addEventListener('pointerleave', () => {
       rect = null;
       if (!grabbed && speed === 0 && !homing) target.style.transform = '';
-    });
+    }, { signal });
   }
 
-  if (!interactive) return;
+  if (!interactive) return cleanup;
 
   const engageGrab = () => {
     if (!down || grabbed) return;
@@ -125,7 +141,7 @@ export function mountSpin3D(target: HTMLElement, opts: Spin3DOptions = {}): void
     target.setPointerCapture(e.pointerId);
     clearTimeout(holdTimer);
     holdTimer = window.setTimeout(engageGrab, HOLD_MS);
-  });
+  }, { signal });
 
   target.addEventListener('pointermove', (e) => {
     if (!down || reduce) return;
@@ -146,7 +162,7 @@ export function mountSpin3D(target: HTMLElement, opts: Spin3DOptions = {}): void
       }
       prevSdx = sdx; prevSdy = sdy; shakeX = e.clientX; shakeY = e.clientY; lastShake = now;
     }
-  });
+  }, { signal });
 
   const release = (e: PointerEvent, cancelled: boolean) => {
     if (!down) return;
@@ -169,26 +185,34 @@ export function mountSpin3D(target: HTMLElement, opts: Spin3DOptions = {}): void
     opts.onHit?.();
   };
 
-  target.addEventListener('pointerup', (e) => release(e, false));
-  target.addEventListener('pointercancel', (e) => release(e, true));
+  target.addEventListener('pointerup', (e) => release(e, false), { signal });
+  target.addEventListener('pointercancel', (e) => release(e, true), { signal });
   target.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     e.preventDefault();
     startSpin(0, keyDir, speed > 0 ? boost : baseSpeed);
     keyDir *= -1;
     opts.onHit?.();
-  });
+  }, { signal });
 
   if (opts.introSpin && !reduce && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
+    io = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
+      io?.disconnect();
       if (grabbed || speed > 0) return;
       startSpin(0, 1, 270);
-      window.setTimeout(() => { if (!grabbed && speed > 0) beginHoming(); }, 850);
+      introTimer = window.setTimeout(() => { if (!grabbed && speed > 0) beginHoming(); }, 850);
     }, { threshold: 0.35 });
     io.observe(stage);
   }
+
+  target.addEventListener('spin:360', () => {
+    if (reduce || grabbed || speed > 0) return;
+    startSpin(0, 1, 285);
+    spin360Timer = window.setTimeout(() => { if (!grabbed && speed > 0) beginHoming(); }, 820);
+  }, { signal });
+
+  return cleanup;
 }
 
 export function mountAllSpin3D(root: ParentNode = document): void {

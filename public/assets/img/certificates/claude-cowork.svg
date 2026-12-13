@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Insignia Introduction to Claude Cowork de Claude Academy">
+  <rect width="240" height="240" rx="20" fill="#5e9483"/>
+  <polygon points="120,22 162,32 195,60 212,98 210,142 188,180 152,204 108,212 68,196 38,166 26,124 36,80 68,46" fill="#c3d5cf"/>
+  <g fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98 88V64c0-3 2-5 4.5-5s4 2 4 5v-7c0-3 2-5 4.5-5s4 2 4 5v-5c0-3 2-5 4.5-5s4 2.2 4 5.2V64"/>
+    <path d="M98 88h18c6 0 11-3.5 13-8.5M114 67c5-3 12-1 14 4s-1 11-7 11-9-4.5-8-9.5c.8-4 4.5-6 8-5.5"/>
+    <path d="M128 60l11 7-9 6 7 6-10 4"/>
+    <circle cx="128" cy="60" r="2.3" fill="#c3d5cf"/>
+    <circle cx="139" cy="67" r="2.3" fill="#c3d5cf"/>
+    <circle cx="130" cy="73" r="2.3" fill="#c3d5cf"/>
+    <circle cx="137" cy="79" r="2.3" fill="#c3d5cf"/>
+  </g>
+  <text x="120" y="121" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20.5" font-weight="600" fill="#141414">Introduction to</text>
+  <text x="120" y="147" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-weight="600" fill="#141414">Claude Cowork</text>
+  <text x="120" y="174" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#3a6b5c">CLAUDE ACADEMY</text>
+</svg>

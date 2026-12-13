@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Insignia Claude Code 101 de Claude Academy">
+  <rect width="240" height="240" rx="20" fill="#d97757"/>
+  <polygon points="120,22 162,32 195,60 212,98 210,142 188,180 152,204 108,212 68,196 38,166 26,124 36,80 68,46" fill="#ebd3c5"/>
+  <rect x="98" y="52" width="44" height="34" rx="2" fill="#d97757" stroke="#191919" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="98" y="52" width="44" height="9" rx="1" fill="#ebd3c5" stroke="#191919" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="120" y="79" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#191919">&lt;/&gt;</text>
+  <text x="120" y="119" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" fill="#141414">Claude</text>
+  <text x="120" y="148" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" fill="#141414">Code 101</text>
+  <text x="120" y="174" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#b45335">CLAUDE ACADEMY</text>
+</svg>
